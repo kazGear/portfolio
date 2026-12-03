@@ -1,0 +1,6 @@
+# Generated output and crawler runtime logs
+**/bin/
+**/dist/
+**/coverage/
+**/logs/
+**/*.log

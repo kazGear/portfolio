@@ -1,0 +1,6 @@
+# .NET build outputs and local runtime logs
+**/bin/
+**/obj/
+**/logs/
+**/*.log
+**/TestResults/

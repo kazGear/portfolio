@@ -6,3 +6,11 @@
 .vs
 .vscode
 certbot/**
+# Repository-root Compose secrets and certificates are not build inputs.
+.env*
+certs/**
+
+# Runtime data and historical backups are not required to build images.
+**/logs/**
+**/*.log
+infrastructure/db/backup/**

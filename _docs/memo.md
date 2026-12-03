@@ -3,6 +3,8 @@
 
 docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml up --build --detach
 
+docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml --profile batch up --build -d(バッチ起動)
+
 docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml ps(生存確認用)
 
 docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml down

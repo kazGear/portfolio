@@ -1,4 +1,4 @@
-# 普段使いしないため、devは凍結（2026.08.26）
+name: portfolio-dev
 
 services:
   frontend:
@@ -11,8 +11,6 @@ services:
       - /app/node_modules
     expose:
       - "5173"
-    env_file:
-      - .env.dev
     networks:
       - portfolio-net
     depends_on:
@@ -20,6 +18,9 @@ services:
       - private-api
     environment:
       TZ: Asia/Tokyo
+      # Browser requests stay same-origin through Nginx; never use production API URLs here.
+      VITE_PUBLIC_API_BASE_URL: ${VITE_PUBLIC_API_BASE_URL:-}
+      VITE_PRIVATE_API_BASE_URL: ${VITE_PRIVATE_API_BASE_URL:-}
 
   public-api:
     build:
@@ -32,15 +33,19 @@ services:
       - ./backend/Repository:/src/backend/Repository
     expose:
       - "5000"
+    depends_on:
+      db:
+        condition: service_healthy
     environment:
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
       DB_NAME: ${DB_NAME}
       DB_HOST: db
-      DB_PORT: ${DB_PORT}
-      ASPNETCORE_ENVIRONMENT: Development
+      DB_PORT: "5432"
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
       ASPNETCORE_URLS: http://0.0.0.0:5000
-      DOTNET_USE_POLLING_FILE_WATCHER: true
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+      TZ: Asia/Tokyo
 
   private-api:
     build:
@@ -53,15 +58,23 @@ services:
       - ./backend/Repository:/src/backend/Repository
     expose:
       - "5000"
+    depends_on:
+      db:
+        condition: service_healthy
     environment:
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
       DB_NAME: ${DB_NAME}
       DB_HOST: db
-      DB_PORT: ${DB_PORT}
-      ASPNETCORE_ENVIRONMENT: Development
+      DB_PORT: "5432"
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
       ASPNETCORE_URLS: http://0.0.0.0:5000
-      DOTNET_USE_POLLING_FILE_WATCHER: true
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+      TZ: Asia/Tokyo
+      # Keep exception notifications inside this container during security testing.
+      Discord__WebhookUrl: http://127.0.0.1:1/disabled
+      # Use a local-only signing key instead of the appsettings key.
+      Jwt__Key: ${DEV_JWT_KEY:-local-security-only-signing-key-32chars}
 
   db:
     image: postgres:17
@@ -70,11 +83,17 @@ services:
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: ${DB_NAME}
+      TZ: Asia/Tokyo
     volumes:
       - pg-data:/var/lib/postgresql/data
-      - ./infrastructure/db/init:/docker-entrypoint-initdb.d
+      - ./infrastructure/db/init:/docker-entrypoint-initdb.d:ro
     ports:
-      - "5433:5432"
+      - "127.0.0.1:${DEV_DB_PORT:-5434}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
 
   nginx:
     build:
@@ -85,21 +104,31 @@ services:
       - private-api
       - public-api
     ports:
-      - "${NGINX_HTTP_PORT}:80"
+      - "127.0.0.1:8080:80"
+      - "127.0.0.1:8443:443"
+    volumes:
+      - ./certs/local:/etc/nginx/certs:ro
 
   batch-auto-battle:
+    profiles: ["batch"]
     build:
       context: .
       dockerfile: ./batch/AutoBattle/Dockerfile.dev
     restart: "no"
+    depends_on:
+      - db
+    networks:
+      - portfolio-net
     environment:
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
       DB_NAME: ${DB_NAME}
       DB_HOST: db
-      DB_PORT: ${DB_PORT}
+      DB_PORT: "5432"
+      TZ: Asia/Tokyo
 
   batch-guitar-crawler:
+    profiles: ["batch"]
     build:
       context: ./batch/goBatch
       dockerfile: Dockerfile.dev
@@ -110,8 +139,10 @@ services:
       - .env.dev
     environment:
       ENV_FILE: .env.dev
+      TZ: Asia/Tokyo
 
   batch-job-crawler:
+    profiles: ["batch"]
     build:
       context: ./batch/goBatch
       dockerfile: Dockerfile.dev
@@ -122,8 +153,10 @@ services:
       - .env.dev
     environment:
       ENV_FILE: .env.dev
+      TZ: Asia/Tokyo
 
   batch-monitor:
+    profiles: ["batch"]
     build:
       context: ./batch/goBatch
       dockerfile: Dockerfile.dev
@@ -134,8 +167,10 @@ services:
       - .env.dev
     environment:
       ENV_FILE: .env.dev
+      TZ: Asia/Tokyo
 
   batch-db-archiver:
+    profiles: ["batch"]
     build:
       context: ./batch/goBatch
       dockerfile: Dockerfile.dev
@@ -147,3 +182,21 @@ services:
       - .env.dev
     environment:
       ENV_FILE: .env.dev
+      TZ: Asia/Tokyo
+
+  sitemap-generator:
+    profiles: ["batch"]
+    image: node:22.15.1
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    env_file:
+      - .env.dev
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      TZ: Asia/Tokyo
+    command: ["npm", "run", "sitemap"]
+    depends_on:
+      db:
+        condition: service_healthy

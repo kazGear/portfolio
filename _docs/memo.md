@@ -264,10 +264,25 @@ CLAUDE.md で Claude に記憶させる。一度書いておけば、以降は�
 
 # todos
 
-- 企画 EC・商品系サービスの検討(トレンド、価格遷移、在庫等様々な分析)
-- 企画 技術分析サービスの検討（実現可能かどうかから検討）
-- 企画 監視ダッシュボードサービスの検討(各サービスが生きてるか、実行されてるか確認するもの)
-- 企画 VPSに来た不審なアクセスを収集・分析するシステム
-- AWS 基礎履修
+- EC・商品系サービスの検討(トレンド、価格遷移、在庫等様々な分析)
+- 技術分析サービスの検討（実現可能かどうかから検討）
+- 監視ダッシュボードサービスの検討(各サービスが生きてるか、実行されてるか確認するもの)
 - モンスター画像 差し替え（約80件、背景透過png）
-- guitar crawler メーカー追加
+- ギターカラー分類バッチ（スタッシュに逃がしている）
+- Webゲーム制作（猫剣劇）
+- ソリューション内PJのドメインによる再分割、整理
+Monster：モンスター、スキル、状態異常、戦闘処理、関連DTO・サービス。PrivateApiとAutoBattleの両方から利用。
+User：ユーザー、ログイン、認証、ユーザー関連DTO・サービス。
+Guitar：PublicApiにあるギター関連Controllerは入口側に残し、検索サービスを切り出す。DBアクセスはRepositoryを利用。
+Job：PrivateApiのJobControllerとJobServiceに対応する求人検索機能。MonsterやUserとは独立したドメインとして扱うのが自然です。
+Batch：実行可能プロジェクトとして残し、Monsterなど必要なドメインライブラリを参照。バッチの実行処理と、再利用する業務ルールを分ける。
+SystemMonitor：機能の責任範囲を独立させ、実装時に専用プロジェクトとして追加。
+
+この構成では、PrivateApiはMonster／User／Job、PublicApiはGuitar、BatchはMonsterなどのライブラリを参照します。CSLibとRepositoryは共通プロジェクトとして現状維持できます。
+
+注意点
+
+今のPrivateApiでは、ServiceとDTOが PrivateApi 名前空間にまとまり、Controllerや共通ログ処理もそこを参照しています。
+ 移すときに、DTOを各ドメインへ振り分け、API共通のログ・認証・フィルターと業務機能を分ける必要があります。Repositoryは残せますが、そのSQL群をドメインごとのプロジェクトへ分けない限り、DB処理のプロジェクト境界は引き続きRepository内に残ります。
+また、Batchは現在PrivateApiを参照しているため、MonsterやBattleの処理を切り出した後は、Batchからそのライブラリを直接参照する形に変えるのがよさそうです。
+なお、CommonService、BattleReportService、ShopService、EditServiceなどは、名前だけで無理に共通プロジェクトへまとめず、実際に扱う業務データに応じて所属を決めるのがよいです。現時点の構成からは、求人機能を含めた上記の分割が第一案です。

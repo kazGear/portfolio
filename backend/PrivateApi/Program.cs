@@ -3,6 +3,7 @@ using CSLib.Middleware;
 using CSLib.Notify;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using PrivateApi.Hubs;
 using Serilog;
 
 using System.Text;
@@ -107,6 +108,9 @@ public class Startup
 
         // 通知設定
         services.AddHttpClient<INotify, NotifyDiscord>();
+
+        // リアルタイム配信
+        services.AddSignalR();
     }
 
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ILogger<Startup> logger)
@@ -145,7 +149,8 @@ public class Startup
                 name : "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
             endpoints.MapGet("/health", () => Results.Ok("Health check: OK"));
-            //endpoints.MapFallbackToFile("/index.html");
+            // リアルタイム配信
+            endpoints.MapHub<MonitorHub>("/hubs/monitor");
         });
         app.Use(async (context, next) =>
         {

@@ -141,6 +141,8 @@ export const URLS = {
     FETCH_WORK_PLACE_BY_PREFECTURE: `${PRIVATE_API_BASE_URL}/api/workPlaceByPrefecture/get`,
     FETCH_SALARY_RANGE_BY_FEATURE: `${PRIVATE_API_BASE_URL}/api/salaryRangeByFeature/get`,
     FETCH_SAVED_JOB_DATA_STATUS: `${PRIVATE_API_BASE_URL}/api/savedJobDataStatus/get`,
+    // 監視モニタ
+    RECEIVE_MONITOR_DATA: `${PRIVATE_API_BASE_URL}/hubs/monitor`,
     // その他
     UPLOAD_IMAGE: `${PRIVATE_API_BASE_URL}/api/common/imgUpload`
 } as const;

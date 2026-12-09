@@ -5,7 +5,7 @@ import { URLS } from "../lib/Constants";
 type MonitorMessage = {
     Message: string;
     ReceivedAt: string;
-    Data: number;
+    Data?: string;
 };
 
 const MonitorPage = () => {
@@ -14,7 +14,7 @@ const MonitorPage = () => {
 
     useEffect(() => {
         const connection = new HubConnectionBuilder()
-            .withUrl(URLS.RECEIVE_MONITOR_DATA)
+            .withUrl(URLS.RECEIVE_MONITOR)
             .withAutomaticReconnect()
             .build();
 

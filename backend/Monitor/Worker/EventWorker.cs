@@ -1,13 +1,14 @@
+using Monitor.Domain;
 using System.Net.Http.Json;
 
-namespace SystemMonitor
+namespace Monitor.Worker
 {
-    public class Worker : BackgroundService
+    public class EventWorker : BackgroundService
     {
-        private readonly ILogger<Worker> _logger;
+        private readonly ILogger<EventWorker> _logger;
         private readonly IConfiguration _configuration;
 
-        public Worker(ILogger<Worker> logger, IConfiguration configuration)
+        public EventWorker(ILogger<EventWorker> logger, IConfiguration configuration)
         {
             _logger = logger;
             _configuration = configuration;
@@ -18,12 +19,10 @@ namespace SystemMonitor
             var baseUrl = _configuration["ApiSettings:BaseUrl"]
                 ?? throw new InvalidOperationException("ApiSettings:BaseUrl is not configured.");
 
-
             using var client = new HttpClient
             {
                 BaseAddress = new Uri(baseUrl)
             };
-
 
             while (!stoppingToken.IsCancellationRequested)
             {
@@ -32,14 +31,18 @@ namespace SystemMonitor
                     _logger.LogInformation("Worker running at: {time}", DateTimeOffset.Now);
                 }
                 
-                int data = new Random().Next(10000);
+                var e = new Event()
+                {
+                    EventName = "not implement event monitor."
+                };
+
                 try
                 {
                     var response = await client.PostAsJsonAsync(
-                        "/api/monitor",
-                        data
+                        "/api/monitor/event",
+                        e
                     );
-                    Console.WriteLine($"送信結果: {(int)response.StatusCode}, 送信データ: {data}");
+                    Console.WriteLine($"送信結果: {(int)response.StatusCode}, 送信データ: {e.EventName}");
                 }
                 catch (Exception ex)
                 {

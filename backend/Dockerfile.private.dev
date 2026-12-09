@@ -12,4 +12,4 @@ RUN dotnet restore ./backend/PrivateApi/PrivateApi.csproj
 # ソースはComposeでマウントするためCOPYしない
 WORKDIR /src/backend/PrivateApi
 
-ENTRYPOINT ["dotnet", "run", "--project", "PrivateApi.csproj", "--urls", "http://0.0.0.0:5000"]
+ENTRYPOINT ["dotnet", "watch", "--project", "PrivateApi.csproj", "--urls", "http://0.0.0.0:5000"]

@@ -15,7 +15,7 @@ namespace PrivateApi.Controller
         }
 
         [HttpPost("api/monitor")]
-        public async Task<IActionResult> Receive([FromBody]int data)
+        public async Task<IActionResult> Monitor([FromBody]int data)
         {
             Console.WriteLine($"monitor controller received. {data}");
 

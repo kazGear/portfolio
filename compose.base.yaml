@@ -13,6 +13,15 @@ services:
     environment:
       TZ: Asia/Tokyo
 
+  monitor:
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - portfolio-net
+    environment:
+      TZ: Asia/Tokyo
+
   db:
     networks:
       - portfolio-net

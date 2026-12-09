@@ -5,6 +5,7 @@ WORKDIR /src
 
 # --- csproj を先にコピー（キャッシュ効率UP） ---
 COPY CSLib/CSLib.csproj ./CSLib/
+COPY Repository/Repository.csproj ./Repository/
 COPY PrivateApi/PrivateApi.csproj ./PrivateApi/
 
 
@@ -14,17 +15,9 @@ RUN dotnet restore ./PrivateApi/PrivateApi.csproj
 COPY . .
 
 # --- publish ---
-RUN dotnet publish ./PrivateApi/PrivateApi.csproj -c Release -o /app
+RUN dotnet publish ./PrivateApi/PrivateApi.csproj -c Release -o /app/publish
 
 # --- Runtime stage ---
 FROM mcr.microsoft.com/dotnet/aspnet:8.0
 
-WORKDIR /app
-
-COPY --from=build /app .
-
-ENV ASPNETCORE_URLS=http://0.0.0.0:5000
-
-# EXPOSE 5000
-
-ENTRYPOINT ["dotnet", "PrivateApi.dll"]
+COPY --from=build /app/publish /app/publish

@@ -13,18 +13,8 @@ RUN dotnet restore PublicApi/PublicApi.csproj
 # ソースをコピー
 COPY . .
 
-WORKDIR /src/PublicApi
-
-RUN dotnet publish -c Release -o /app/publish
+RUN dotnet publish PublicApi/PublicApi.csproj -c Release -o /app/publish
 
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
 
-WORKDIR /app
-
-COPY --from=build /app/publish .
-
-ENV ASPNETCORE_URLS=http://+:5000
-
-EXPOSE 5000
-
-ENTRYPOINT ["dotnet", "PublicApi.dll"]
+COPY --from=build /app/publish /app/publish

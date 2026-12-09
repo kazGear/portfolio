@@ -18,6 +18,10 @@ export default defineConfig({
     })
   ],
   server: {
+    watch: {
+      usePolling: true,
+      interval: 3000,
+    },
     proxy: {
       "/public": {
         target: "http://localhost:7170",

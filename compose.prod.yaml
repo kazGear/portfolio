@@ -49,11 +49,15 @@ services:
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
       ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:5000
+    working_dir: /app/publish
+    command: ["dotnet", "PublicApi.dll"]
     restart: always
-    depends_on:
-      - db
     expose:
       - "5000"
+    depends_on:
+      db:
+        condition: service_healthy
 
   private-api:
     build:
@@ -66,16 +70,21 @@ services:
       DB_HOST: ${DB_HOST}
       DB_PORT: ${DB_PORT}
       ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:5000
+    working_dir: /app/publish
+    command: ["dotnet", "PrivateApi.dll"]
     restart: always
-    depends_on:
-      - db
     expose:
       - "5000"
+    depends_on:
+      db:
+        condition: service_healthy
 
   db:
     image: postgres:17
     command: postgres -c timezone=Asia/Tokyo
     environment:
+      TZ: Asia/Tokyo
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: ${DB_NAME}
@@ -90,20 +99,23 @@ services:
       retries: 5
     ports:
       - "127.0.0.1:5433:5432"
+    networks:
+      - portfolio-net
 
   batch-auto-battle:
     build:
       context: .
       dockerfile: ./batch/AutoBattle/Dockerfile.prod
     restart: unless-stopped
-    depends_on:
-      - db
     environment:
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
       DB_NAME: ${DB_NAME}
       DB_HOST: ${DB_HOST}
       DB_PORT: ${DB_PORT}
+    depends_on:
+      db:
+        condition: service_healthy
 
   batch-guitar-crawler:
     build:
@@ -118,7 +130,8 @@ services:
     environment:
       ENV_FILE: .env.prod
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
   batch-job-crawler:
     build:
@@ -133,7 +146,8 @@ services:
     environment:
       ENV_FILE: .env.prod
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
   batch-monitor:
     build:
@@ -147,7 +161,8 @@ services:
     environment:
       ENV_FILE: .env.prod
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
   batch-db-archiver:
     build:
@@ -162,7 +177,8 @@ services:
     environment:
       ENV_FILE: .env.prod
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
   sitemap-generator:
     image: node:22.15.1
@@ -179,5 +195,6 @@ services:
         condition: service_healthy
 
 volumes:
+  pg-data:
   certbot-etc:
   certbot-var:

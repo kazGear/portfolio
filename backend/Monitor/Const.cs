@@ -1,6 +1,6 @@
 ﻿namespace Monitor
 {
-    public static class Component
+    public static class Category
     {
         public const string CPU = "cpu";
         public const string MEMORY = "memory";

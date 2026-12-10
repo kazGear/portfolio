@@ -15,7 +15,7 @@ namespace Monitor.Collector
         public Metric CollectNetworkReceived()
         {
             return new Metric() {
-                Component = Component.NETWORK,
+                Category = Category.NETWORK,
                 MetricName = MetricName.RECEIVE,
                 MetricType = MetricType.GAUGE,
                 Value = _stats.System.NetworkReceivedBytesPerSecond,
@@ -27,7 +27,7 @@ namespace Monitor.Collector
         {
             return new Metric()
             {
-                Component = Component.NETWORK,
+                Category = Category.NETWORK,
                 MetricName = MetricName.SENT,
                 MetricType = MetricType.GAUGE,
                 Value = _stats.System.NetworkSentBytesPerSecond,

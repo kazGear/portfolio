@@ -15,7 +15,7 @@ namespace Monitor.Collector
         public Metric CollectUsage()
         {
             return new Metric() {
-                Component = Component.MEMORY,
+                Category = Category.MEMORY,
                 MetricName = MetricName.USAGE,
                 MetricType = MetricType.GAUGE,
                 Value = _stats.System.MemoryUsedMegabytes,
@@ -27,7 +27,7 @@ namespace Monitor.Collector
         {
             return new Metric()
             {
-                Component = Component.MEMORY,
+                Category = Category.MEMORY,
                 MetricName = MetricName.TOTAL,
                 MetricType = MetricType.GAUGE,
                 Value = _stats.System.MemoryTotalMegabytes,

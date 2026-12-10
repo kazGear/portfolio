@@ -15,7 +15,7 @@ namespace Monitor.Collector
         //public Metric CollectUsage()
         //{
         //    return new Metric() {
-        //        Component = Component.SWAP,
+        //        Category = Category.SWAP,
         //        MetricName = MetricName.USAGE,
         //        MetricType = MetricType.GAUGE,
         //        Value = _stats.System.SwapUsedMegabytes, // swap の総量を取得している可能性あり
@@ -27,7 +27,7 @@ namespace Monitor.Collector
         {
             return new Metric()
             {
-                Component = Component.SWAP,
+                Category = Category.SWAP,
                 MetricName = MetricName.TOTAL,
                 MetricType = MetricType.GAUGE,
                 Value = _stats.System.SwapTotalMegabytes,

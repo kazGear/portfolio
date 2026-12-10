@@ -4,7 +4,7 @@ namespace Monitor.Domain
 {
     public class Metric
     {
-        public string? Component { get; set; }
+        public string? Category { get; set; }
 
         public string? MetricName { get; set; }
 
@@ -16,16 +16,19 @@ namespace Monitor.Domain
 
         public string? Unit { get; set; }
 
+        public string? InstanceId { get; set; }
+
         public JsonDocument? Others { get; set; } = null;
 
         public override string ToString()
         {
             return
-                Component + "\n" +
+                Category + "\n" +
                 MetricName + "\n" +
                 MetricType + "\n" +
                 CollectedAt.ToString() + "\n" +
                 $"value: {Value} {Unit}" + "\n" +
+                InstanceId + "\n" +
                 Others?.ToString() + "\n";
         }
     }

@@ -15,7 +15,7 @@ namespace Monitor.Collector
         public Metric CollectUsage()
         {
             return new Metric() {
-                Component = Component.CPU,
+                Category = Category.CPU,
                 MetricName = MetricName.USAGE,
                 MetricType = MetricType.GAUGE,
                 Value = _stats.System.CpuUtilizationPercent,

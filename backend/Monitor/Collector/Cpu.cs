@@ -12,9 +12,9 @@ namespace Monitor.Collector
             _stats = stats;
         }
 
-        public OsMetric CollectUsage()
+        public SystemMetric CollectUsage()
         {
-            return new OsMetric() {
+            return new SystemMetric() {
                 Component = Component.CPU,
                 MetricName = MetricName.USAGE,
                 MetricType = MetricType.GAUGE,

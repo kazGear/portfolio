@@ -12,9 +12,9 @@ namespace Monitor.Collector
             _stats = stats;
         }
 
-        public OsMetric CollectNetworkReceived()
+        public SystemMetric CollectNetworkReceived()
         {
-            return new OsMetric() {
+            return new SystemMetric() {
                 Component = Component.NETWORK,
                 MetricName = MetricName.RECEIVE,
                 MetricType = MetricType.GAUGE,
@@ -23,9 +23,9 @@ namespace Monitor.Collector
             };
         }
 
-        public OsMetric CollectNetworkSent()
+        public SystemMetric CollectNetworkSent()
         {
-            return new OsMetric()
+            return new SystemMetric()
             {
                 Component = Component.NETWORK,
                 MetricName = MetricName.SENT,

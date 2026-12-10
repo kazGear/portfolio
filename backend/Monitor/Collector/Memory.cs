@@ -12,9 +12,9 @@ namespace Monitor.Collector
             _stats = stats;
         }
 
-        public OsMetric CollectUsage()
+        public SystemMetric CollectUsage()
         {
-            return new OsMetric() {
+            return new SystemMetric() {
                 Component = Component.MEMORY,
                 MetricName = MetricName.USAGE,
                 MetricType = MetricType.GAUGE,
@@ -23,9 +23,9 @@ namespace Monitor.Collector
             };
         }
 
-        public OsMetric CollectTotal()
+        public SystemMetric CollectTotal()
         {
-            return new OsMetric()
+            return new SystemMetric()
             {
                 Component = Component.MEMORY,
                 MetricName = MetricName.TOTAL,

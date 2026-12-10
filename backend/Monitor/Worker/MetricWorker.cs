@@ -56,7 +56,7 @@ namespace Monitor.Worker
             }
         }
 
-        private IList<OsMetric> CollectOsMetrics()
+        private IList<SystemMetric> CollectOsMetrics()
         {
             return [
                 new Cpu(_stats).CollectUsage(),

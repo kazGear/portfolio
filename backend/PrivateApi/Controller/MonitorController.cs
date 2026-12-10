@@ -16,10 +16,10 @@ namespace PrivateApi.Controller
         }
 
         [HttpPost("api/monitor/metric")]
-        public async Task<IActionResult> ReceiveOsMetric([FromBody] IList<OsMetric> metrics)
+        public async Task<IActionResult> ReceiveSystemMetric([FromBody] IList<SystemMetric> metrics)
         {
             await _hubContext.Clients.All.SendAsync(
-                "ReceiveOsMetric",
+                "ReceiveSystemMetric",
                 new
                 {
                     Message = "metric APIからの通知",

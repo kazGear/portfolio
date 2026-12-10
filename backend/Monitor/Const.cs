@@ -7,26 +7,11 @@
         public const string DISK = "disk";
         public const string SWAP = "swap";
         public const string NETWORK = "network";
-        public const string PROCESS = "process";
-
-        public const string DOCKER = "docker";
-        public const string NGINX = "nginx";
-        public const string POSTGRESQL = "postgresql";
-
-        public const string API = "api";
-        public const string WORKER = "worker";
-        public const string BATCH = "batch";
     }
 
     public static class MetricName
     {
         public const string USAGE = "usage";
-        public const string AVAILABLE = "available";
-        public const string RATE = "rate";
-        public const string DURATION = "duration";
-        public const string LATENCY = "latency";
-        public const string RATIO = "ratio";
-        public const string COUNT = "count";
         public const string TOTAL = "total";
         public const string RECEIVE = "receive";
         public const string SENT = "sent";
@@ -68,11 +53,6 @@
         public const string GIGABYTE = "GB";
         public const string TERABYTE = "TB";
 
-        // Data rate
-        public const string BYTES_PER_SECOND = "B/s";
-        public const string KILOBYTES_PER_SECOND = "KB/s";
-        public const string MEGABYTES_PER_SECOND = "MB/s";
-
         // Time
         public const string HOUR = "hour";
         public const string MINUTE = "minute";
@@ -86,17 +66,5 @@
         public const string KILOHERTZ = "kHz";
         public const string MEGAHERTZ = "MHz";
         public const string GIGAHERTZ = "GHz";
-
-        // Network
-        public const string PACKETS = "packets";
-        public const string PACKETS_PER_SECOND = "packets/s";
-        public const string REQUESTS_PER_SECOND = "requests/s";
-        public const string TRANSACTIONS_PER_SECOND = "transactions/s";
-
-        // Ratio
-        public const string RATIO = "ratio";
-
-        // Load
-        public const string LOAD = "load";
     }
 }

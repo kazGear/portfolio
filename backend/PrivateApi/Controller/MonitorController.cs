@@ -21,7 +21,7 @@ namespace PrivateApi.Controller
             Console.WriteLine($"monitor controller received metric. {metric.MetricName}");
 
             await _hubContext.Clients.All.SendAsync(
-                "ReceiveMessage",
+                "ReceiveMetric",
                 new
                 {
                     Message = "metric APIからの通知",
@@ -39,7 +39,7 @@ namespace PrivateApi.Controller
             Console.WriteLine($"monitor controller event. {e.EventName}");
 
             await _hubContext.Clients.All.SendAsync(
-                "ReceiveMessage",
+                "ReceiveEvent",
                 new
                 {
                     Message = "event APIからの通知",

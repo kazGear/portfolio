@@ -2,14 +2,21 @@ import { useEffect, useState } from "react";
 import { HubConnectionBuilder } from "@microsoft/signalr";
 import { URLS } from "../lib/Constants";
 
-type MonitorMessage = {
+type Metric = {
+    Message: string;
+    ReceivedAt: string;
+    Data?: string;
+};
+
+type Event = {
     Message: string;
     ReceivedAt: string;
     Data?: string;
 };
 
 const MonitorPage = () => {
-    const [message, setMessage] = useState<MonitorMessage | null>(null);
+    const [metric, setMetric] = useState<Metric | null>(null);
+    const [event, setEvent] = useState<Event | null>(null);
     const [status, setStatus] = useState("Disconnected");
 
     useEffect(() => {
@@ -18,9 +25,14 @@ const MonitorPage = () => {
             .withAutomaticReconnect()
             .build();
 
-        connection.on("ReceiveMessage", (data: MonitorMessage) => {
+        connection.on("ReceiveMetric", (data: Metric) => {
             console.log(data);
-            setMessage(data);
+            setMetric(data);
+        });
+
+        connection.on("ReceiveEvent", (data: Event) => {
+            console.log(data);
+            setEvent(data);
         });
 
         connection.onreconnecting(() => setStatus("Reconnecting"));
@@ -49,11 +61,18 @@ const MonitorPage = () => {
         <h2>SignalR Monitor Test</h2>
         <p>Status: {status}</p>
 
-        {message && (
+        {metric && (
             <div>
-            <p>{message.Message}</p>
-            <p>{message.ReceivedAt}</p>
-            <p>{message.Data}</p>
+                <p>{metric.Message}</p>
+                <p>{metric.ReceivedAt}</p>
+                <p>{metric.Data}</p>
+            </div>
+        )}
+        {event && (
+            <div>
+                <p>{event.Message}</p>
+                <p>{event.ReceivedAt}</p>
+                <p>{event.Data}</p>
             </div>
         )}
         </div>

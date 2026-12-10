@@ -23,9 +23,9 @@ namespace Monitor.Collector
         //    };
         //}
 
-        public SystemMetric CollectTotal()
+        public Metric CollectTotal()
         {
-            return new SystemMetric()
+            return new Metric()
             {
                 Component = Component.SWAP,
                 MetricName = MetricName.TOTAL,

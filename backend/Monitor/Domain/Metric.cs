@@ -2,7 +2,7 @@
 
 namespace Monitor.Domain
 {
-    public class SystemMetric
+    public class Metric
     {
         public string? Component { get; set; }
 

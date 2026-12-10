@@ -25,7 +25,7 @@ const MonitorPage = () => {
             .withAutomaticReconnect()
             .build();
 
-        connection.on("ReceiveSystemMetric", (data: Metric) => {
+        connection.on("ReceiveMetric", (data: Metric) => {
             console.log(data);
             setMetric(data);
         });

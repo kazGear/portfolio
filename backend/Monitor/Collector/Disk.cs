@@ -12,9 +12,9 @@ namespace Monitor.Collector
             _stats = stats;
         }
 
-        public SystemMetric CollectUsage()
+        public Metric CollectUsage()
         {
-            return new SystemMetric() {
+            return new Metric() {
                 Component = Component.DISK,
                 MetricName = MetricName.USAGE,
                 MetricType = MetricType.GAUGE,
@@ -23,9 +23,9 @@ namespace Monitor.Collector
             };
         }
 
-        public SystemMetric CollectTotal()
+        public Metric CollectTotal()
         {
-            return new SystemMetric()
+            return new Metric()
             {
                 Component = Component.DISK,
                 MetricName = MetricName.TOTAL,

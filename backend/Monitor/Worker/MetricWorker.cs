@@ -1,4 +1,6 @@
+using Monitor.Collector;
 using Monitor.Domain;
+using PerformanceStatistics;
 using System.Net.Http.Json;
 
 namespace Monitor.Worker
@@ -7,42 +9,44 @@ namespace Monitor.Worker
     {
         private readonly ILogger<MetricWorker> _logger;
         private readonly IConfiguration _configuration;
+        private readonly IPerformanceStatistics _stats;
+        private readonly HttpClient _httpClient;
 
         public MetricWorker(ILogger<MetricWorker> logger, IConfiguration configuration)
         {
             _logger = logger;
             _configuration = configuration;
+            _stats = PerformanceStatisticsFactory.Create();
+            
+            var baseUrl = _configuration["ApiSettings:BaseUrl"]
+                ?? throw new InvalidOperationException("ApiSettings:BaseUrl is not configured.");
+
+            _httpClient = new HttpClient { BaseAddress = new Uri(baseUrl)};
+        }
+
+        public override void Dispose()
+        {
+            _stats.Dispose();
+            _httpClient.Dispose();
+            base.Dispose();
         }
 
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
-            var baseUrl = _configuration["ApiSettings:BaseUrl"]
-                ?? throw new InvalidOperationException("ApiSettings:BaseUrl is not configured.");
-
-            using var client = new HttpClient
+            if (_logger.IsEnabled(LogLevel.Information))
             {
-                BaseAddress = new Uri(baseUrl)
-            };
+                _logger.LogInformation("Worker started at: {time}", DateTimeOffset.Now);
+            }
 
             while (!stoppingToken.IsCancellationRequested)
             {
-                if (_logger.IsEnabled(LogLevel.Information))
-                {
-                    _logger.LogInformation("Worker running at: {time}", DateTimeOffset.Now);
-                }
-
-                var metric = new Metric()
-                {
-                    MetricName = "TmpMetricName",
-                };
-
                 try
                 {
-                    var response = await client.PostAsJsonAsync(
+                    var response = await _httpClient.PostAsJsonAsync(
                         "/api/monitor/metric",
-                        metric
+                        CollectOsMetrics()
                     );
-                    Console.WriteLine($"送信結果: {(int)response.StatusCode}, 送信データ: {metric.MetricName}");
+                    Console.WriteLine($"送信結果: {(int)response.StatusCode}, Metric Worker");
                 }
                 catch (Exception ex)
                 {
@@ -50,6 +54,24 @@ namespace Monitor.Worker
                 }
                 await Task.Delay(1000, stoppingToken);
             }
+        }
+
+        private IList<OsMetric> CollectOsMetrics()
+        {
+            return [
+                new Cpu(_stats).CollectUsage(),
+
+                new Memory(_stats).CollectUsage(),
+                new Memory(_stats).CollectTotal(),
+
+                new Disk(_stats).CollectUsage(),
+                new Disk(_stats).CollectTotal(),
+
+                new Swap(_stats).CollectTotal(),
+
+                new Network(_stats).CollectNetworkReceived(),
+                new Network(_stats).CollectNetworkSent(),
+            ];
         }
     }
 }

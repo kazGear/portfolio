@@ -1,4 +1,5 @@
 using Monitor.Domain;
+using PerformanceStatistics;
 using System.Net.Http.Json;
 
 namespace Monitor.Worker
@@ -7,11 +8,18 @@ namespace Monitor.Worker
     {
         private readonly ILogger<EventWorker> _logger;
         private readonly IConfiguration _configuration;
+        private readonly IPerformanceStatistics _stats;
 
         public EventWorker(ILogger<EventWorker> logger, IConfiguration configuration)
         {
             _logger = logger;
             _configuration = configuration;
+        }
+
+        public override void Dispose()
+        {
+            _stats.Dispose();
+            base.Dispose();
         }
 
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
@@ -24,16 +32,18 @@ namespace Monitor.Worker
                 BaseAddress = new Uri(baseUrl)
             };
 
+            if (_logger.IsEnabled(LogLevel.Information))
+            {
+                _logger.LogInformation("Worker started at: {time}", DateTimeOffset.Now)
+                    ;
+            }
+
             while (!stoppingToken.IsCancellationRequested)
             {
-                if (_logger.IsEnabled(LogLevel.Information))
-                {
-                    _logger.LogInformation("Worker running at: {time}", DateTimeOffset.Now);
-                }
                 
                 var e = new Event()
                 {
-                    EventName = "not implement event monitor."
+                    Message = "not implement event monitor."
                 };
 
                 try
@@ -42,7 +52,7 @@ namespace Monitor.Worker
                         "/api/monitor/event",
                         e
                     );
-                    Console.WriteLine($"送信結果: {(int)response.StatusCode}, 送信データ: {e.EventName}");
+                    Console.WriteLine($"送信結果: {(int)response.StatusCode}, 送信データ: {e.Message}");
                 }
                 catch (Exception ex)
                 {

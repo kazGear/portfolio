@@ -16,17 +16,15 @@ namespace PrivateApi.Controller
         }
 
         [HttpPost("api/monitor/metric")]
-        public async Task<IActionResult> ReceiveMetric([FromBody] Metric metric)
+        public async Task<IActionResult> ReceiveOsMetric([FromBody] IList<OsMetric> metrics)
         {
-            Console.WriteLine($"monitor controller received metric. {metric.MetricName}");
-
             await _hubContext.Clients.All.SendAsync(
-                "ReceiveMetric",
+                "ReceiveOsMetric",
                 new
                 {
                     Message = "metric APIからの通知",
                     ReceivedAt = DateTimeOffset.Now,
-                    Data = metric.MetricName,
+                    Data = metrics,
                 }
             );
 
@@ -36,7 +34,7 @@ namespace PrivateApi.Controller
         [HttpPost("api/monitor/event")]
         public async Task<IActionResult> ReceiveEvent([FromBody] Event e)
         {
-            Console.WriteLine($"monitor controller event. {e.EventName}");
+            Console.WriteLine($"monitor controller event. {e.Message}");
 
             await _hubContext.Clients.All.SendAsync(
                 "ReceiveEvent",

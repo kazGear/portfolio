@@ -1,7 +1,7 @@
 ﻿using Monitor.Domain;
-using PerformanceStatistics; 
+using PerformanceStatistics;
 
-namespace Monitor.Collector
+namespace Monitor.Collector.System
 {
     internal class Swap
     {
@@ -28,7 +28,7 @@ namespace Monitor.Collector
             return new Metric()
             {
                 Category = Category.SWAP,
-                MetricName = MetricName.TOTAL,
+                MetricName = MetricName.TOTAL_SIZE,
                 MetricType = MetricType.GAUGE,
                 Value = _stats.System.SwapTotalMegabytes,
                 Unit = Unit.MEGABYTE,

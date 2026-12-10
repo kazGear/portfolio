@@ -18,6 +18,13 @@ namespace PrivateApi.Controller
         [HttpPost("api/monitor/metric")]
         public async Task<IActionResult> ReceiveMetric([FromBody] IList<Metric> metrics)
         {
+            // TODO あとで消す
+            Console.WriteLine("proc count: " + metrics.Where(e => e.Category == "process").Count());
+            foreach (var metric in metrics)
+            {
+                Console.WriteLine(metric);
+            }
+
             await _hubContext.Clients.All.SendAsync(
                 "ReceiveMetric",
                 new

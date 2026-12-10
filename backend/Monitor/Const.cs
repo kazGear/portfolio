@@ -7,12 +7,13 @@
         public const string DISK = "disk";
         public const string SWAP = "swap";
         public const string NETWORK = "network";
+        public const string PROCESS = "process";
     }
 
     public static class MetricName
     {
         public const string USAGE = "usage";
-        public const string TOTAL = "total";
+        public const string TOTAL_SIZE = "total_size";
         public const string RECEIVE = "receive";
         public const string SENT = "sent";
     }

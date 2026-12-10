@@ -1,7 +1,7 @@
 ﻿using Monitor.Domain;
-using PerformanceStatistics; 
+using PerformanceStatistics;
 
-namespace Monitor.Collector
+namespace Monitor.Collector.System
 {
     internal class Memory
     {
@@ -28,7 +28,7 @@ namespace Monitor.Collector
             return new Metric()
             {
                 Category = Category.MEMORY,
-                MetricName = MetricName.TOTAL,
+                MetricName = MetricName.TOTAL_SIZE,
                 MetricType = MetricType.GAUGE,
                 Value = _stats.System.MemoryTotalMegabytes,
                 Unit = Unit.MEGABYTE,

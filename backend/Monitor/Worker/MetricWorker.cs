@@ -1,4 +1,4 @@
-using Monitor.Collector;
+using Monitor.Collector.System;
 using Monitor.Domain;
 using PerformanceStatistics;
 using System.Net.Http.Json;
@@ -40,11 +40,14 @@ namespace Monitor.Worker
 
             while (!stoppingToken.IsCancellationRequested)
             {
+                var metrics = new List<Metric>();
+                metrics.AddRange(CollectProcessMetrics());
+                metrics.AddRange(CollectSystemMetrics());
+
                 try
                 {
                     var response = await _httpClient.PostAsJsonAsync(
-                        "/api/monitor/metric",
-                        CollectOsMetrics()
+                        "/api/monitor/metric", metrics
                     );
                     Console.WriteLine($"送信結果: {(int)response.StatusCode}, Metric Worker");
                 }
@@ -56,7 +59,7 @@ namespace Monitor.Worker
             }
         }
 
-        private IList<Metric> CollectOsMetrics()
+        private IList<Metric> CollectSystemMetrics()
         {
             return [
                 new Cpu(_stats).CollectUsage(),
@@ -73,5 +76,36 @@ namespace Monitor.Worker
                 new Network(_stats).CollectNetworkSent(),
             ];
         }
+
+        private IList<Metric> CollectProcessMetrics()
+        {
+            var result = new List<Metric>();
+            var processes = _stats.GetAllProcesses();
+
+            // プロセス数を絞る。数が多すぎるため
+            var topCpuProcesses = processes
+                .OrderByDescending(process => process.CpuUtilizationPercent)
+                .Take(10)
+                .ToList();
+
+            foreach (IProcessCounters process in topCpuProcesses)
+            {
+                result.Add(new Process(process).CollectCpuUsage());
+            }
+
+            // プロセス数を絞る。数が多すぎるため
+            var topMemoryProcesses = processes
+                .OrderByDescending(process => process.WorkingSetMemory)
+                .Take(10)
+                .ToList();
+
+            foreach (IProcessCounters process in topMemoryProcesses)
+            {
+                result.Add(new Process(process).CollectMemoryUsage());
+            }
+
+            return result;
+        }
+
     }
 }

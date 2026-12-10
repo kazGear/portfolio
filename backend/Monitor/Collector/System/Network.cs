@@ -1,7 +1,7 @@
 ﻿using Monitor.Domain;
-using PerformanceStatistics; 
+using PerformanceStatistics;
 
-namespace Monitor.Collector
+namespace Monitor.Collector.System
 {
     internal class Network
     {

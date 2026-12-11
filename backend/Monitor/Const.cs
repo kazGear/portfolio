@@ -8,6 +8,7 @@
         public const string SWAP = "swap";
         public const string NETWORK = "network";
         public const string PROCESS = "process";
+        public const string NGINX = "nginx";
     }
 
     public static class MetricName

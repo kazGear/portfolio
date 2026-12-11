@@ -12,12 +12,14 @@ namespace Monitor.Collector.System
             _status = stats;
         }
 
-        public IList<Metric> Collect()
+        public Task<IList<Metric>> CollectAsync()
         {
-            return new List<Metric>()
+            IList<Metric> metrics = new List<Metric>()
             {
                 CollectTotalSize(),
             };
+
+            return Task.FromResult(metrics);
         }
 
         private Metric CollectTotalSize()

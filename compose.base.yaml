@@ -13,6 +13,11 @@ services:
     environment:
       TZ: Asia/Tokyo
 
+  monitor:
+    networks:
+      portfolio-net:
+        ipv4_address: 172.19.0.6
+
   # local DB を使用する。local docker DB は立ち上げない。prod のみ DB を定義している
   # db:
   #   networks:
@@ -64,3 +69,7 @@ services:
 
 networks:
   portfolio-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.19.0.0/16

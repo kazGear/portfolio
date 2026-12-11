@@ -4,6 +4,6 @@ namespace Monitor.Collector
 {
     public interface IMetricCollector
     {
-        public IList<Metric> Collect();
+        public Task<IList<Metric>> CollectAsync();
     }
 }

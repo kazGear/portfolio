@@ -12,13 +12,15 @@ namespace Monitor.Collector.System
             _stats = stats;
         }
 
-        public IList<Metric> Collect()
+        public Task<IList<Metric>> CollectAsync()
         {
-            return new List<Metric>()
+            IList<Metric> metrics = new List<Metric>()
             {
                 CollectNetworkReceived(),
                 CollectNetworkSent(),
             };
+
+            return Task.FromResult(metrics);
         }
 
         private Metric CollectNetworkReceived()

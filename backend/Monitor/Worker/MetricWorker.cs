@@ -42,7 +42,7 @@ namespace Monitor.Worker
 
             while (!stoppingToken.IsCancellationRequested)
             {
-                var metrics = CollectMetrics();
+                var metrics = await CollectMetrics();
                 
                 try
                 {
@@ -58,13 +58,13 @@ namespace Monitor.Worker
             }
         }
 
-        private IList<Metric> CollectMetrics()
+        private async Task<IList<Metric>> CollectMetrics()
         {
             var metrics = new List<Metric>();
 
             foreach (IMetricCollector collector in _collectors)
             {
-                metrics.AddRange(collector.Collect());
+                metrics.AddRange(await collector.CollectAsync());
             }
             return metrics;
         }

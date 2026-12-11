@@ -13,9 +13,9 @@ namespace Monitor.Collector.System
             _processCounters = stats.GetAllProcesses();
         }
 
-        public IList<Metric> Collect()
+        public Task<IList<Metric>> CollectAsync()
         {
-            var result = new List<Metric>();
+            IList<Metric> result = new List<Metric>();
 
             var topCpuProcesses = _processCounters
                 .OrderByDescending(process => process.CpuUtilizationPercent)
@@ -37,7 +37,7 @@ namespace Monitor.Collector.System
                 result.Add(CollectMemoryUsage(process));
             }
 
-            return result;
+            return Task.FromResult(result);
         }
 
         private Metric CollectCpuUsage(IProcessCounters process)

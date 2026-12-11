@@ -84,8 +84,9 @@ services:
     command: dotnet watch run --urls http://0.0.0.0:5000
     volumes:
       - ./backend:/src/backend
-    networks:
-      - portfolio-net
+    # networks:
+    #   portfolio-net:
+    #     ipv4_address: 172.19.0.6
     expose:
       - "5000"
     restart: unless-stopped
@@ -95,6 +96,8 @@ services:
       ArtifactsPath: /tmp/dotnet-artifacts/monitor
       UseArtifactsOutput: "true"
       ApiSettings__BaseUrl: http://private-api:5000
+      Nginx__Enabled: "true"
+      Nginx__StatusUrl: http://nginx:8080/nginx_status
 
   # local DB を使用する。local docker DB は立ち上げない。
   # db:

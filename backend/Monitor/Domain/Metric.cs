@@ -23,13 +23,13 @@ namespace Monitor.Domain
         public override string ToString()
         {
             return
-                Category + "\n" +
-                MetricName + "\n" +
-                MetricType + "\n" +
-                CollectedAt.ToString() + "\n" +
-                $"value: {Value} {Unit}" + "\n" +
-                InstanceId + "\n" +
-                Others?.ToString() + "\n";
+                $"category: {Category}\n" +
+                $"metric name: {MetricName}\n" +
+                $"metric type: {MetricType}\n" +
+                $"collected at: {CollectedAt.ToString()}\n" +
+                $"value: {Value} {Unit}\n" +
+                $"instance id: {InstanceId}\n" +
+                $"others: {Others?.ToString()}\n";
         }
     }
 }

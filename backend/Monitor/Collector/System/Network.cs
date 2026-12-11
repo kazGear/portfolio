@@ -3,7 +3,7 @@ using PerformanceStatistics;
 
 namespace Monitor.Collector.System
 {
-    internal class Network
+    public class Network : IMetricCollector
     {
         private readonly IPerformanceStatistics _stats;
 
@@ -12,7 +12,16 @@ namespace Monitor.Collector.System
             _stats = stats;
         }
 
-        public Metric CollectNetworkReceived()
+        public IList<Metric> Collect()
+        {
+            return new List<Metric>()
+            {
+                CollectNetworkReceived(),
+                CollectNetworkSent(),
+            };
+        }
+
+        private Metric CollectNetworkReceived()
         {
             return new Metric() {
                 Category = Category.NETWORK,
@@ -23,7 +32,7 @@ namespace Monitor.Collector.System
             };
         }
 
-        public Metric CollectNetworkSent()
+        private Metric CollectNetworkSent()
         {
             return new Metric()
             {

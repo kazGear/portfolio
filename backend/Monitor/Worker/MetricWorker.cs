@@ -1,6 +1,5 @@
-using Monitor.Collector.System;
+using Monitor.Collector;
 using Monitor.Domain;
-using PerformanceStatistics;
 using System.Net.Http.Json;
 
 namespace Monitor.Worker
@@ -9,24 +8,27 @@ namespace Monitor.Worker
     {
         private readonly ILogger<MetricWorker> _logger;
         private readonly IConfiguration _configuration;
-        private readonly IPerformanceStatistics _stats;
         private readonly HttpClient _httpClient;
+        private readonly IEnumerable<IMetricCollector> _collectors;
 
-        public MetricWorker(ILogger<MetricWorker> logger, IConfiguration configuration)
+        public MetricWorker(
+            ILogger<MetricWorker> logger,
+            IConfiguration configuration,
+            IEnumerable<IMetricCollector> collectors
+            )
         {
             _logger = logger;
             _configuration = configuration;
-            _stats = PerformanceStatisticsFactory.Create();
-            
+            _collectors = collectors;
+
             var baseUrl = _configuration["ApiSettings:BaseUrl"]
                 ?? throw new InvalidOperationException("ApiSettings:BaseUrl is not configured.");
 
-            _httpClient = new HttpClient { BaseAddress = new Uri(baseUrl)};
+            _httpClient = new HttpClient { BaseAddress = new Uri(baseUrl) };
         }
 
         public override void Dispose()
         {
-            _stats.Dispose();
             _httpClient.Dispose();
             base.Dispose();
         }
@@ -40,16 +42,13 @@ namespace Monitor.Worker
 
             while (!stoppingToken.IsCancellationRequested)
             {
-                var metrics = new List<Metric>();
-                metrics.AddRange(CollectProcessMetrics());
-                metrics.AddRange(CollectSystemMetrics());
-
+                var metrics = CollectMetrics();
+                
                 try
                 {
                     var response = await _httpClient.PostAsJsonAsync(
                         "/api/monitor/metric", metrics
                     );
-                    Console.WriteLine($"送信結果: {(int)response.StatusCode}, Metric Worker");
                 }
                 catch (Exception ex)
                 {
@@ -59,53 +58,15 @@ namespace Monitor.Worker
             }
         }
 
-        private IList<Metric> CollectSystemMetrics()
+        private IList<Metric> CollectMetrics()
         {
-            return [
-                new Cpu(_stats).CollectUsage(),
+            var metrics = new List<Metric>();
 
-                new Memory(_stats).CollectUsage(),
-                new Memory(_stats).CollectTotal(),
-
-                new Disk(_stats).CollectUsage(),
-                new Disk(_stats).CollectTotal(),
-
-                new Swap(_stats).CollectTotal(),
-
-                new Network(_stats).CollectNetworkReceived(),
-                new Network(_stats).CollectNetworkSent(),
-            ];
-        }
-
-        private IList<Metric> CollectProcessMetrics()
-        {
-            var result = new List<Metric>();
-            var processes = _stats.GetAllProcesses();
-
-            // プロセス数を絞る。数が多すぎるため
-            var topCpuProcesses = processes
-                .OrderByDescending(process => process.CpuUtilizationPercent)
-                .Take(10)
-                .ToList();
-
-            foreach (IProcessCounters process in topCpuProcesses)
+            foreach (IMetricCollector collector in _collectors)
             {
-                result.Add(new Process(process).CollectCpuUsage());
+                metrics.AddRange(collector.Collect());
             }
-
-            // プロセス数を絞る。数が多すぎるため
-            var topMemoryProcesses = processes
-                .OrderByDescending(process => process.WorkingSetMemory)
-                .Take(10)
-                .ToList();
-
-            foreach (IProcessCounters process in topMemoryProcesses)
-            {
-                result.Add(new Process(process).CollectMemoryUsage());
-            }
-
-            return result;
+            return metrics;
         }
-
     }
 }

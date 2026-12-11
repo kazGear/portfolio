@@ -19,7 +19,6 @@ namespace PrivateApi.Controller
         public async Task<IActionResult> ReceiveMetric([FromBody] IList<Metric> metrics)
         {
             // TODO あとで消す
-            Console.WriteLine("proc count: " + metrics.Where(e => e.Category == "process").Count());
             foreach (var metric in metrics)
             {
                 Console.WriteLine(metric);

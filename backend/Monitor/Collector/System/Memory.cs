@@ -3,7 +3,7 @@ using PerformanceStatistics;
 
 namespace Monitor.Collector.System
 {
-    internal class Memory
+    public class Memory : IMetricCollector
     {
         private readonly IPerformanceStatistics _stats;
 
@@ -12,7 +12,16 @@ namespace Monitor.Collector.System
             _stats = stats;
         }
 
-        public Metric CollectUsage()
+        public IList<Metric> Collect()
+        {
+            return new List<Metric>()
+            {
+                CollectUsage(),
+                CollectTotalSize(),
+            };
+        }
+
+        private Metric CollectUsage()
         {
             return new Metric() {
                 Category = Category.MEMORY,
@@ -23,7 +32,7 @@ namespace Monitor.Collector.System
             };
         }
 
-        public Metric CollectTotal()
+        private Metric CollectTotalSize()
         {
             return new Metric()
             {

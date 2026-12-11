@@ -3,34 +3,31 @@ using PerformanceStatistics;
 
 namespace Monitor.Collector.System
 {
-    internal class Swap
+    public class Swap : IMetricCollector
     {
-        private readonly IPerformanceStatistics _stats;
+        private readonly IPerformanceStatistics _status;
 
         public Swap(IPerformanceStatistics stats)
         {
-            _stats = stats;
+            _status = stats;
         }
 
-        //public Metric CollectUsage()
-        //{
-        //    return new Metric() {
-        //        Category = Category.SWAP,
-        //        MetricName = MetricName.USAGE,
-        //        MetricType = MetricType.GAUGE,
-        //        Value = _stats.System.SwapUsedMegabytes, // swap の総量を取得している可能性あり
-        //        Unit = Unit.MEGABYTE,
-        //    };
-        //}
+        public IList<Metric> Collect()
+        {
+            return new List<Metric>()
+            {
+                CollectTotalSize(),
+            };
+        }
 
-        public Metric CollectTotal()
+        private Metric CollectTotalSize()
         {
             return new Metric()
             {
                 Category = Category.SWAP,
                 MetricName = MetricName.TOTAL_SIZE,
                 MetricType = MetricType.GAUGE,
-                Value = _stats.System.SwapTotalMegabytes,
+                Value = _status.System.SwapTotalMegabytes,
                 Unit = Unit.MEGABYTE,
             };
         }

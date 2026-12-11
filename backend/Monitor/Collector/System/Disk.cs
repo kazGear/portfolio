@@ -3,34 +3,43 @@ using PerformanceStatistics;
 
 namespace Monitor.Collector.System
 {
-    internal class Disk
+    public class Disk : IMetricCollector
     {
-        private readonly IPerformanceStatistics _stats;
+        private readonly IPerformanceStatistics _status;
 
         public Disk(IPerformanceStatistics stats)
         {
-            _stats = stats;
+            _status = stats;
         }
 
-        public Metric CollectUsage()
+        public IList<Metric> Collect()
+        {
+            return new List<Metric>()
+            {
+                CollectUsage(),
+                CollectTotalSize(),
+            };
+        }
+
+        private Metric CollectUsage()
         {
             return new Metric() {
                 Category = Category.DISK,
                 MetricName = MetricName.USAGE,
                 MetricType = MetricType.GAUGE,
-                Value = _stats.System.TotalDiskUsedMegabytes,
+                Value = _status.System.TotalDiskUsedMegabytes,
                 Unit = Unit.MEGABYTE,
             };
         }
 
-        public Metric CollectTotal()
+        private Metric CollectTotalSize()
         {
             return new Metric()
             {
                 Category = Category.DISK,
                 MetricName = MetricName.TOTAL_SIZE,
                 MetricType = MetricType.GAUGE,
-                Value = _stats.System.TotalDiskSizeMegabytes,
+                Value = _status.System.TotalDiskSizeMegabytes,
                 Unit = Unit.MEGABYTE,
             };
         }

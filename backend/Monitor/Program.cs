@@ -14,7 +14,7 @@ builder.Services.AddTransient<IMetricCollector, Memory>();
 builder.Services.AddTransient<IMetricCollector, Disk>();
 builder.Services.AddTransient<IMetricCollector, Swap>();
 builder.Services.AddTransient<IMetricCollector, Network>();
-//builder.Services.AddTransient<Process>();
+builder.Services.AddTransient<IMetricCollector, Process>();
 
 builder.Services.AddHostedService<MetricWorker>();
 builder.Services.AddHostedService<EventWorker>();

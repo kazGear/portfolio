@@ -3,44 +3,67 @@ using PerformanceStatistics;
 
 namespace Monitor.Collector.System
 {
-    public class Process
+    public class Process : IMetricCollector
     {
-        //private readonly IProcessCounters _processCounter;
+        private readonly IReadOnlyList<IProcessCounters> _processCounters;
+        private readonly int _takeAmount = 10;
 
-        //public Process(IProcessCounters processCounter)
-        //{
-        //    _processCounter = processCounter;
-        //}
+        public Process(IPerformanceStatistics stats)
+        {
+            _processCounters = stats.GetAllProcesses();
+        }
 
-        //public Metric CollectCpuUsage()
-        //{
-        //    var processId = _processCounter.ProcessId.ToString();
-        //    var parentProcessId = _processCounter.ParentProcessId.ToString();
+        public IList<Metric> Collect()
+        {
+            var result = new List<Metric>();
 
-        //    return new Metric() {
-        //        Category = Category.PROCESS,
-        //        MetricName = _processCounter.ProcessName,
-        //        MetricType = MetricType.GAUGE,
-        //        Value = _processCounter.CpuUtilizationPercent,
-        //        Unit = Unit.PERCENT,
-        //        InstanceId = $"{processId}(parent: {parentProcessId})",
-        //    };
-        //}
+            var topCpuProcesses = _processCounters
+                .OrderByDescending(process => process.CpuUtilizationPercent)
+                .Take(_takeAmount)
+                .ToList();
 
-        //public Metric CollectMemoryUsage()
-        //{
-        //    var processId = _processCounter.ProcessId.ToString();
-        //    var parentProcessId = _processCounter.ParentProcessId.ToString();
+            foreach (IProcessCounters process in topCpuProcesses)
+            {
+                result.Add(CollectCpuUsage(process));
+            }
 
-        //    return new Metric()
-        //    {
-        //        Category = Category.PROCESS,
-        //        MetricName = _processCounter.ProcessName,
-        //        MetricType = MetricType.GAUGE,
-        //        Value = _processCounter.WorkingSetMemory / 1024 / 1024,
-        //        Unit = Unit.MEGABYTE,
-        //        InstanceId = $"{processId}(parent: {parentProcessId})",
-        //    };
-        //}
+            var topMemoryProcesses = _processCounters
+                .OrderByDescending(process => process.WorkingSetMemory)
+                .Take(_takeAmount)
+                .ToList();
+
+            foreach (IProcessCounters process in topMemoryProcesses)
+            {
+                result.Add(CollectMemoryUsage(process));
+            }
+
+            return result;
+        }
+
+        private Metric CollectCpuUsage(IProcessCounters process)
+        {
+            return new Metric()
+            {
+                Category = Category.PROCESS,
+                MetricName = process.ProcessName,
+                MetricType = MetricType.GAUGE,
+                Value = process.CpuUtilizationPercent,
+                Unit = Unit.PERCENT,
+                InstanceId = $"{process.ProcessId}(parent: {process.ParentProcessId})",
+            };
+        }
+
+        private Metric CollectMemoryUsage(IProcessCounters process)
+        {
+            return new Metric()
+            {
+                Category = Category.PROCESS,
+                MetricName = process.ProcessName,
+                MetricType = MetricType.GAUGE,
+                Value = process.WorkingSetMemory / 1024 / 1024,
+                Unit = Unit.MEGABYTE,
+                InstanceId = $"{process.ProcessId}(parent: {process.ParentProcessId})",
+            };
+        }
     }
 }

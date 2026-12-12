@@ -1,5 +1,3 @@
-name: portfolio-prod
-
 services:
   nginx:
     build:

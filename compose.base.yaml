@@ -13,11 +13,13 @@ services:
     environment:
       TZ: Asia/Tokyo
 
-  db:
-    networks:
-      - portfolio-net
-    environment:
-      TZ: Asia/Tokyo
+
+  # local DB を使用する。local docker DB は立ち上げない。prod のみ DB を定義している
+  # db:
+  #   networks:
+  #     - portfolio-net
+  #   environment:
+  #     TZ: Asia/Tokyo
 
   nginx:
     networks:
@@ -26,56 +28,41 @@ services:
       TZ: Asia/Tokyo
 
   batch-auto-battle:
-    depends_on:
-      - db
     networks:
       - portfolio-net
     environment:
       TZ: Asia/Tokyo
 
   batch-guitar-crawler:
-    depends_on:
-      - db
     networks:
       - portfolio-net
     environment:
       TZ: Asia/Tokyo
 
   batch-job-crawler:
-    depends_on:
-      - db
     networks:
       - portfolio-net
     environment:
       TZ: Asia/Tokyo
 
   batch-monitor:
-    depends_on:
-      - db
     networks:
       - portfolio-net
     environment:
       TZ: Asia/Tokyo
 
   batch-db-archiver:
-    depends_on:
-      - db
     networks:
       - portfolio-net
     environment:
       TZ: Asia/Tokyo
 
   sitemap-generator:
-    depends_on:
-      db:
-        condition: service_healthy
     networks:
       - portfolio-net
     environment:
       TZ: Asia/Tokyo
 
-volumes:
-  pg-data:
-
 networks:
   portfolio-net:
+    driver: bridge

@@ -2,13 +2,12 @@ name: portfolio-dev
 
 services:
   frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile.dev
+    image: node:22.15.1
     working_dir: /app
+    command: sh -c "npm ci && npm run dev -- --host"
     volumes:
       - ./frontend:/app
-      - /app/node_modules
+      - frontend_node_modules:/app/node_modules
     expose:
       - "5173"
     networks:
@@ -18,117 +17,142 @@ services:
       - private-api
     environment:
       TZ: Asia/Tokyo
-      # Browser requests stay same-origin through Nginx; never use production API URLs here.
       VITE_PUBLIC_API_BASE_URL: ${VITE_PUBLIC_API_BASE_URL:-}
       VITE_PRIVATE_API_BASE_URL: ${VITE_PRIVATE_API_BASE_URL:-}
 
   public-api:
-    build:
-      context: .
-      dockerfile: backend/Dockerfile.public.dev
+    image: mcr.microsoft.com/dotnet/sdk:8.0
     working_dir: /src/backend/PublicApi
     volumes:
-      - ./backend/PublicApi:/src/backend/PublicApi
-      - ./backend/CSLib:/src/backend/CSLib
-      - ./backend/Repository:/src/backend/Repository
+      - ./backend:/src/backend
     expose:
       - "5000"
-    depends_on:
-      db:
-        condition: service_healthy
+    command: ["dotnet", "watch", "--non-interactive", "run", "--urls", "http://0.0.0.0:5000"]
     environment:
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
       DB_NAME: ${DB_NAME}
-      DB_HOST: db
-      DB_PORT: "5432"
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
       ASPNETCORE_URLS: http://0.0.0.0:5000
+      ArtifactsPath: /tmp/dotnet-artifacts/public-api
+      UseArtifactsOutput: "true"
       DOTNET_USE_POLLING_FILE_WATCHER: "true"
       TZ: Asia/Tokyo
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:5000/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 5m
 
   private-api:
-    build:
-      context: .
-      dockerfile: backend/Dockerfile.private.dev
+    image: mcr.microsoft.com/dotnet/sdk:8.0
     working_dir: /src/backend/PrivateApi
     volumes:
-      - ./backend/PrivateApi:/src/backend/PrivateApi
-      - ./backend/CSLib:/src/backend/CSLib
-      - ./backend/Repository:/src/backend/Repository
+      - ./backend:/src/backend
     expose:
       - "5000"
-    depends_on:
-      db:
-        condition: service_healthy
+    command: ["dotnet", "watch", "--non-interactive", "run", "--urls", "http://0.0.0.0:5000"]
     environment:
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
       DB_NAME: ${DB_NAME}
-      DB_HOST: db
-      DB_PORT: "5432"
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
       ASPNETCORE_URLS: http://0.0.0.0:5000
+      ArtifactsPath: /tmp/dotnet-artifacts/private-api
+      UseArtifactsOutput: "true"
       DOTNET_USE_POLLING_FILE_WATCHER: "true"
       TZ: Asia/Tokyo
       # Keep exception notifications inside this container during security testing.
       Discord__WebhookUrl: http://127.0.0.1:1/disabled
       # Use a local-only signing key instead of the appsettings key.
       Jwt__Key: ${DEV_JWT_KEY:-local-security-only-signing-key-32chars}
-
-  db:
-    image: postgres:17
-    command: postgres -c timezone=Asia/Tokyo
-    environment:
-      POSTGRES_USER: ${DB_USER}
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
-      POSTGRES_DB: ${DB_NAME}
-      TZ: Asia/Tokyo
-    volumes:
-      - pg-data:/var/lib/postgresql/data
-      - ./infrastructure/db/init:/docker-entrypoint-initdb.d:ro
-    ports:
-      - "127.0.0.1:${DEV_DB_PORT:-5434}:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:5000/health"]
       interval: 5s
       timeout: 3s
-      retries: 20
+      retries: 3
+      start_period: 5m
+
+  monitor:
+    image: mcr.microsoft.com/dotnet/sdk:8.0
+    working_dir: /src/backend/Monitor
+    command: dotnet watch run --urls http://0.0.0.0:5000
+    volumes:
+      - ./backend:/src/backend
+    networks:
+      portfolio-net:
+        ipv4_address: 172.20.0.6
+    expose:
+      - "5000"
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Tokyo
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+      ArtifactsPath: /tmp/dotnet-artifacts/monitor
+      UseArtifactsOutput: "true"
+      ApiSettings__BaseUrl: http://private-api:5000
+      Nginx__Enabled: "true"
+      Nginx__StatusUrl: http://nginx:8080/nginx_status
+
+  # local DB を使用する。local docker DB は立ち上げない。
+  # db:
+  #   image: postgres:17
+  #   command: postgres -c timezone=Asia/Tokyo
+  #   environment:
+  #     POSTGRES_USER: ${DB_USER}
+  #     POSTGRES_PASSWORD: ${DB_PASSWORD}
+  #     POSTGRES_DB: ${DB_NAME}
+  #     TZ: Asia/Tokyo
+  #   volumes:
+  #     - pg-data:/var/lib/postgresql/data
+  #     - ./infrastructure/db/init:/docker-entrypoint-initdb.d:ro
+  #   ports:
+  #     - "127.0.0.1:${DEV_DB_PORT:-5434}:5432"
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+  #     interval: 5s
+  #     timeout: 3s
+  #     retries: 20
 
   nginx:
-    build:
-      context: .
-      dockerfile: ./infrastructure/nginx/Dockerfile.dev
+    image: nginx:1.25-alpine
     depends_on:
-      - frontend
-      - private-api
-      - public-api
+      frontend:
+        condition: service_started
+      private-api:
+        condition: service_healthy
+      public-api:
+        condition: service_healthy
     ports:
       - "127.0.0.1:8080:80"
       - "127.0.0.1:8443:443"
     volumes:
       - ./certs/local:/etc/nginx/certs:ro
+      - ./infrastructure/nginx/nginx.dev.conf:/etc/nginx/nginx.conf:ro
 
   batch-auto-battle:
-    profiles: ["batch"]
+    profiles: ["batch"] # 必要時のみ起動
     build:
       context: .
       dockerfile: ./batch/AutoBattle/Dockerfile.dev
     restart: "no"
-    depends_on:
-      - db
     networks:
       - portfolio-net
     environment:
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
       DB_NAME: ${DB_NAME}
-      DB_HOST: db
-      DB_PORT: "5432"
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
       TZ: Asia/Tokyo
 
   batch-guitar-crawler:
-    profiles: ["batch"]
+    profiles: ["batch"] # 必要時のみ起動
     build:
       context: ./batch/goBatch
       dockerfile: Dockerfile.dev
@@ -142,7 +166,7 @@ services:
       TZ: Asia/Tokyo
 
   batch-job-crawler:
-    profiles: ["batch"]
+    profiles: ["batch"] # 必要時のみ起動
     build:
       context: ./batch/goBatch
       dockerfile: Dockerfile.dev
@@ -156,7 +180,7 @@ services:
       TZ: Asia/Tokyo
 
   batch-monitor:
-    profiles: ["batch"]
+    profiles: ["batch"] # 必要時のみ起動
     build:
       context: ./batch/goBatch
       dockerfile: Dockerfile.dev
@@ -170,7 +194,7 @@ services:
       TZ: Asia/Tokyo
 
   batch-db-archiver:
-    profiles: ["batch"]
+    profiles: ["batch"] # 必要時のみ起動
     build:
       context: ./batch/goBatch
       dockerfile: Dockerfile.dev
@@ -185,7 +209,7 @@ services:
       TZ: Asia/Tokyo
 
   sitemap-generator:
-    profiles: ["batch"]
+    profiles: ["batch"] # 必要時のみ起動
     image: node:22.15.1
     working_dir: /app
     volumes:
@@ -193,10 +217,16 @@ services:
     env_file:
       - .env.dev
     environment:
-      DB_HOST: db
-      DB_PORT: 5432
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
       TZ: Asia/Tokyo
     command: ["npm", "run", "sitemap"]
-    depends_on:
-      db:
-        condition: service_healthy
+
+volumes:
+  frontend_node_modules:
+
+networks:
+  portfolio-net:
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24

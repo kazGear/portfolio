@@ -14,6 +14,7 @@ import GuitarGalleryDetailPage from "./pages/GuitarGalleryDetailPage";
 import CareerPage from "./pages/CareerPage";
 import JobPage from "./pages/JobPage";
 import JobAnalyzePage from "./pages/JobAnalyzePage";
+import MonitorPage from "./pages/MonitorPage";
 import ErrorPage from "./pages/ErrorPage";
 import CommonErrorBoundary from "./components/common/CommonErrorBoundary";
 import { COLORS, SIZE } from "./lib/Constants";
@@ -49,6 +50,7 @@ function App() {
                     <Route path={"/CareerPage"} element={<CareerPage />} />
                     <Route path={"/JobPage"} element={<JobPage />} />
                     <Route path={"/JobAnalyzePage"} element={<JobAnalyzePage />} />
+                    <Route path={"/MonitorPage"} element={<MonitorPage />} />
                     <Route path={"/ErrorPage"} element={<ErrorPage />} />
                 </Routes>
             </Main>

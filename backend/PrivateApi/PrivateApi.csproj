@@ -10,6 +10,9 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Update="appsettings.Development.json">
+      <CopyToPublishDirectory>Never</CopyToPublishDirectory>
+    </Content>
     <Content Remove="Properties\launchSettings.Development.json" />
     <Content Remove="Properties\launchSettings.Production.json" />
   </ItemGroup>
@@ -35,6 +38,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\CSLib\CSLib.csproj" />
+    <ProjectReference Include="..\Monitor\Monitor.csproj" />
     <ProjectReference Include="..\Repository\Repository.csproj" />
   </ItemGroup>
 

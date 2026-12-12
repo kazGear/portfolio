@@ -1,0 +1,15 @@
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+
+COPY Monitor/Monitor.csproj ./Monitor/
+RUN dotnet restore ./Monitor/Monitor.csproj
+
+COPY Monitor/ ./Monitor/
+RUN dotnet publish ./Monitor/Monitor.csproj \
+    -c Release \
+    --no-restore \
+    -o /app/publish
+
+FROM mcr.microsoft.com/dotnet/runtime:8.0
+WORKDIR /app/publish
+COPY --from=build /app/publish ./

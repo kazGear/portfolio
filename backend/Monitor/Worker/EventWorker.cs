@@ -8,7 +8,6 @@ namespace Monitor.Worker
     {
         private readonly ILogger<EventWorker> _logger;
         private readonly IConfiguration _configuration;
-        //private readonly IPerformanceStatistics _stats;
 
         public EventWorker(ILogger<EventWorker> logger, IConfiguration configuration)
         {
@@ -18,7 +17,6 @@ namespace Monitor.Worker
 
         public override void Dispose()
         {
-            //_stats.Dispose();
             base.Dispose();
         }
 
@@ -34,8 +32,7 @@ namespace Monitor.Worker
 
             if (_logger.IsEnabled(LogLevel.Information))
             {
-                _logger.LogInformation("Worker started at: {time}", DateTimeOffset.Now)
-                    ;
+                _logger.LogInformation("Worker started at: {time}", DateTimeOffset.Now);
             }
 
             while (!stoppingToken.IsCancellationRequested)

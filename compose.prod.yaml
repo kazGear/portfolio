@@ -1,3 +1,5 @@
+name: portfolio-prod
+
 services:
   nginx:
     build:
@@ -20,6 +22,11 @@ services:
         done &
         exec nginx -g "daemon off;"
       '
+    depends_on:
+      public-api:
+        condition: service_started
+      private-api:
+        condition: service_started
 
   certbot:
     image: certbot/certbot
@@ -79,6 +86,25 @@ services:
     depends_on:
       db:
         condition: service_healthy
+
+  monitor:
+    networks:
+      portfolio-net:
+        ipv4_address: 172.21.0.6
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.monitor.prod
+    working_dir: /app/publish
+    command: ["dotnet", "Monitor.dll"]
+    environment:
+      DOTNET_ENVIRONMENT: Production
+      ApiSettings__BaseUrl: http://private-api:5000
+      Nginx__Enabled: "true"
+      Nginx__StatusUrl: http://nginx:8080/nginx_status
+    restart: always
+    depends_on:
+      private-api:
+        condition: service_started
 
   db:
     image: postgres:17
@@ -198,3 +224,9 @@ volumes:
   pg-data:
   certbot-etc:
   certbot-var:
+
+networks:
+  portfolio-net:
+    ipam:
+      config:
+        - subnet: 172.21.0.0/24

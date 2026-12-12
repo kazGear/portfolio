@@ -84,9 +84,9 @@ services:
     command: dotnet watch run --urls http://0.0.0.0:5000
     volumes:
       - ./backend:/src/backend
-    # networks:
-    #   portfolio-net:
-    #     ipv4_address: 172.19.0.6
+    networks:
+      portfolio-net:
+        ipv4_address: 172.20.0.6
     expose:
       - "5000"
     restart: unless-stopped
@@ -224,3 +224,9 @@ services:
 
 volumes:
   frontend_node_modules:
+
+networks:
+  portfolio-net:
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24

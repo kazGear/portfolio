@@ -124,12 +124,12 @@ const IndexPage = () => {
                 </ContentsFrame>
             </Div>
 
-            <Div>
+            {/* <Div>
                 <ContentsFrame>
-                    {/* 監視モニタページ */}
+                    // 監視モニタページ
                     <ToMonitorBlock/>
                 </ContentsFrame>
-            </Div>
+            </Div> */}
 
             <h3 style={{
                 color: `${COLORS.ACCENT_FONT_PINK}`,

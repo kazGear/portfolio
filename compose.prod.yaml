@@ -88,6 +88,7 @@ services:
         condition: service_healthy
 
   monitor:
+    profiles: ["monitor"] # 完成したらこの行は削除する。完成までは起動しないようにしておく。
     networks:
       portfolio-net:
         ipv4_address: 172.21.0.6

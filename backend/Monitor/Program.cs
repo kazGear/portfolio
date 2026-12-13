@@ -20,6 +20,8 @@ builder.Services.AddTransient<IMetricCollector, Swap>();
 builder.Services.AddTransient<IMetricCollector, Network>();
 builder.Services.AddTransient<IMetricCollector, Process>();
 
+builder.Services.AddTransient<IMetricCollector, GarbageCollection>();
+
 var nginxEnabled = configuration.GetValue<bool>("Nginx:Enabled");
 if (nginxEnabled)
 {

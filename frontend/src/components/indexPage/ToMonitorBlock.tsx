@@ -14,7 +14,7 @@ const Description = styled.p`
 
 const classOfAnime: string = "noneAnimation";
 
-const ToGuitarGalleryBlock = () => {
+const ToMonitorBlock = () => {
     return (
         <div>
             <Slink to={"/MonitorPage"}>
@@ -30,4 +30,4 @@ const ToGuitarGalleryBlock = () => {
     );
 };
 
-export default ToGuitarGalleryBlock;
+export default ToMonitorBlock;

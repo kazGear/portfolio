@@ -12,7 +12,6 @@ import ToGuitarGalleryBlock from "../components/indexPage/ToGuitarGalleryBlock";
 import ToCareerPageBlock from "../components/indexPage/ToCareerPageBlock";
 import ToJobBlock from "../components/indexPage/ToJobBlock";
 import ToJobAnalyzeBlock from "../components/indexPage/ToJobAnalyzeBlock";
-import ToMonitorBlock from "../components/indexPage/ToMonitorBlock";
 
 const LinkFrame = styled.div`
     width: 90%;

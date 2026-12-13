@@ -1,6 +1,6 @@
-﻿using CSLib.Const;
+using CSLib.Const;
 
-namespace Repository.Repository.sql
+namespace PrivateApi.Sql
 {
     /// <summary>
     /// SQL文格納クラス

@@ -1,4 +1,4 @@
-﻿using CSLib.Lib;
+﻿using CSLib.Database;
 using PrivateApi.Common._Log;
 using PrivateApi.Domain._GameSystem;
 using PrivateApi.Domain.DTO;

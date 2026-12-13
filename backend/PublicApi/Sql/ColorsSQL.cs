@@ -1,21 +1,21 @@
-﻿namespace Repository.Repository.sql.publicApi;
+namespace PublicApi.Sql;
 
 /// <summary>
 /// SQL文格納クラス
 /// </summary>
-public static class MakersSQL
+public static class ColorsSQL
 {
-    public static string GetMakers()
+    public static string GetColors()
     {
         string SQL = @"
                 SELECT 
-                       'maker' AS Category,
+                       'color' AS Category,
                        value   AS Code,
                        name    AS Name
                   FROM
                        m_code
                  WHERE
-                       code_id = 'guitar_makers'
+                       code_id = 'guitar_colors'
               ORDER BY
                        Name ASC
                      ;

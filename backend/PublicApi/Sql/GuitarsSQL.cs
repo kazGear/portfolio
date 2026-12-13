@@ -1,4 +1,4 @@
-﻿namespace Repository.Repository.sql.publicApi;
+namespace PublicApi.Sql;
 
 /// <summary>
 /// SQL文格納クラス

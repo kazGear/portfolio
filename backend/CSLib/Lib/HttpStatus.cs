@@ -1,4 +1,4 @@
-﻿namespace CSLib.Lib
+﻿namespace CSLib.Database
 {
     public class HttpStatus
     {

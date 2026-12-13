@@ -16,9 +16,6 @@ $targets = @(
     "$root\backend\CSLib\bin",
     "$root\backend\CSLib\obj",
 
-    "$root\backend\Repository\bin",
-    "$root\backend\Repository\obj",
-
     "$root\batch\AutoBattle\bin",
     "$root\batch\AutoBattle\obj",
 

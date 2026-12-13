@@ -1,4 +1,4 @@
-﻿namespace Repository.Repository
+namespace CSLib.Database
 {
     /// <summary>
     /// DBインターフェイス

@@ -5,7 +5,7 @@ WORKDIR /src
 
 # --- csproj を先にコピー（キャッシュ効率UP） ---
 COPY CSLib/CSLib.csproj ./CSLib/
-COPY Repository/Repository.csproj ./Repository/
+COPY Monitor/Monitor.csproj ./Monitor/
 COPY PrivateApi/PrivateApi.csproj ./PrivateApi/
 
 

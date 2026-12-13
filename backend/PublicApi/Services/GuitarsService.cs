@@ -1,9 +1,9 @@
-﻿using CSLib.Lib;
+using CSLib.Database;
 using Dapper;
 using PublicApi.RequestDtos;
 using PublicApi.ResponseDtos;
-using Repository.Repository;
-using Repository.Repository.sql.publicApi;
+using CSLib.Database;
+using PublicApi.Sql;
 using System.Text;
 
 namespace PublicApi.Services

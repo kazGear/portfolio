@@ -1,8 +1,8 @@
-﻿using Dapper;
+using Dapper;
 using Npgsql;
 using System.Data;
 
-namespace Repository.Repository
+namespace CSLib.Database
 {
     public class PostgreSQL : IDisposable, IDatabase
     {

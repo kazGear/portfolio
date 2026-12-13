@@ -1,4 +1,4 @@
-﻿using CSLib.Lib;
+﻿using CSLib.Database;
 using PrivateApi.Domain.DTO;
 using PrivateApi.Service;
 using Microsoft.AspNetCore.Mvc;

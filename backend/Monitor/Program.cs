@@ -1,15 +1,15 @@
-using CSLib.Lib;
+using CSLib.Database;
 using Monitor.Collector;
 using Monitor.Collector.System;
 using Monitor.Collector.WebServer;
 using Monitor.Worker;
 using PerformanceStatistics;
-using Repository.Repository;
+using CSLib.Database;
 
 var builder = Host.CreateApplicationBuilder(args);
 var configuration = builder.Configuration;
 
-// DI“o˜^
+// DIï¿½oï¿½^
 Console.WriteLine($"conf: {configuration}");
 builder.Services.AddSingleton<IDatabase>(
     _ => new PostgreSQL(ConnectionString.Get(configuration))

@@ -1,6 +1,6 @@
-﻿using Monitor.Domain;
+using Monitor.Domain;
 using PerformanceStatistics;
-using Repository.Repository;
+using CSLib.Database;
 
 namespace Monitor.Collector.System
 {

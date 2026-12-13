@@ -5,7 +5,6 @@ WORKDIR /src
 # ソリューションとcsprojだけ先にコピー（キャッシュ効率UP）
 COPY KazApi.sln .
 COPY PublicApi/PublicApi.csproj PublicApi/
-COPY Repository/Repository.csproj Repository/
 COPY CSLib/CSLib.csproj CSLib/
 
 RUN dotnet restore PublicApi/PublicApi.csproj

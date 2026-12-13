@@ -28,7 +28,7 @@ services:
       - nuget_packages:/root/.nuget/packages
     expose:
       - "5000"
-    command: ["dotnet", "watch", "--non-interactive", "run", "--urls", "http://0.0.0.0:5000"]
+    command: ["sh", "-c", "dotnet restore && dotnet watch --non-interactive run --urls http://0.0.0.0:5000"]
     environment:
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
@@ -57,7 +57,7 @@ services:
       - nuget_packages:/root/.nuget/packages
     expose:
       - "5000"
-    command: ["dotnet", "watch", "--non-interactive", "run", "--urls", "http://0.0.0.0:5000"]
+    command: ["sh", "-c", "dotnet restore && dotnet watch --non-interactive run --urls http://0.0.0.0:5000"]
     environment:
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
@@ -85,7 +85,7 @@ services:
   monitor:
     image: mcr.microsoft.com/dotnet/sdk:8.0
     working_dir: /src/backend/Monitor
-    command: dotnet watch run --urls http://0.0.0.0:5000
+    command: sh -c "dotnet restore && dotnet watch run --urls http://0.0.0.0:5000"
     volumes:
       - ./backend:/src/backend
       - nuget_packages:/root/.nuget/packages

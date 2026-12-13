@@ -12,7 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | `frontend/` | React 18 + Vite + TypeScript + styled-components | SPA（全サービス共通のUI） |
 | `backend/PublicApi/` | ASP.NET Core 8 (net8.0) | 認証不要の公開REST API（`/public/v1/...`） |
 | `backend/PrivateApi/` | ASP.NET Core 8 (net8.0) | アプリ用API（`/api/...`）。JWT認証あり |
-| `backend/CSLib/`, `backend/Repository/` | C# クラスライブラリ | 共通基盤（ログ・通知・例外・定数）とDapper+Npgsqlのデータアクセス |
+| `backend/CSLib/` | C# クラスライブラリ | 共通基盤（ログ・通知・例外・定数）とDapper+NpgsqlのDBアクセス |
 | `batch/goBatch/` | Go 1.26（モジュール `github.com/kazGear/portfolio/goBatch`） | スクレイピング・バッチ監視・DBアーカイブ |
 | `batch/AutoBattle/` | C# コンソール | 毎日の自動バトル実行バッチ（PrivateApiのDomain層を再利用） |
 | `infrastructure/` | nginx, PostgreSQL 17 初期化SQL | リバースプロキシ、DB init |
@@ -138,7 +138,7 @@ prodのcomposeに frontend サービスは存在しない。HTTPSはnginxで終�
 
 `Controller → Service → IDatabase(PostgreSQL/Dapper) → sql/*SQL.cs`
 
-- SQL文は `backend/Repository/Repository/sql/` の `static class XxxSQL` に文字列として集約。
+- SQL文は各APIプロジェクトの `Sql/` フォルダにある `static class XxxSQL` に文字列として集約。
   検索条件は `CreateConditions()` などでSQL断片を組み立て、値は必ず Dapper の `DynamicParameters` でバインドする。
 - Controller は `new XxxService(configuration)` で直接生成する（Serviceの DI 登録はしていない）。
 - 接続文字列は `CSLib/Lib/ConnectionString.Get()` が決定する。

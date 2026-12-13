@@ -27,7 +27,7 @@ builder.Services.AddTransient<IMetricCollector, Process>();
 
 builder.Services.AddTransient<IMetricCollector, GarbageCollection>();
 
-builder.Services.AddTransient<IMetricCollector, Posgre>();
+builder.Services.AddTransient<IMetricCollector, Postgres>();
 
 var nginxEnabled = configuration.GetValue<bool>("Nginx:Enabled");
 if (nginxEnabled)

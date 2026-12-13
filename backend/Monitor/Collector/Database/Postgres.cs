@@ -4,12 +4,12 @@ using CSLib.Database;
 
 namespace Monitor.Collector.System
 {
-    public class Posgre : IMetricCollector
+    public class Postgres : IMetricCollector
     {
         private readonly IDatabase _db;
         private readonly IPerformanceStatistics _stats;
 
-        public Posgre(IPerformanceStatistics stats, IDatabase db)
+        public Postgres(IPerformanceStatistics stats, IDatabase db)
         {
             _db = db;
             _stats = stats;
@@ -28,7 +28,6 @@ namespace Monitor.Collector.System
             {
                 Console.WriteLine(e.ToString());
             }
-
 
             IList<Metric> metrics = new List<Metric>()
             {

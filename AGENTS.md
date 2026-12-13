@@ -5,7 +5,7 @@ This file provides guidance to Codex (Codex.ai/code) when working with code in t
 ## リポジトリ概要
 
 複数のWebサービス（Monster Battle Arena / Guitar Gallery / web版経歴書 / 案件検索・分析）を
-1つのプラットフォームへ統合するモノレポ。4つのランタイムが同居する。
+1つのプラットフォームへ統合するモノレポ。フロントエンド、API、常駐監視ワーカー、Go / C# バッチの複数ランタイムが同居する。
 
 | ディレクトリ | 技術 | 役割 |
 | --- | --- | --- |
@@ -13,6 +13,7 @@ This file provides guidance to Codex (Codex.ai/code) when working with code in t
 | `backend/PublicApi/` | ASP.NET Core 8 (net8.0) | 認証不要の公開REST API（`/public/v1/...`） |
 | `backend/PrivateApi/` | ASP.NET Core 8 (net8.0) | アプリ用API（`/api/...`）。JWT認証あり |
 | `backend/CSLib/` | C# クラスライブラリ | 共通基盤（ログ・通知・例外・定数）とDapper+NpgsqlのDBアクセス |
+| `backend/Monitor/` | .NET 8 Worker Service | CPU・メモリ・ディスク・ネットワーク・PostgreSQL・Nginx等を監視し、PrivateApi経由でメトリクス／イベントを配信 |
 | `batch/goBatch/` | Go 1.26（モジュール `github.com/kazGear/portfolio/goBatch`） | スクレイピング・バッチ監視・DBアーカイブ |
 | `batch/AutoBattle/` | C# コンソール | 毎日の自動バトル実行バッチ（PrivateApiのDomain層を再利用） |
 | `infrastructure/` | nginx, PostgreSQL 17 初期化SQL | リバースプロキシ、DB init |
@@ -73,7 +74,12 @@ dotnet run --project backend/PublicApi     # http://localhost:7170 (swagger)
 dotnet run --project backend/PrivateApi    # http://localhost:5000
 ```
 
-テストプロジェクトは存在しない。C#バッチの動作確認はSwaggerから該当APIを叩く運用。
+C#のテストプロジェクトは存在しない。APIの動作確認はSwaggerから該当APIを叩く運用。
+監視ワーカーの開発起動:
+
+```bash
+dotnet run --project backend/Monitor
+```
 
 ### batch (Go)
 
@@ -91,8 +97,8 @@ go run ./cmd/dbArchiver    # pg_dump によるDBバックアップ
 テストがあるのは `internal/crawler/scraper/*_test.go` と `pkg/utils/utils_test.go` のみ。
 
 注意: Dockerイメージ（`batch/goBatch/Dockerfile.dev|prod`）は `guitar` / `batchMonitor` /
-`dbArchiver` の3つしかビルドしない。`cmd/job` はコンテナに含まれないため、追加するなら
-Dockerfile と `cron/*.txt` の両方に追記が必要。
+`dbArchiver` / `job` の4つをビルドする。バッチを追加したらDockerfileと対応する
+`cron/*.txt`、`compose.*.yaml` のサービス設定も確認する。
 
 ### DB
 
@@ -197,6 +203,7 @@ prodのcomposeに frontend サービスは存在しない。HTTPSはnginxで終�
 | `batch-db-archiver` | 20:30 | DBダンプを `infrastructure/db/backup/` へ |
 | `batch-guitar-crawler` | 21:01 | ギター情報クロール |
 | `batch-monitor` | 09:00 | バッチ実行状況の異常検知 → Discord |
+| `batch-job-crawler` | 10:00 | 案件情報クロール |
 
 cronファイルは**末尾を改行（LF）で終わらせる**こと。CRLFが混ざるとcronが起動しない。
 `entrypoint.sh` が `printenv > /etc/environment` してから cron を前面起動する仕組みのため、

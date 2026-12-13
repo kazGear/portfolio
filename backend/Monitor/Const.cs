@@ -9,6 +9,7 @@
         public const string NETWORK = "network";
         public const string PROCESS = "process";
         public const string NGINX = "nginx";
+        public const string DOTNET = "dotnet";
     }
 
     public static class MetricName
@@ -17,6 +18,10 @@
         public const string TOTAL_SIZE = "total_size";
         public const string RECEIVE = "receive";
         public const string SENT = "sent";
+        public const string TOTAL_PAUSE_TIME = "total_pause_time";
+        public const string HEAP_SIZE = "heap_size";
+        public const string FRAGMENTED_SIZE = "fragmented_size";
+        public const string TOTAL_COMMITED_SIZE = "total_committed_size";
     }
 
     public static class EventName

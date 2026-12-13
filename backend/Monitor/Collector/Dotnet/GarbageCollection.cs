@@ -1,44 +1,81 @@
 ﻿using Monitor.Domain;
 using PerformanceStatistics;
-using System.ComponentModel;
-using System.Diagnostics.Metrics;
-using System.Diagnostics.Tracing;
 
 namespace Monitor.Collector.System
 {
     public class GarbageCollection : IMetricCollector
     {
-        private readonly IPerformanceStatistics _stats;
-
         public GarbageCollection(IPerformanceStatistics stats)
         {
-            _stats = stats;
+
         }
 
         public Task<IList<Metric>> CollectAsync()
         {
-            Console.WriteLine("not implement: metric garbage collection.");
-
             IList<Metric> metrics = new List<Metric>()
             {
-                CollectUsage()
+                CollectTotalPauseTime(),
+                CollectHeapSize(),
+                CollectFragmentedSize(),
+                CollectTotalCommitted(),
             };
 
             return Task.FromResult(metrics);
         }
 
-        private Metric CollectUsage()
+        private Metric CollectTotalPauseTime()
         {
             var totalPauseDuration = GC.GetTotalPauseDuration();
-            var totalMomeryFalse = GC.GetTotalMemory(false);
-            var totalMomeryTrue = GC.GetTotalMemory(true);
+            var milliseconds = totalPauseDuration.Milliseconds;
 
             return new Metric() {
-                //Category = Category.CPU,
-                //MetricName = MetricName.USAGE,
-                //MetricType = MetricType.GAUGE,
-                //Value = _stats.System.CpuUtilizationPercent,
-                //Unit = Unit.PERCENT,
+                Category = Category.DOTNET,
+                MetricName = MetricName.TOTAL_PAUSE_TIME,
+                MetricType = MetricType.COUNTER,
+                Value = milliseconds,
+                Unit = Unit.MILLISECOND,
+            };
+        }
+
+        private Metric CollectHeapSize()
+        {
+            var value = GC.GetGCMemoryInfo().HeapSizeBytes;
+
+            return new Metric()
+            {
+                Category = Category.DOTNET,
+                MetricName = MetricName.HEAP_SIZE,
+                MetricType = MetricType.GAUGE,
+                Value = value,
+                Unit = Unit.BYTE,
+            };
+        }
+
+        private Metric CollectFragmentedSize()
+        {
+            var value = GC.GetGCMemoryInfo().FragmentedBytes;
+
+            return new Metric()
+            {
+                Category = Category.DOTNET,
+                MetricName = MetricName.FRAGMENTED_SIZE,
+                MetricType = MetricType.GAUGE,
+                Value = value,
+                Unit = Unit.BYTE,
+            };
+        }
+
+        private Metric CollectTotalCommitted()
+        {
+            var value = GC.GetGCMemoryInfo().TotalCommittedBytes;
+
+            return new Metric()
+            {
+                Category = Category.DOTNET,
+                MetricName = MetricName.TOTAL_COMMITED_SIZE,
+                MetricType = MetricType.GAUGE,
+                Value = value,
+                Unit = Unit.BYTE,
             };
         }
     }

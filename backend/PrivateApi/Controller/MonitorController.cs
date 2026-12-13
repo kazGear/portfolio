@@ -18,12 +18,6 @@ namespace PrivateApi.Controller
         [HttpPost("api/monitor/metric")]
         public async Task<IActionResult> ReceiveMetric([FromBody] IList<Metric> metrics)
         {
-            // TODO あとで消す
-            foreach (var metric in metrics)
-            {
-                Console.WriteLine(metric);
-            }
-
             await _hubContext.Clients.All.SendAsync(
                 "ReceiveMetric",
                 new

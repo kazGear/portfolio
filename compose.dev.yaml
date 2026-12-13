@@ -25,6 +25,7 @@ services:
     working_dir: /src/backend/PublicApi
     volumes:
       - ./backend:/src/backend
+      - nuget_packages:/root/.nuget/packages
     expose:
       - "5000"
     command: ["dotnet", "watch", "--non-interactive", "run", "--urls", "http://0.0.0.0:5000"]
@@ -39,6 +40,7 @@ services:
       ArtifactsPath: /tmp/dotnet-artifacts/public-api
       UseArtifactsOutput: "true"
       DOTNET_USE_POLLING_FILE_WATCHER: "true"
+      NUGET_PACKAGES: /root/.nuget/packages
       TZ: Asia/Tokyo
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:5000/health"]
@@ -52,6 +54,7 @@ services:
     working_dir: /src/backend/PrivateApi
     volumes:
       - ./backend:/src/backend
+      - nuget_packages:/root/.nuget/packages
     expose:
       - "5000"
     command: ["dotnet", "watch", "--non-interactive", "run", "--urls", "http://0.0.0.0:5000"]
@@ -66,6 +69,7 @@ services:
       ArtifactsPath: /tmp/dotnet-artifacts/private-api
       UseArtifactsOutput: "true"
       DOTNET_USE_POLLING_FILE_WATCHER: "true"
+      NUGET_PACKAGES: /root/.nuget/packages
       TZ: Asia/Tokyo
       # Keep exception notifications inside this container during security testing.
       Discord__WebhookUrl: http://127.0.0.1:1/disabled
@@ -84,6 +88,7 @@ services:
     command: dotnet watch run --urls http://0.0.0.0:5000
     volumes:
       - ./backend:/src/backend
+      - nuget_packages:/root/.nuget/packages
     networks:
       portfolio-net:
         ipv4_address: 172.20.0.6
@@ -93,6 +98,7 @@ services:
     environment:
       TZ: Asia/Tokyo
       DOTNET_USE_POLLING_FILE_WATCHER: "true"
+      NUGET_PACKAGES: /root/.nuget/packages
       ArtifactsPath: /tmp/dotnet-artifacts/monitor
       UseArtifactsOutput: "true"
       ApiSettings__BaseUrl: http://private-api:5000
@@ -224,6 +230,7 @@ services:
 
 volumes:
   frontend_node_modules:
+  nuget_packages:
 
 networks:
   portfolio-net:

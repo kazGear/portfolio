@@ -97,6 +97,11 @@ services:
     restart: unless-stopped
     environment:
       TZ: Asia/Tokyo
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
       DOTNET_USE_POLLING_FILE_WATCHER: "true"
       NUGET_PACKAGES: /root/.nuget/packages
       ArtifactsPath: /tmp/dotnet-artifacts/monitor

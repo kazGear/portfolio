@@ -30,7 +30,8 @@ namespace Repository.Repository
         /// </summary>
         public void Dispose()
         {
-            throw new NotImplementedException();
+            Connection?.Dispose();
+            Transaction?.Dispose();
         }
 
         /// <summary>

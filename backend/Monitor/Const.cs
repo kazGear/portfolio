@@ -12,6 +12,53 @@ namespace Monitor
         public const string DOTNET = "dotnet";
         public const string RUNTIME = "runtime";
     }
+    
+    public static class MetricType
+    {
+        /// <summary>
+        /// 特定の瞬間の計測値
+        /// </summary>
+        public const string GAUGE = "gauge";
+
+        /// <summary>
+        /// 累積値
+        /// </summary>
+        public const string COUNTER = "counter";
+    }
+
+    public static class Severity
+    {
+        public const string INFO = "info";
+        public const string WARNING = "warning";
+        public const string CRITICAL = "critical";
+    }
+
+    public static class Unit
+    {
+        public const string COUNT = "count";
+        public const string PERCENT = "%";
+
+        // Data size
+        public const string BYTE = "B";
+        public const string KILOBYTE = "KB";
+        public const string MEGABYTE = "MB";
+        public const string GIGABYTE = "GB";
+        public const string TERABYTE = "TB";
+
+        // Time
+        public const string HOUR = "hour";
+        public const string MINUTE = "minute";
+        public const string SECOND = "second";
+        public const string MILLISECOND = "millisecond";
+        public const string MICROSECOND = "microsecond";
+        public const string NANOSECOND = "nanosecond";
+
+        // Frequency
+        public const string HERTZ = "Hz";
+        public const string KILOHERTZ = "kHz";
+        public const string MEGAHERTZ = "MHz";
+        public const string GIGAHERTZ = "GHz";
+    }
 
     public static class MetricName
     {
@@ -79,52 +126,5 @@ namespace Monitor
 
     public static class EventName
     {
-    }
-
-    public static class MetricType
-    {
-        /// <summary>
-        /// 特定の瞬間の計測値
-        /// </summary>
-        public const string GAUGE = "gauge";
-
-        /// <summary>
-        /// 累積値
-        /// </summary>
-        public const string COUNTER = "counter";
-    }
-
-    public static class Severity
-    {
-        public const string INFO = "info";
-        public const string WARNING = "warning";
-        public const string CRITICAL = "critical";
-    }
-
-    public static class Unit
-    {
-        public const string COUNT = "count";
-        public const string PERCENT = "%";
-
-        // Data size
-        public const string BYTE = "B";
-        public const string KILOBYTE = "KB";
-        public const string MEGABYTE = "MB";
-        public const string GIGABYTE = "GB";
-        public const string TERABYTE = "TB";
-
-        // Time
-        public const string HOUR = "hour";
-        public const string MINUTE = "minute";
-        public const string SECOND = "second";
-        public const string MILLISECOND = "millisecond";
-        public const string MICROSECOND = "microsecond";
-        public const string NANOSECOND = "nanosecond";
-
-        // Frequency
-        public const string HERTZ = "Hz";
-        public const string KILOHERTZ = "kHz";
-        public const string MEGAHERTZ = "MHz";
-        public const string GIGAHERTZ = "GHz";
     }
 }

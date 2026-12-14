@@ -8,19 +8,19 @@ namespace Monitor.Collector.Dotnet
         {
             IList<Metric> metrics = new List<Metric>()
             {
-                CollectTotalPauseTime(),
-                CollectHeapSize(),
-                CollectFragmentedSize(),
-                CollectTotalCommitted(),
-                CollectGeneration0CollectionCount(),
-                CollectGeneration1CollectionCount(),
-                CollectGeneration2CollectionCount(),
+                TotalPauseTime(),
+                HeapSize(),
+                FragmentedSize(),
+                TotalCommitted(),
+                Generation0CollectionCount(),
+                Generation1CollectionCount(),
+                Generation2CollectionCount(),
             };
 
             return Task.FromResult(metrics);
         }
 
-        private Metric CollectTotalPauseTime()
+        private Metric TotalPauseTime()
         {
             var totalPauseDuration = GC.GetTotalPauseDuration();
 
@@ -34,7 +34,7 @@ namespace Monitor.Collector.Dotnet
             };
         }
 
-        private Metric CollectHeapSize()
+        private Metric HeapSize()
         {
             var value = GC.GetGCMemoryInfo().HeapSizeBytes;
 
@@ -48,7 +48,7 @@ namespace Monitor.Collector.Dotnet
             };
         }
 
-        private Metric CollectFragmentedSize()
+        private Metric FragmentedSize()
         {
             var value = GC.GetGCMemoryInfo().FragmentedBytes;
 
@@ -62,7 +62,7 @@ namespace Monitor.Collector.Dotnet
             };
         }
 
-        private Metric CollectTotalCommitted()
+        private Metric TotalCommitted()
         {
             var value = GC.GetGCMemoryInfo().TotalCommittedBytes;
 
@@ -76,7 +76,7 @@ namespace Monitor.Collector.Dotnet
             };
         }
 
-        private Metric CollectGeneration0CollectionCount()
+        private Metric Generation0CollectionCount()
         {
             return new Metric()
             {
@@ -88,7 +88,7 @@ namespace Monitor.Collector.Dotnet
             };
         }
 
-        private Metric CollectGeneration1CollectionCount()
+        private Metric Generation1CollectionCount()
         {
             return new Metric()
             {
@@ -100,7 +100,7 @@ namespace Monitor.Collector.Dotnet
             };
         }
 
-        private Metric CollectGeneration2CollectionCount()
+        private Metric Generation2CollectionCount()
         {
             return new Metric()
             {

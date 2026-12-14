@@ -8,16 +8,16 @@ namespace Monitor.Collector.Dotnet
         {
             IList<Metric> metrics = new List<Metric>()
             {
-                CollectThreadPoolThreadCount(),
-                CollectThreadPoolPendingWorkItemCount(),
-                CollectThreadPoolCompletedWorkItemCount(),
-                CollectLockContentionCount(),
+                ThreadPoolThreadCount(),
+                ThreadPoolPendingWorkItemCount(),
+                ThreadPoolCompletedWorkItemCount(),
+                LockContentionCount(),
             };
 
             return Task.FromResult(metrics);
         }
 
-        private Metric CollectThreadPoolThreadCount()
+        private Metric ThreadPoolThreadCount()
         {
             return new Metric()
             {
@@ -29,7 +29,7 @@ namespace Monitor.Collector.Dotnet
             };
         }
 
-        private Metric CollectThreadPoolPendingWorkItemCount()
+        private Metric ThreadPoolPendingWorkItemCount()
         {
             return new Metric()
             {
@@ -41,7 +41,7 @@ namespace Monitor.Collector.Dotnet
             };
         }
 
-        private Metric CollectThreadPoolCompletedWorkItemCount()
+        private Metric ThreadPoolCompletedWorkItemCount()
         {
             return new Metric()
             {
@@ -53,7 +53,7 @@ namespace Monitor.Collector.Dotnet
             };
         }
 
-        private Metric CollectLockContentionCount()
+        private Metric LockContentionCount()
         {
             return new Metric()
             {

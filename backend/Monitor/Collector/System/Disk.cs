@@ -16,14 +16,14 @@ namespace Monitor.Collector.System
         {
             IList<Metric> metrics = new List<Metric>()
             {
-                CollectUsage(),
-                CollectTotalSize(),
+                Usage(),
+                TotalSize(),
             };
 
             return Task.FromResult(metrics);
         }
 
-        private Metric CollectUsage()
+        private Metric Usage()
         {
             return new Metric() {
                 Category = Category.DISK,
@@ -34,7 +34,7 @@ namespace Monitor.Collector.System
             };
         }
 
-        private Metric CollectTotalSize()
+        private Metric TotalSize()
         {
             return new Metric()
             {

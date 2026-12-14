@@ -24,7 +24,7 @@ namespace Monitor.Collector.System
 
             foreach (IProcessCounters process in topCpuProcesses)
             {
-                result.Add(CollectCpuUsage(process));
+                result.Add(CpuUsage(process));
             }
 
             var topMemoryProcesses = _processCounters
@@ -34,13 +34,13 @@ namespace Monitor.Collector.System
 
             foreach (IProcessCounters process in topMemoryProcesses)
             {
-                result.Add(CollectMemoryUsage(process));
+                result.Add(MemoryUsage(process));
             }
 
             return Task.FromResult(result);
         }
 
-        private Metric CollectCpuUsage(IProcessCounters process)
+        private Metric CpuUsage(IProcessCounters process)
         {
             return new Metric()
             {
@@ -53,7 +53,7 @@ namespace Monitor.Collector.System
             };
         }
 
-        private Metric CollectMemoryUsage(IProcessCounters process)
+        private Metric MemoryUsage(IProcessCounters process)
         {
             return new Metric()
             {

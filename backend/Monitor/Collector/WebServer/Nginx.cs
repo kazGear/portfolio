@@ -20,8 +20,8 @@ namespace Monitor.Collector.WebServer
             try
             {
                 using var response = await _httpClient.GetAsync(_statusUrl);
-                //response.EnsureSuccessStatusCode();
                 var content = await response.Content.ReadAsStringAsync();
+
                 Console.WriteLine("not implement: metric nginx.");
             } catch (Exception e)
             {

@@ -16,13 +16,13 @@ namespace Monitor.Collector.System
         {
             IList<Metric> metrics = new List<Metric>()
             {
-                CollectUsage()
+                Usage()
             };
 
             return Task.FromResult(metrics);
         }
 
-        private Metric CollectUsage()
+        private Metric Usage()
         {
             return new Metric() {
                 Category = Category.CPU,

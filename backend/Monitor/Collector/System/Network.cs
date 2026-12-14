@@ -16,14 +16,14 @@ namespace Monitor.Collector.System
         {
             IList<Metric> metrics = new List<Metric>()
             {
-                CollectNetworkReceived(),
-                CollectNetworkSent(),
+                NetworkReceived(),
+                NetworkSent(),
             };
 
             return Task.FromResult(metrics);
         }
 
-        private Metric CollectNetworkReceived()
+        private Metric NetworkReceived()
         {
             return new Metric() {
                 Category = Category.NETWORK,
@@ -34,7 +34,7 @@ namespace Monitor.Collector.System
             };
         }
 
-        private Metric CollectNetworkSent()
+        private Metric NetworkSent()
         {
             return new Metric()
             {

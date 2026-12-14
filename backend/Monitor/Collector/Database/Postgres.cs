@@ -22,7 +22,7 @@ namespace Monitor.Collector.System
                 Console.WriteLine($"not implement: metric posgre.");
                 var data = await _db.Select<int>("SELECT 1;");
                 var d = data.First();
-                Console.WriteLine($"get from sql: {d}");
+                Console.WriteLine($"get value from sql: {d}");
             }
             catch (Exception e)
             {
@@ -31,13 +31,13 @@ namespace Monitor.Collector.System
 
             IList<Metric> metrics = new List<Metric>()
             {
-                CollectUsage()
+                tmp()
             };
 
             return metrics;
         }
 
-        private Metric CollectUsage()
+        private Metric tmp()
         {
         
             return new Metric()

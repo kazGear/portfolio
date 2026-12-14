@@ -16,13 +16,13 @@ namespace Monitor.Collector.System
         {
             IList<Metric> metrics = new List<Metric>()
             {
-                CollectTotalSize(),
+                TotalSize(),
             };
 
             return Task.FromResult(metrics);
         }
 
-        private Metric CollectTotalSize()
+        private Metric TotalSize()
         {
             return new Metric()
             {

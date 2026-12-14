@@ -1,5 +1,6 @@
 using CSLib.Database;
 using Monitor.Collector;
+using Monitor.Collector.Dotnet;
 using Monitor.Collector.System;
 using Monitor.Collector.WebServer;
 using Monitor.Worker;
@@ -33,6 +34,7 @@ builder.Services.AddTransient<IMetricCollector, Network>();
 builder.Services.AddTransient<IMetricCollector, Process>();
 
 builder.Services.AddTransient<IMetricCollector, GarbageCollection>();
+builder.Services.AddTransient<IMetricCollector, Runtime>();
 
 builder.Services.AddTransient<IMetricCollector, Postgres>();
 

@@ -1,4 +1,4 @@
-﻿namespace Monitor
+namespace Monitor
 {
     public static class Category
     {
@@ -10,18 +10,71 @@
         public const string PROCESS = "process";
         public const string NGINX = "nginx";
         public const string DOTNET = "dotnet";
+        public const string RUNTIME = "runtime";
     }
 
     public static class MetricName
     {
+        /// <summary>
+        /// 分類ごとの使用状況を表す指標名
+        /// </summary>
         public const string USAGE = "usage";
+        /// <summary>
+        /// 対象リソースの総容量を表す指標名
+        /// </summary>
         public const string TOTAL_SIZE = "total_size";
+        /// <summary>
+        /// 受信したデータ量を表す指標名
+        /// </summary>
         public const string RECEIVE = "receive";
+        /// <summary>
+        /// 送信したデータ量を表す指標名
+        /// </summary>
         public const string SENT = "sent";
-        public const string TOTAL_PAUSE_TIME = "total_pause_time";
+        /// <summary>
+        /// GCヒープのサイズを表す指標名
+        /// </summary>
         public const string HEAP_SIZE = "heap_size";
+        /// <summary>
+        /// GCヒープ内で断片化している領域のサイズを表す指標名
+        /// </summary>
         public const string FRAGMENTED_SIZE = "fragmented_size";
+        /// <summary>
+        /// GCヒープ用にコミットされたメモリの総量を表す指標名
+        /// </summary>
         public const string TOTAL_COMMITED_SIZE = "total_committed_size";
+        /// <summary>
+        /// プロセス開始後にGCによって一時停止した時間の累積値を表す指標名
+        /// </summary>
+        public const string TOTAL_PAUSE_TIME = "total_pause_time";
+        /// <summary>
+        /// .NETスレッドプールに現在存在するスレッド数を表す指標名
+        /// </summary>
+        public const string THREAD_POOL_THREAD_COUNT = "thread_pool_thread_count";
+        /// <summary>
+        /// スレッドプールのキューに入っていて、まだ実行されていない作業項目数
+        /// </summary>
+        public const string THREAD_POOL_PENDING_WORK_ITEM_COUNT = "thread_pool_pending_work_item_count";
+        /// <summary>
+        /// スレッドプールが完了させた作業項目の累積数
+        /// </summary>
+        public const string THREAD_POOL_COMPLETED_WORK_ITEM_COUNT = "thread_pool_completed_work_item_count";
+        /// <summary>
+        /// プロセス開始後にMonitorロックの取得で競合した累積回数を表す指標名
+        /// </summary>
+        public const string LOCK_CONTENTION_COUNT = "lock_contention_count";
+        /// <summary>
+        /// 発生したガベージコレクションの累積回数. 0 は短命オブジェクトが中心
+        /// </summary>
+        public const string GENERATION_0_COLLECTION_COUNT = "generation_0_collection_count";
+        /// <summary>
+        /// 発生したガベージコレクションの累積回数. 1 は中間世代
+        /// </summary>
+        public const string GENERATION_1_COLLECTION_COUNT = "generation_1_collection_count";
+        /// <summary>
+        /// 発生したガベージコレクションの累積回数. 2 は長期間生存するオブジェクト
+        /// </summary>
+        public const string GENERATION_2_COLLECTION_COUNT = "generation_2_collection_count";
     }
 
     public static class EventName

@@ -1,15 +1,9 @@
-﻿using Monitor.Domain;
-using PerformanceStatistics;
+using Monitor.Domain;
 
-namespace Monitor.Collector.System
+namespace Monitor.Collector.Dotnet
 {
     public class GarbageCollection : IMetricCollector
     {
-        public GarbageCollection(IPerformanceStatistics stats)
-        {
-
-        }
-
         public Task<IList<Metric>> CollectAsync()
         {
             IList<Metric> metrics = new List<Metric>()
@@ -18,6 +12,9 @@ namespace Monitor.Collector.System
                 CollectHeapSize(),
                 CollectFragmentedSize(),
                 CollectTotalCommitted(),
+                CollectGeneration0CollectionCount(),
+                CollectGeneration1CollectionCount(),
+                CollectGeneration2CollectionCount(),
             };
 
             return Task.FromResult(metrics);
@@ -26,13 +23,13 @@ namespace Monitor.Collector.System
         private Metric CollectTotalPauseTime()
         {
             var totalPauseDuration = GC.GetTotalPauseDuration();
-            var milliseconds = totalPauseDuration.Milliseconds;
 
-            return new Metric() {
+            return new Metric()
+            {
                 Category = Category.DOTNET,
                 MetricName = MetricName.TOTAL_PAUSE_TIME,
                 MetricType = MetricType.COUNTER,
-                Value = milliseconds,
+                Value = totalPauseDuration.TotalMilliseconds,
                 Unit = Unit.MILLISECOND,
             };
         }
@@ -76,6 +73,42 @@ namespace Monitor.Collector.System
                 MetricType = MetricType.GAUGE,
                 Value = value,
                 Unit = Unit.BYTE,
+            };
+        }
+
+        private Metric CollectGeneration0CollectionCount()
+        {
+            return new Metric()
+            {
+                Category = Category.DOTNET,
+                MetricName = MetricName.GENERATION_0_COLLECTION_COUNT,
+                MetricType = MetricType.COUNTER,
+                Value = GC.CollectionCount(0),
+                Unit = Unit.COUNT,
+            };
+        }
+
+        private Metric CollectGeneration1CollectionCount()
+        {
+            return new Metric()
+            {
+                Category = Category.DOTNET,
+                MetricName = MetricName.GENERATION_1_COLLECTION_COUNT,
+                MetricType = MetricType.COUNTER,
+                Value = GC.CollectionCount(1),
+                Unit = Unit.COUNT,
+            };
+        }
+
+        private Metric CollectGeneration2CollectionCount()
+        {
+            return new Metric()
+            {
+                Category = Category.DOTNET,
+                MetricName = MetricName.GENERATION_2_COLLECTION_COUNT,
+                MetricType = MetricType.COUNTER,
+                Value = GC.CollectionCount(2),
+                Unit = Unit.COUNT,
             };
         }
     }

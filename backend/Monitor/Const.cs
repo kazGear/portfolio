@@ -91,7 +91,35 @@ namespace Monitor
         /// </summary>
         public const string TOTAL_COMMITED_SIZE = "total_committed_size";
         /// <summary>
-        /// プロセス開始後にGCによって一時停止した時間の累積値を表す指標名
+        /// Nginxが現在処理中のアクティブ接続数を表す指標名
+        /// </summary>
+        public const string ACTIVE_CONNECTIONS = "active_connections";
+        /// <summary>
+        /// Nginx起動後に受け付けた接続の累積数を表す指標名
+        /// </summary>
+        public const string ACCEPTED_CONNECTIONS = "accepted_connections";
+        /// <summary>
+        /// Nginx起動後に処理した接続の累積数を表す指標名
+        /// </summary>
+        public const string HANDLED_CONNECTIONS = "handled_connections";
+        /// <summary>
+        /// Nginx起動後に処理したリクエストの累積数を表す指標名
+        /// </summary>
+        public const string REQUESTS = "requests";
+        /// <summary>
+        /// Nginxがリクエストヘッダーを読み込んでいる接続数を表す指標名
+        /// </summary>
+        public const string READING_CONNECTIONS = "reading_connections";
+        /// <summary>
+        /// Nginxがクライアントへ応答を書き込んでいる接続数を表す指標名
+        /// </summary>
+        public const string WRITING_CONNECTIONS = "writing_connections";
+        /// <summary>
+        /// Nginxが次のリクエストを待っているkeep-alive接続数を表す指標名
+        /// </summary>
+        public const string WAITING_CONNECTIONS = "waiting_connections";
+        /// <summary>
+        /// 一時停止した時間の累積値を表す指標名
         /// </summary>
         public const string TOTAL_PAUSE_TIME = "total_pause_time";
         /// <summary>

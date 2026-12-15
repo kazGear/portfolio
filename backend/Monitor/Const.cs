@@ -44,7 +44,7 @@
         public const string BYTE = "B";
 
         // Time
-        public const string MILLISECOND = "millisecond";
+        public const string SECOND = "second";
 
         // Frequency
         public const string HERTZ = "Hz";
@@ -88,21 +88,21 @@
         /// </summary>
         public const string FREE_RATE = "free_rate";
         /// <summary>
-        /// ディスク読み込み速度をByte/ミリ秒で表す指標名
+        /// ディスク読み込み速度をByte/秒で表す指標名
         /// </summary>
-        public const string DISK_READ_BYTES_PER_MILLISECOND = "disk_read_bytes_per_millisecond";
+        public const string DISK_READ_BYTES_PER_SECOND = "disk_read_bytes_per_second";
         /// <summary>
-        /// ディスク書き込み速度をByte/ミリ秒で表す指標名
+        /// ディスク書き込み速度をByte/秒で表す指標名
         /// </summary>
-        public const string DISK_WRITE_BYTES_PER_MILLISECOND = "disk_write_bytes_per_millisecond";
+        public const string DISK_WRITE_BYTES_PER_SECOND = "disk_write_bytes_per_second";
         /// <summary>
-        /// ディスク読み込み操作数を回/ミリ秒で表す指標名
+        /// ディスク読み込み操作数を回/秒で表す指標名
         /// </summary>
-        public const string DISK_READ_OPERATIONS_PER_MILLISECOND = "disk_read_operations_per_millisecond";
+        public const string DISK_READ_OPERATIONS_PER_SECOND = "disk_read_operations_per_second";
         /// <summary>
-        /// ディスク書き込み操作数を回/ミリ秒で表す指標名
+        /// ディスク書き込み操作数を回/秒で表す指標名
         /// </summary>
-        public const string DISK_WRITE_OPERATIONS_PER_MILLISECOND = "disk_write_operations_per_millisecond";
+        public const string DISK_WRITE_OPERATIONS_PER_SECOND = "disk_write_operations_per_second";
         /// <summary>
         /// ディスクの読み込み待ちキュー長を表す指標名
         /// </summary>
@@ -112,13 +112,13 @@
         /// </summary>
         public const string DISK_WRITE_QUEUE_LENGTH = "disk_write_queue_length";
         /// <summary>
-        /// ネットワークの受信パケット数をパケット/ミリ秒で表す指標名
+        /// ネットワークの受信パケット数をパケット/秒で表す指標名
         /// </summary>
-        public const string RECEIVED_PACKETS_PER_MILLISECOND = "received_packets_per_millisecond";
+        public const string RECEIVED_PACKETS_PER_SECOND = "received_packets_per_second";
         /// <summary>
-        /// ネットワークの送信パケット数をパケット/ミリ秒で表す指標名
+        /// ネットワークの送信パケット数をパケット/秒で表す指標名
         /// </summary>
-        public const string SENT_PACKETS_PER_MILLISECOND = "sent_packets_per_millisecond";
+        public const string SENT_PACKETS_PER_SECOND = "sent_packets_per_second";
         /// <summary>
         /// GCヒープのサイズを表す指標名
         /// </summary>

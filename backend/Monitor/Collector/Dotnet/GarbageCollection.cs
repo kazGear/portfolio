@@ -29,8 +29,8 @@ namespace Monitor.Collector.Dotnet
                 Category = Category.DOTNET,
                 MetricName = MetricName.TOTAL_PAUSE_TIME,
                 MetricType = MetricType.COUNTER,
-                Value = totalPauseDuration.TotalMilliseconds,
-                Unit = Unit.MILLISECOND,
+                Value = totalPauseDuration.TotalSeconds,
+                Unit = Unit.SECOND,
             };
         }
 

@@ -42,8 +42,8 @@ namespace Monitor.Collector.System
                 Category = Category.NETWORK,
                 MetricName = MetricName.RECEIVE,
                 MetricType = MetricType.GAUGE,
-                Value = value.Value / 1000d,
-                Unit = Unit.BYTE + "/" + Unit.MILLISECOND,
+                Value = value.Value,
+                Unit = Unit.BYTE + "/" + Unit.SECOND,
             };
         }
 
@@ -58,8 +58,8 @@ namespace Monitor.Collector.System
                 Category = Category.NETWORK,
                 MetricName = MetricName.SENT,
                 MetricType = MetricType.GAUGE,
-                Value = value.Value / 1000d,
-                Unit = Unit.BYTE + "/" + Unit.MILLISECOND,
+                Value = value.Value,
+                Unit = Unit.BYTE + "/" + Unit.SECOND,
             };
         }
 
@@ -70,8 +70,8 @@ namespace Monitor.Collector.System
                 Category = Category.NETWORK,
                 MetricName = MetricName.RECEIVE,
                 MetricType = MetricType.GAUGE,
-                Value = networkInterface.ReceivedBytesPerSecond / 1000d,
-                Unit = Unit.BYTE + "/" + Unit.MILLISECOND,
+                Value = networkInterface.ReceivedBytesPerSecond,
+                Unit = Unit.BYTE + "/" + Unit.SECOND,
                 InstanceId = networkInterface.Name,
             };
         }
@@ -83,8 +83,8 @@ namespace Monitor.Collector.System
                 Category = Category.NETWORK,
                 MetricName = MetricName.SENT,
                 MetricType = MetricType.GAUGE,
-                Value = networkInterface.SentBytesPerSecond / 1000d,
-                Unit = Unit.BYTE + "/" + Unit.MILLISECOND,
+                Value = networkInterface.SentBytesPerSecond,
+                Unit = Unit.BYTE + "/" + Unit.SECOND,
                 InstanceId = networkInterface.Name,
             };
         }
@@ -98,10 +98,10 @@ namespace Monitor.Collector.System
             return new Metric()
             {
                 Category = Category.NETWORK,
-                MetricName = MetricName.RECEIVED_PACKETS_PER_MILLISECOND,
+                MetricName = MetricName.RECEIVED_PACKETS_PER_SECOND,
                 MetricType = MetricType.GAUGE,
-                Value = value.Value / 1000d,
-                Unit = Unit.COUNT + "/" + Unit.MILLISECOND,
+                Value = value.Value,
+                Unit = Unit.COUNT + "/" + Unit.SECOND,
                 InstanceId = networkInterface.Name,
             };
         }
@@ -115,10 +115,10 @@ namespace Monitor.Collector.System
             return new Metric()
             {
                 Category = Category.NETWORK,
-                MetricName = MetricName.SENT_PACKETS_PER_MILLISECOND,
+                MetricName = MetricName.SENT_PACKETS_PER_SECOND,
                 MetricType = MetricType.GAUGE,
-                Value = value.Value / 1000d,
-                Unit = Unit.COUNT + "/" + Unit.MILLISECOND,
+                Value = value.Value,
+                Unit = Unit.COUNT + "/" + Unit.SECOND,
                 InstanceId = networkInterface.Name,
             };
         }

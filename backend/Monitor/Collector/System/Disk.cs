@@ -27,10 +27,10 @@ namespace Monitor.Collector.System
             CommonFuncs.AddMetric(metrics, TotalSize());
             CommonFuncs.AddMetric(metrics, FreeSize());
             CommonFuncs.AddMetric(metrics, FreeRate());
-            CommonFuncs.AddMetric(metrics, ReadBytesPerMillisecond());
-            CommonFuncs.AddMetric(metrics, WriteBytesPerMillisecond());
-            CommonFuncs.AddMetric(metrics, ReadOperationsPerMillisecond());
-            CommonFuncs.AddMetric(metrics, WriteOperationsPerMillisecond());
+            CommonFuncs.AddMetric(metrics, ReadBytesPerSecond());
+            CommonFuncs.AddMetric(metrics, WriteBytesPerSecond());
+            CommonFuncs.AddMetric(metrics, ReadOperationsPerSecond());
+            CommonFuncs.AddMetric(metrics, WriteOperationsPerSecond());
         }
 
         private void AddVolumeMetrics(IList<Metric> metrics)
@@ -106,7 +106,7 @@ namespace Monitor.Collector.System
             };
         }
 
-        private Metric? ReadBytesPerMillisecond()
+        private Metric? ReadBytesPerSecond()
         {
             var value = _stats.System.TotalDiskReadBytesPerSecond;
 
@@ -115,14 +115,14 @@ namespace Monitor.Collector.System
             return new Metric()
             {
                 Category = Category.DISK,
-                MetricName = MetricName.DISK_READ_BYTES_PER_MILLISECOND,
+                MetricName = MetricName.DISK_READ_BYTES_PER_SECOND,
                 MetricType = MetricType.GAUGE,
-                Value = value.Value / 1000d,
-                Unit = Unit.BYTE + "/" + Unit.MILLISECOND,
+                Value = value.Value,
+                Unit = Unit.BYTE + "/" + Unit.SECOND,
             };
         }
 
-        private Metric? WriteBytesPerMillisecond()
+        private Metric? WriteBytesPerSecond()
         {
             var value = _stats.System.TotalDiskWriteBytesPerSecond;
  
@@ -131,14 +131,14 @@ namespace Monitor.Collector.System
             return new Metric()
             {
                 Category = Category.DISK,
-                MetricName = MetricName.DISK_WRITE_BYTES_PER_MILLISECOND,
+                MetricName = MetricName.DISK_WRITE_BYTES_PER_SECOND,
                 MetricType = MetricType.GAUGE,
-                Value = value.Value / 1000d,
-                Unit = Unit.BYTE + "/" + Unit.MILLISECOND,
+                Value = value.Value,
+                Unit = Unit.BYTE + "/" + Unit.SECOND,
             };
         }
 
-        private Metric? ReadOperationsPerMillisecond()
+        private Metric? ReadOperationsPerSecond()
         {
             var value = _stats.System.TotalDiskReadOperations;
 
@@ -147,14 +147,14 @@ namespace Monitor.Collector.System
             return new Metric()
             {
                 Category = Category.DISK,
-                MetricName = MetricName.DISK_READ_OPERATIONS_PER_MILLISECOND,
+                MetricName = MetricName.DISK_READ_OPERATIONS_PER_SECOND,
                 MetricType = MetricType.GAUGE,
-                Value = value.Value / 1000d,
-                Unit = Unit.COUNT + "/" + Unit.MILLISECOND,
+                Value = value.Value,
+                Unit = Unit.COUNT + "/" + Unit.SECOND,
             };
         }
 
-        private Metric? WriteOperationsPerMillisecond()
+        private Metric? WriteOperationsPerSecond()
         {
             var value = _stats.System.TotalDiskWriteOperations;
 
@@ -163,10 +163,10 @@ namespace Monitor.Collector.System
             return new Metric()
             {
                 Category = Category.DISK,
-                MetricName = MetricName.DISK_WRITE_OPERATIONS_PER_MILLISECOND,
+                MetricName = MetricName.DISK_WRITE_OPERATIONS_PER_SECOND,
                 MetricType = MetricType.GAUGE,
-                Value = value.Value / 1000d,
-                Unit = Unit.COUNT + "/" + Unit.MILLISECOND,
+                Value = value.Value,
+                Unit = Unit.COUNT + "/" + Unit.SECOND,
             };
         }
 

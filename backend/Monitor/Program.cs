@@ -1,5 +1,6 @@
 using CSLib.Database;
 using Monitor.Collector;
+using Monitor.Collector.Database;
 using Monitor.Collector.Dotnet;
 using Monitor.Collector.System;
 using Monitor.Collector.WebServer;

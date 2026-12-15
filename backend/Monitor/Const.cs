@@ -11,6 +11,7 @@ namespace Monitor
         public const string NGINX = "nginx";
         public const string DOTNET = "dotnet";
         public const string RUNTIME = "runtime";
+        public const string DATABASE = "database";
     }
     
     public static class MetricType
@@ -150,6 +151,26 @@ namespace Monitor
         /// 発生したガベージコレクションの累積回数. 2 は長期間生存するオブジェクト
         /// </summary>
         public const string GENERATION_2_COLLECTION_COUNT = "generation_2_collection_count";
+        /// <summary>
+        /// PostgreSQLでコミットされたトランザクションの累積数を表す指標名
+        /// </summary>
+        public const string TRANSACTIONS_COMMITTED = "transactions_committed";
+        /// <summary>
+        /// PostgreSQLでロールバックされたトランザクションの累積数を表す指標名
+        /// </summary>
+        public const string TRANSACTIONS_ROLLED_BACK = "transactions_rolled_back";
+        /// <summary>
+        /// PostgreSQLの共有バッファで読み込み要求がヒットした割合を表す指標名
+        /// </summary>
+        public const string CACHE_HIT_RATE = "cache_hit_rate";
+        /// <summary>
+        /// PostgreSQLのクエリが一時ファイルへ書き込んだデータ量の累積値を表す指標名
+        /// </summary>
+        public const string TEMPORARY_BYTES = "temporary_bytes";
+        /// <summary>
+        /// PostgreSQLで検出されたデッドロックの累積数を表す指標名
+        /// </summary>
+        public const string DEADLOCKS = "deadlocks";
     }
 
     public static class EventName

@@ -1,52 +1,110 @@
-using Monitor.Domain;
-using PerformanceStatistics;
 using CSLib.Database;
+using Monitor.Domain;
 
-namespace Monitor.Collector.System
+namespace Monitor.Collector.Database
 {
     public class Postgres : IMetricCollector
     {
         private readonly IDatabase _db;
-        private readonly IPerformanceStatistics _stats;
 
-        public Postgres(IPerformanceStatistics stats, IDatabase db)
+        private readonly string _sqlPgStatDatabase =
+            @"
+                SELECT
+                       xact_commit AS XactCommit,
+                       xact_rollback AS XactRollback,
+                       COALESCE(100.0 * blks_hit / NULLIF(blks_hit + blks_read, 0), 0) AS CacheHitRate,
+                       temp_bytes AS TempBytes,
+                       deadlocks AS Deadlocks
+                  FROM
+                       pg_stat_database
+                 WHERE
+                       datname = 'kaz_app';";
+
+        public Postgres(IDatabase db)
         {
             _db = db;
-            _stats = stats;
         }
 
         public async Task<IList<Metric>> CollectAsync()
         {
             try
             {
-                Console.WriteLine($"not implement: metric posgre.");
-                var data = await _db.Select<int>("SELECT 1;");
-                var d = data.First();
-                Console.WriteLine($"get value from sql: {d}");
+                IEnumerable<PostgresDto> dtos = await _db.Select<PostgresDto>(_sqlPgStatDatabase);
+                var dto = dtos.First();
+
+                return new List<Metric>()
+                {
+                    Commited(dto),
+                    Rollback(dto),
+                    CacheHitRate(dto),
+                    TempBytes(dto),
+                    Deadlocks(dto),
+                };
             }
             catch (Exception e)
             {
-                Console.WriteLine(e.ToString());
+                Console.WriteLine(e);
+                return [];
             }
-
-            IList<Metric> metrics = new List<Metric>()
-            {
-                tmp()
-            };
-
-            return metrics;
         }
 
-        private Metric tmp()
+        private Metric Commited(PostgresDto dto)
         {
-        
             return new Metric()
             {
-                //Category = Category.CPU,
-                //MetricName = MetricName.USAGE,
-                //MetricType = MetricType.GAUGE,
-                //Value = _stats.System.CpuUtilizationPercent,
-                //Unit = Unit.PERCENT,
+                Category = Category.DATABASE,
+                MetricName = MetricName.TRANSACTIONS_COMMITTED,
+                MetricType = MetricType.COUNTER,
+                Value = dto.XactCommit,
+                Unit = Unit.COUNT,
+            };
+        }
+
+        private Metric Rollback(PostgresDto dto)
+        {
+            return new Metric()
+            {
+                Category = Category.DATABASE,
+                MetricName = MetricName.TRANSACTIONS_ROLLED_BACK,
+                MetricType = MetricType.COUNTER,
+                Value = dto.XactRollback,
+                Unit = Unit.COUNT,
+            };
+        }
+
+        private Metric CacheHitRate(PostgresDto dto)
+        {
+            return new Metric()
+            {
+                Category = Category.DATABASE,
+                MetricName = MetricName.CACHE_HIT_RATE,
+                MetricType = MetricType.GAUGE,
+                Value = (double)dto.CacheHitRate,
+                Unit = Unit.PERCENT,
+            };
+        }
+
+        private Metric TempBytes(PostgresDto dto)
+        {
+            return new Metric()
+            {
+                Category = Category.DATABASE,
+                MetricName = MetricName.TEMPORARY_BYTES,
+                MetricType = MetricType.COUNTER,
+                Value = dto.TempBytes,
+                Unit = Unit.BYTE,
+            };
+        }
+
+        private Metric Deadlocks(PostgresDto dto)
+        {
+            return new Metric()
+            {
+                Category = Category.DATABASE,
+                MetricName = MetricName.DEADLOCKS,
+                MetricType = MetricType.COUNTER,
+                Value = dto.Deadlocks,
+                Unit = Unit.COUNT,
             };
         }
     }

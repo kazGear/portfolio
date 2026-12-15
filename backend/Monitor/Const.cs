@@ -42,18 +42,9 @@ namespace Monitor
 
         // Data size
         public const string BYTE = "B";
-        public const string KILOBYTE = "KB";
-        public const string MEGABYTE = "MB";
-        public const string GIGABYTE = "GB";
-        public const string TERABYTE = "TB";
 
         // Time
-        public const string HOUR = "hour";
-        public const string MINUTE = "minute";
-        public const string SECOND = "second";
         public const string MILLISECOND = "millisecond";
-        public const string MICROSECOND = "microsecond";
-        public const string NANOSECOND = "nanosecond";
 
         // Frequency
         public const string HERTZ = "Hz";

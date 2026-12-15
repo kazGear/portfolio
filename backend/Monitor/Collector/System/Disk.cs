@@ -6,10 +6,12 @@ namespace Monitor.Collector.System
     public class Disk : IMetricCollector
     {
         private readonly IPerformanceStatistics _stats;
+        private readonly bool _diskSpaceEnabled;
 
-        public Disk(IPerformanceStatistics stats)
+        public Disk(IPerformanceStatistics stats, IConfiguration configuration)
         {
             _stats = stats;
+            _diskSpaceEnabled = configuration.GetValue<bool>("Monitor:System:DiskSpaceEnabled");
         }
 
         public Task<IList<Metric>> CollectAsync()
@@ -23,10 +25,14 @@ namespace Monitor.Collector.System
 
         private void AddMetrics(IList<Metric> metrics)
         {
-            CommonFuncs.AddMetric(metrics, Usage());
-            CommonFuncs.AddMetric(metrics, TotalSize());
-            CommonFuncs.AddMetric(metrics, FreeSize());
-            CommonFuncs.AddMetric(metrics, FreeRate());
+            if (_diskSpaceEnabled)
+            {
+                CommonFuncs.AddMetric(metrics, Usage());
+                CommonFuncs.AddMetric(metrics, TotalSize());
+                CommonFuncs.AddMetric(metrics, FreeSize());
+                CommonFuncs.AddMetric(metrics, FreeRate());
+            }
+
             CommonFuncs.AddMetric(metrics, ReadBytesPerSecond());
             CommonFuncs.AddMetric(metrics, WriteBytesPerSecond());
             CommonFuncs.AddMetric(metrics, ReadOperationsPerSecond());

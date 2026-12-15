@@ -18,9 +18,6 @@ builder.Services.AddSingleton<HttpClient>();
 builder.Services.AddSingleton<IDatabase>(
     _ => new PostgreSQL(ConnectionString.Get(configuration))
     );
-builder.Services.AddSingleton<IPerformanceStatistics>(
-    _ => PerformanceStatisticsFactory.Create()
-    );
 
 var nginxEnabled = configuration.GetValue<bool>("Nginx:Enabled");
 if (nginxEnabled)
@@ -35,16 +32,29 @@ if (dockerEnabled)
     builder.Services.AddTransient<IMetricCollector, ContainerStats>();
 }
 
-builder.Services.AddTransient<IMetricCollector, Cpu>();
-builder.Services.AddTransient<IMetricCollector, Memory>();
-builder.Services.AddTransient<IMetricCollector, Disk>();
-builder.Services.AddTransient<IMetricCollector, Swap>();
-builder.Services.AddTransient<IMetricCollector, Network>();
-builder.Services.AddTransient<IMetricCollector, Process>();
+// 確実にホストのデータを取れる場合に有効化する
+var systemEnabled = configuration.GetValue<bool>("Monitor:System:Enabled");
+if (systemEnabled)
+{
+    builder.Services.AddSingleton<IPerformanceStatistics>(
+        _ => PerformanceStatisticsFactory.Create()
+        );
+
+    builder.Services.AddTransient<IMetricCollector, Cpu>();
+    builder.Services.AddTransient<IMetricCollector, Memory>();
+    builder.Services.AddTransient<IMetricCollector, Disk>();
+    builder.Services.AddTransient<IMetricCollector, Swap>();
+    builder.Services.AddTransient<IMetricCollector, Process>();
+
+    var systemNetworkEnabled = configuration.GetValue<bool>("Monitor:System:NetworkEnabled");
+    if (systemNetworkEnabled)
+    {
+        builder.Services.AddTransient<IMetricCollector, Network>();
+    }
+}
 
 builder.Services.AddTransient<IMetricCollector, GarbageCollection>();
 builder.Services.AddTransient<IMetricCollector, Runtime>();
-
 builder.Services.AddTransient<IMetricCollector, Postgres>();
 
 builder.Services.AddHostedService<MetricWorker>();

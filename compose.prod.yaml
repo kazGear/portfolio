@@ -97,9 +97,15 @@ services:
     command: ["dotnet", "Monitor.dll"]
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
     environment:
       DOTNET_ENVIRONMENT: Production
       ApiSettings__BaseUrl: http://private-api:5000
+      PERFSTATS_HOST_ROOT: /host
+      Monitor__System__Enabled: "true"
+      Monitor__System__NetworkEnabled: "false"
+      Monitor__System__DiskSpaceEnabled: "false"
       Nginx__Enabled: "true"
       Nginx__StatusUrl: http://nginx:8080/nginx_status
       Docker__Enabled: "true"

@@ -1,23 +1,10 @@
 import { useEffect, useState } from "react";
 import { HubConnectionBuilder } from "@microsoft/signalr";
-import { URLS } from "../lib/Constants";
-
-type Metric = {
-    Message: string;
-    ReceivedAt: string;
-    Data?: string;
-};
-
-type Event = {
-    Message: string;
-    ReceivedAt: string;
-    Data?: string;
-};
+import { COLORS, URLS } from "../lib/Constants";
+import { Metric } from "../types/Monitor";
 
 const MonitorPage = () => {
-    const [metric, setMetric] = useState<Metric | null>(null);
-    const [event, setEvent] = useState<Event | null>(null);
-    const [status, setStatus] = useState("Disconnected");
+    const [metrics, setMetrics] = useState<Metric[]>([]);
 
     useEffect(() => {
         const connection = new HubConnectionBuilder()
@@ -25,26 +12,14 @@ const MonitorPage = () => {
             .withAutomaticReconnect()
             .build();
 
-        connection.on("ReceiveMetric", (data: Metric) => {
-            console.log(data);
-            setMetric(data);
+        connection.on("ReceiveMetric", (metrics: Metric[]) => {
+            setMetrics(metrics);
         });
-
-        connection.on("ReceiveEvent", (data: Event) => {
-            console.log(data);
-            setEvent(data);
-        });
-
-        connection.onreconnecting(() => setStatus("Reconnecting"));
-        connection.onreconnected(() => setStatus("Connected"));
-        connection.onclose(() => setStatus("Disconnected"));
 
         const start = async () => {
             try {
                 await connection.start();
-                setStatus("Connected");
             } catch (err) {
-                setStatus("Connection failed");
                 throw new Error("Connection failed");
             }
         };
@@ -57,24 +32,20 @@ const MonitorPage = () => {
     }, []);
 
     return (
-        <div>
-        <h2>SignalR Monitor Test</h2>
-        <p>Status: {status}</p>
+        <div style={{background: COLORS.DARK_BACKGROUND, color: COLORS.BRIGHT_FONT, height: "100vh"}}>
+            <div>
+                <div>
+                    <span>Monitor Test</span><br/>
+                </div>
 
-        {metric && (
-            <div>
-                <p>{metric.Message}</p>
-                <p>{metric.ReceivedAt}</p>
-                <p>{metric.Data}</p>
+                {
+                    metrics.map(metric =>
+                        <div key={metric.category + "_" + metric.metricName + "_" + metric.instanceId + "_" + metric.value}>
+                            <p>{metric.metricName}-{metric.instanceId}-{metric.value}</p>
+                        </div>
+                    )
+                }
             </div>
-        )}
-        {event && (
-            <div>
-                <p>{event.Message}</p>
-                <p>{event.ReceivedAt}</p>
-                <p>{event.Data}</p>
-            </div>
-        )}
         </div>
     );
 };

@@ -21,8 +21,8 @@ namespace Monitor.Collector.WebServer
         {
             _httpClient = httpClient;
 
-            _statusUrl = configuration["Nginx:StatusUrl"]
-                ?? throw new InvalidOperationException("Nginx:StatusUrl is not configured.");
+            _statusUrl = configuration["Monitor:Nginx:StatusUrl"]
+                ?? throw new InvalidOperationException("Monitor:Nginx:StatusUrl is not configured.");
         }
 
         public async Task<IList<Metric>> CollectAsync()

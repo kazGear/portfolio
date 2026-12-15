@@ -19,13 +19,13 @@ builder.Services.AddSingleton<IDatabase>(
     _ => new PostgreSQL(ConnectionString.Get(configuration))
     );
 
-var nginxEnabled = configuration.GetValue<bool>("Nginx:Enabled");
+var nginxEnabled = configuration.GetValue<bool>("Monitor:Nginx:Enabled");
 if (nginxEnabled)
 {
     builder.Services.AddSingleton<IMetricCollector, Nginx>();
 }
 
-var dockerEnabled = configuration.GetValue<bool>("Docker:Enabled");
+var dockerEnabled = configuration.GetValue<bool>("Monitor:Docker:Enabled");
 if (dockerEnabled)
 {
     builder.Services.AddSingleton<DockerEngineClient>();

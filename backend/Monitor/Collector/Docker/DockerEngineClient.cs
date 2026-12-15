@@ -16,8 +16,8 @@ namespace Monitor.Collector.Docker
         {
             // 接続先は環境設定から読み取ります。
             // Linux の unix://、Windows の npipe://、通常の HTTP URL に対応。
-            var endpoint = configuration["Docker:Endpoint"]
-                ?? throw new InvalidOperationException("Docker:Endpoint is not configured.");
+            var endpoint = configuration["Monitor:Docker:Endpoint"]
+                ?? throw new InvalidOperationException("Monitor:Docker:Endpoint is not configured.");
 
             if (endpoint.StartsWith("unix://"))
             {

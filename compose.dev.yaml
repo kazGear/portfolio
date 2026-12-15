@@ -109,14 +109,14 @@ services:
       UseArtifactsOutput: "true"
       ApiSettings__BaseUrl: http://private-api:5000
       Monitor__System__Enabled: "false"
-      Docker__Enabled: "true"
-      Docker__Endpoint: unix:///var/run/docker.sock
-      Docker__Containers__0: public-api
-      Docker__Containers__1: private-api
-      Docker__Containers__2: nginx
-      Docker__Containers__3: monitor
-      Nginx__Enabled: "true"
-      Nginx__StatusUrl: http://nginx:8080/nginx_status
+      Monitor__Docker__Enabled: "true"
+      Monitor__Docker__Endpoint: unix:///var/run/docker.sock
+      Monitor__Docker__Containers__0: public-api
+      Monitor__Docker__Containers__1: private-api
+      Monitor__Docker__Containers__2: nginx
+      Monitor__Docker__Containers__3: monitor
+      Monitor__Nginx__Enabled: "true"
+      Monitor__Nginx__StatusUrl: http://nginx:8080/nginx_status
 
   # local DB を使用する。local docker DB は立ち上げない。
   # db:

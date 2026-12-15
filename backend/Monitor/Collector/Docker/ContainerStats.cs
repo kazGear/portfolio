@@ -14,7 +14,7 @@ namespace Monitor.Collector.Docker
         {
             _dockerClient = dockerClient;
             _logger = logger;
-            _containerTargets = configuration.GetSection("Docker:Containers").Get<string[]>() ?? [];
+            _containerTargets = configuration.GetSection("Monitor:Docker:Containers").Get<string[]>() ?? [];
         }
 
         public async Task<IList<Metric>> CollectAsync()

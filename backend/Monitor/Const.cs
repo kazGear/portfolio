@@ -1,4 +1,4 @@
-namespace Monitor
+﻿namespace Monitor
 {
     public static class Category
     {
@@ -71,6 +71,54 @@ namespace Monitor
         /// 送信したデータ量を表す指標名
         /// </summary>
         public const string SENT = "sent";
+        /// <summary>
+        /// CPUの論理コアごとの使用率を表す指標名
+        /// </summary>
+        public const string CPU_CORE_USAGE = "cpu_core_usage";
+        /// <summary>
+        /// メモリまたはディスクの空き容量を表す指標名
+        /// </summary>
+        public const string FREE_SIZE = "free_size";
+        /// <summary>
+        /// メモリとスワップの使用率を表す指標名
+        /// </summary>
+        public const string USAGE_RATE = "usage_rate";
+        /// <summary>
+        /// ディスクの空き率を表す指標名
+        /// </summary>
+        public const string FREE_RATE = "free_rate";
+        /// <summary>
+        /// ディスク読み込み速度をByte/ミリ秒で表す指標名
+        /// </summary>
+        public const string DISK_READ_BYTES_PER_MILLISECOND = "disk_read_bytes_per_millisecond";
+        /// <summary>
+        /// ディスク書き込み速度をByte/ミリ秒で表す指標名
+        /// </summary>
+        public const string DISK_WRITE_BYTES_PER_MILLISECOND = "disk_write_bytes_per_millisecond";
+        /// <summary>
+        /// ディスク読み込み操作数を回/ミリ秒で表す指標名
+        /// </summary>
+        public const string DISK_READ_OPERATIONS_PER_MILLISECOND = "disk_read_operations_per_millisecond";
+        /// <summary>
+        /// ディスク書き込み操作数を回/ミリ秒で表す指標名
+        /// </summary>
+        public const string DISK_WRITE_OPERATIONS_PER_MILLISECOND = "disk_write_operations_per_millisecond";
+        /// <summary>
+        /// ディスクの読み込み待ちキュー長を表す指標名
+        /// </summary>
+        public const string DISK_READ_QUEUE_LENGTH = "disk_read_queue_length";
+        /// <summary>
+        /// ディスクの書き込み待ちキュー長を表す指標名
+        /// </summary>
+        public const string DISK_WRITE_QUEUE_LENGTH = "disk_write_queue_length";
+        /// <summary>
+        /// ネットワークの受信パケット数をパケット/ミリ秒で表す指標名
+        /// </summary>
+        public const string RECEIVED_PACKETS_PER_MILLISECOND = "received_packets_per_millisecond";
+        /// <summary>
+        /// ネットワークの送信パケット数をパケット/ミリ秒で表す指標名
+        /// </summary>
+        public const string SENT_PACKETS_PER_MILLISECOND = "sent_packets_per_millisecond";
         /// <summary>
         /// GCヒープのサイズを表す指標名
         /// </summary>

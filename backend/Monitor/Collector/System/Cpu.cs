@@ -14,22 +14,48 @@ namespace Monitor.Collector.System
 
         public Task<IList<Metric>> CollectAsync()
         {
-            IList<Metric> metrics = new List<Metric>()
+            IList<Metric> metrics = new List<Metric>();
+            
+            var overallUsage = OverallUsage();
+
+            if (overallUsage != null) metrics.Add(overallUsage);
+
+            var coreUsages = _stats.System.PerCoreCpuUtilizationPercent;
+            for (var coreIndex = 0; coreIndex < coreUsages.Count; coreIndex++)
             {
-                Usage()
-            };
+                metrics.Add(CoreUsage(coreIndex, coreUsages[coreIndex]));
+            }
 
             return Task.FromResult(metrics);
         }
 
-        private Metric Usage()
+        private Metric? OverallUsage()
         {
-            return new Metric() {
+            var value = _stats.System.CpuUtilizationPercent;
+
+            if (!value.HasValue) return null;
+
+            return new Metric()
+            {
                 Category = Category.CPU,
                 MetricName = MetricName.USAGE,
                 MetricType = MetricType.GAUGE,
-                Value = _stats.System.CpuUtilizationPercent,
+                Value = value.Value,
                 Unit = Unit.PERCENT,
+                InstanceId = "overall",
+            };
+        }
+
+        private Metric CoreUsage(int coreIndex, double usage)
+        {
+            return new Metric()
+            {
+                Category = Category.CPU,
+                MetricName = MetricName.CPU_CORE_USAGE,
+                MetricType = MetricType.GAUGE,
+                Value = usage,
+                Unit = Unit.PERCENT,
+                InstanceId = $"cpu-{coreIndex}",
             };
         }
     }

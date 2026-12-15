@@ -14,35 +14,78 @@ namespace Monitor.Collector.System
 
         public Task<IList<Metric>> CollectAsync()
         {
-            IList<Metric> metrics = new List<Metric>()
-            {
-                Usage(),
-                TotalSize(),
-            };
+            IList<Metric> metrics = new List<Metric>();
+
+            CommonFuncs.AddMetric(metrics, Usage());
+            CommonFuncs.AddMetric(metrics, TotalSize());
+            CommonFuncs.AddMetric(metrics, FreeSize());
+            CommonFuncs.AddMetric(metrics, UsageRate());
 
             return Task.FromResult(metrics);
         }
 
-        private Metric Usage()
+        private Metric? Usage()
         {
-            return new Metric() {
+            var value = _stats.System.MemoryUsedMegabytes;
+
+            if (!value.HasValue) return null;
+
+            return new Metric()
+            {
                 Category = Category.MEMORY,
                 MetricName = MetricName.USAGE,
                 MetricType = MetricType.GAUGE,
-                Value = _stats.System.MemoryUsedMegabytes * 1024d * 1024d,
+                Value = value.Value * 1024d * 1024d,
                 Unit = Unit.BYTE,
             };
         }
 
-        private Metric TotalSize()
+        private Metric? TotalSize()
         {
+            var value = _stats.System.MemoryTotalMegabytes;
+
+            if (!value.HasValue) return null;
+
             return new Metric()
             {
                 Category = Category.MEMORY,
                 MetricName = MetricName.TOTAL_SIZE,
                 MetricType = MetricType.GAUGE,
-                Value = _stats.System.MemoryTotalMegabytes * 1024d * 1024d,
+                Value = value.Value * 1024d * 1024d,
                 Unit = Unit.BYTE,
+            };
+        }
+
+        private Metric? FreeSize()
+        {
+            var value = _stats.System.MemoryFreeMegabytes;
+
+            if (!value.HasValue) return null;
+
+            return new Metric()
+            {
+                Category = Category.MEMORY,
+                MetricName = MetricName.FREE_SIZE,
+                MetricType = MetricType.GAUGE,
+                Value = value.Value * 1024d * 1024d,
+                Unit = Unit.BYTE,
+            };
+        }
+
+        private Metric? UsageRate()
+        {
+            var used = _stats.System.MemoryUsedMegabytes;
+            var total = _stats.System.MemoryTotalMegabytes;
+
+            if (!used.HasValue || !total.HasValue || total.Value <= 0) return null;
+
+            return new Metric()
+            {
+                Category = Category.MEMORY,
+                MetricName = MetricName.USAGE_RATE,
+                MetricType = MetricType.GAUGE,
+                Value = used.Value / total.Value * 100,
+                Unit = Unit.PERCENT,
             };
         }
     }

@@ -1,50 +1,52 @@
-import { useEffect, useState } from "react";
-import { HubConnectionBuilder } from "@microsoft/signalr";
-import { COLORS, URLS } from "../lib/Constants";
-import { Metric } from "../types/Monitor";
+import { useState } from "react";
+import styled from "styled-components";
+import { COLORS } from "../lib/Constants";
+import Top from "../components/monitorPage/Top";
+import System from "../components/monitorPage/System";
+import Process from "../components/monitorPage/Process";
+import Database from "../components/monitorPage/Database";
+
+type MonitorPageName = "Top" | "System" | "Process" | "Database";
+
+const monitorPages: MonitorPageName[] = ["Top", "System", "Process", "Database"];
+
+const Button = styled.button<{ $isSelected: boolean }>`
+    background-color: ${({ $isSelected }) =>
+        $isSelected ? COLORS.ACCENT_FONT_GREEN : COLORS.DARK_BACKGROUND
+    };
+    color: ${({ $isSelected }) =>
+        $isSelected ? COLORS.DARK_BACKGROUND : COLORS.BRIGHT_FONT
+    };
+    border: 1px solid ${COLORS.ACCENT_FONT_GREEN};
+    cursor: pointer;
+    padding: 8px 16px;
+    white-space: nowrap;
+`;
 
 const MonitorPage = () => {
-    const [metrics, setMetrics] = useState<Metric[]>([]);
-
-    useEffect(() => {
-        const connection = new HubConnectionBuilder()
-            .withUrl(URLS.RECEIVE_MONITOR)
-            .withAutomaticReconnect()
-            .build();
-
-        connection.on("ReceiveMetric", (metrics: Metric[]) => {
-            setMetrics(metrics);
-        });
-
-        const start = async () => {
-            try {
-                await connection.start();
-            } catch (err) {
-                throw new Error("Connection failed");
-            }
-        };
-
-        void start();
-
-        return () => {
-            void connection.stop();
-        };
-    }, []);
+    const [selectedPage, setSelectedPage] = useState<MonitorPageName>("Top");
 
     return (
-        <div style={{background: COLORS.DARK_BACKGROUND, color: COLORS.BRIGHT_FONT, height: "100vh"}}>
-            <div>
-                <div>
-                    <span>Monitor Test</span><br/>
-                </div>
+        <div style={{ background: COLORS.DARK_BACKGROUND, color: COLORS.BRIGHT_FONT, minHeight: "100vh" }}>
+            <div style={{ display: "flex", flexWrap: "nowrap", gap: "8px", overflowX: "auto" }}>
+                {monitorPages.map(page =>
+                    <Button
+                        key={page}
+                        type="button"
+                        onClick={() => setSelectedPage(page)}
+                        aria-pressed={selectedPage === page}
+                        $isSelected={selectedPage === page}
+                    >
+                        {page}
+                    </Button>
+                )}
+            </div>
 
-                {
-                    metrics.map(metric =>
-                        <div key={metric.category + "_" + metric.metricName + "_" + metric.instanceId + "_" + metric.value}>
-                            <p>{metric.metricName}-{metric.instanceId}-{metric.value}</p>
-                        </div>
-                    )
-                }
+            <div>
+                {selectedPage === "Top" && <Top />}
+                {selectedPage === "System" && <System />}
+                {selectedPage === "Process" && <Process />}
+                {selectedPage === "Database" && <Database />}
             </div>
         </div>
     );

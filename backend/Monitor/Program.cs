@@ -2,6 +2,7 @@ using CSLib.Database;
 using Monitor.Collector;
 using Monitor.Collector.Database;
 using Monitor.Collector.Dotnet;
+using Monitor.Collector.Docker;
 using Monitor.Collector.System;
 using Monitor.Collector.WebServer;
 using Monitor.Worker;
@@ -25,6 +26,13 @@ var nginxEnabled = configuration.GetValue<bool>("Nginx:Enabled");
 if (nginxEnabled)
 {
     builder.Services.AddSingleton<IMetricCollector, Nginx>();
+}
+
+var dockerEnabled = configuration.GetValue<bool>("Docker:Enabled");
+if (dockerEnabled)
+{
+    builder.Services.AddSingleton<DockerEngineClient>();
+    builder.Services.AddTransient<IMetricCollector, ContainerStats>();
 }
 
 builder.Services.AddTransient<IMetricCollector, Cpu>();

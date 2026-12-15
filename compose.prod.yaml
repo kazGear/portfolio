@@ -95,11 +95,19 @@ services:
       dockerfile: Dockerfile.monitor.prod
     working_dir: /app/publish
     command: ["dotnet", "Monitor.dll"]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
     environment:
       DOTNET_ENVIRONMENT: Production
       ApiSettings__BaseUrl: http://private-api:5000
       Nginx__Enabled: "true"
       Nginx__StatusUrl: http://nginx:8080/nginx_status
+      Docker__Enabled: "true"
+      Docker__Endpoint: unix:///var/run/docker.sock
+      Docker__Containers__0: public-api
+      Docker__Containers__1: private-api
+      Docker__Containers__2: nginx
+      Docker__Containers__3: monitor
     restart: always
     depends_on:
       private-api:

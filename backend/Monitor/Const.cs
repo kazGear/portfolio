@@ -12,6 +12,7 @@ namespace Monitor
         public const string DOTNET = "dotnet";
         public const string RUNTIME = "runtime";
         public const string DATABASE = "database";
+        public const string DOCKER = "docker";
     }
     
     public static class MetricType
@@ -171,6 +172,42 @@ namespace Monitor
         /// PostgreSQLで検出されたデッドロックの累積数を表す指標名
         /// </summary>
         public const string DEADLOCKS = "deadlocks";
+        /// <summary>
+        /// DockerコンテナのCPU使用率を表す指標名
+        /// </summary>
+        public const string DOCKER_CPU_USAGE = "docker_cpu_usage";
+        /// <summary>
+        /// Dockerコンテナのキャッシュを除いたメモリ使用量を表す指標名
+        /// </summary>
+        public const string DOCKER_MEMORY_USAGE = "docker_memory_usage";
+        /// <summary>
+        /// Dockerコンテナに設定されたメモリ上限を表す指標名
+        /// </summary>
+        public const string DOCKER_MEMORY_LIMIT = "docker_memory_limit";
+        /// <summary>
+        /// Dockerコンテナのメモリ使用率を表す指標名
+        /// </summary>
+        public const string DOCKER_MEMORY_USAGE_RATE = "docker_memory_usage_percent";
+        /// <summary>
+        /// Dockerコンテナが受信したネットワークデータ量の累積値を表す指標名
+        /// </summary>
+        public const string DOCKER_NETWORK_RECEIVED = "docker_network_received";
+        /// <summary>
+        /// Dockerコンテナが送信したネットワークデータ量の累積値を表す指標名
+        /// </summary>
+        public const string DOCKER_NETWORK_SENT = "docker_network_sent";
+        /// <summary>
+        /// Dockerコンテナがブロックデバイスから読み込んだデータ量を表す指標名
+        /// </summary>
+        public const string DOCKER_BLOCK_READ = "docker_block_read";
+        /// <summary>
+        /// Dockerコンテナがブロックデバイスへ書き込んだデータ量を表す指標名
+        /// </summary>
+        public const string DOCKER_BLOCK_WRITE = "docker_block_write";
+        /// <summary>
+        /// Dockerコンテナ内のプロセス数を表す指標名
+        /// </summary>
+        public const string DOCKER_PID_COUNT = "docker_pid_count";
     }
 
     public static class EventName

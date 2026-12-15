@@ -89,6 +89,7 @@ services:
     volumes:
       - ./backend:/src/backend
       - nuget_packages:/root/.nuget/packages
+      - /var/run/docker.sock:/var/run/docker.sock
     networks:
       portfolio-net:
         ipv4_address: 172.20.0.6
@@ -107,6 +108,12 @@ services:
       ArtifactsPath: /tmp/dotnet-artifacts/monitor
       UseArtifactsOutput: "true"
       ApiSettings__BaseUrl: http://private-api:5000
+      Docker__Enabled: "true"
+      Docker__Endpoint: unix:///var/run/docker.sock
+      Docker__Containers__0: public-api
+      Docker__Containers__1: private-api
+      Docker__Containers__2: nginx
+      Docker__Containers__3: monitor
       Nginx__Enabled: "true"
       Nginx__StatusUrl: http://nginx:8080/nginx_status
 

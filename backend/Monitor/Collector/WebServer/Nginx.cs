@@ -6,10 +6,11 @@ namespace Monitor.Collector.WebServer
     {
         /*
          * 取得できるレスポンスサンプル
+         * 4行目: （左から 受け付けた接続数、処理した接続数、処理したリクエスト数）
          * monitor-1  | response content :
          * monitor-1  | Active connections: 1 
          * monitor-1  | server accepts handled requests
-         * monitor-1  |  2 2 589 （左から 受け付けた接続数、処理した接続数、処理したリクエスト数）
+         * monitor-1  |  2 2 589 
          * monitor-1  | Reading: 0 Writing: 1 Waiting: 0
          */
 
@@ -31,29 +32,24 @@ namespace Monitor.Collector.WebServer
                 using var response = await _httpClient.GetAsync(_statusUrl);
                 response.EnsureSuccessStatusCode();
 
-                var content = await response.Content.ReadAsStringAsync();
+                var resString = await response.Content.ReadAsStringAsync();
 
-                return ParseStatus(content).ToList();
+                return
+                [
+                    ActiveConnections(resString),
+                    ReadingConnections(resString),
+                    WritingConnections(resString),
+                    WaitingConnections(resString),
+                    AcceptedConnections(resString),
+                    HandledConnections(resString),
+                    Requests(resString),
+                ];
             }
             catch (Exception e)
             {
                 Console.WriteLine($"nginx error. {e}");
                 return [];
             }
-        }
-
-        private IEnumerable<Metric> ParseStatus(string response)
-        {
-            return
-            [
-                ActiveConnections(response),
-                ReadingConnections(response),
-                WritingConnections(response),
-                WaitingConnections(response),
-                AcceptedConnections(response),
-                HandledConnections(response),
-                Requests(response),
-            ];
         }
 
         private Metric AcceptedConnections(string response)

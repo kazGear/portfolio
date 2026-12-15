@@ -60,8 +60,8 @@ namespace Monitor.Collector.System
                 Category = Category.PROCESS,
                 MetricName = process.ProcessName,
                 MetricType = MetricType.GAUGE,
-                Value = process.WorkingSetMemory / 1024 / 1024,
-                Unit = Unit.MEGABYTE,
+                Value = process.WorkingSetMemory,
+                Unit = Unit.BYTE,
                 InstanceId = $"{process.ProcessId}(parent: {process.ParentProcessId})",
             };
         }

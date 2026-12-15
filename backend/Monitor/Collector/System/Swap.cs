@@ -29,8 +29,8 @@ namespace Monitor.Collector.System
                 Category = Category.SWAP,
                 MetricName = MetricName.TOTAL_SIZE,
                 MetricType = MetricType.GAUGE,
-                Value = _status.System.SwapTotalMegabytes,
-                Unit = Unit.MEGABYTE,
+                Value = _status.System.SwapTotalMegabytes * 1024d * 1024d,
+                Unit = Unit.BYTE,
             };
         }
     }

@@ -29,8 +29,8 @@ namespace Monitor.Collector.System
                 Category = Category.MEMORY,
                 MetricName = MetricName.USAGE,
                 MetricType = MetricType.GAUGE,
-                Value = _stats.System.MemoryUsedMegabytes,
-                Unit = Unit.MEGABYTE,
+                Value = _stats.System.MemoryUsedMegabytes * 1024d * 1024d,
+                Unit = Unit.BYTE,
             };
         }
 
@@ -41,8 +41,8 @@ namespace Monitor.Collector.System
                 Category = Category.MEMORY,
                 MetricName = MetricName.TOTAL_SIZE,
                 MetricType = MetricType.GAUGE,
-                Value = _stats.System.MemoryTotalMegabytes,
-                Unit = Unit.MEGABYTE,
+                Value = _stats.System.MemoryTotalMegabytes * 1024d * 1024d,
+                Unit = Unit.BYTE,
             };
         }
     }

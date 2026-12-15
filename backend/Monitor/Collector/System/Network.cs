@@ -29,8 +29,8 @@ namespace Monitor.Collector.System
                 Category = Category.NETWORK,
                 MetricName = MetricName.RECEIVE,
                 MetricType = MetricType.GAUGE,
-                Value = _stats.System.NetworkReceivedBytesPerSecond,
-                Unit = Unit.BYTE + "/" + Unit.SECOND,
+                Value = _stats.System.NetworkReceivedBytesPerSecond / 1000d,
+                Unit = Unit.BYTE + "/" + Unit.MILLISECOND,
             };
         }
 
@@ -41,8 +41,8 @@ namespace Monitor.Collector.System
                 Category = Category.NETWORK,
                 MetricName = MetricName.SENT,
                 MetricType = MetricType.GAUGE,
-                Value = _stats.System.NetworkSentBytesPerSecond,
-                Unit = Unit.BYTE + "/" + Unit.SECOND,
+                Value = _stats.System.NetworkSentBytesPerSecond / 1000d,
+                Unit = Unit.BYTE + "/" + Unit.MILLISECOND,
             };
         }
     }

@@ -29,8 +29,8 @@ namespace Monitor.Collector.System
                 Category = Category.DISK,
                 MetricName = MetricName.USAGE,
                 MetricType = MetricType.GAUGE,
-                Value = _status.System.TotalDiskUsedMegabytes,
-                Unit = Unit.MEGABYTE,
+                Value = _status.System.TotalDiskUsedMegabytes * 1024d * 1024d,
+                Unit = Unit.BYTE,
             };
         }
 
@@ -41,8 +41,8 @@ namespace Monitor.Collector.System
                 Category = Category.DISK,
                 MetricName = MetricName.TOTAL_SIZE,
                 MetricType = MetricType.GAUGE,
-                Value = _status.System.TotalDiskSizeMegabytes,
-                Unit = Unit.MEGABYTE,
+                Value = _status.System.TotalDiskSizeMegabytes * 1024d * 1024d,
+                Unit = Unit.BYTE,
             };
         }
     }

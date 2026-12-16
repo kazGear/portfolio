@@ -18,7 +18,6 @@ namespace Monitor.Collector.Host
         {
             IList<Metric> metrics = new List<Metric>();
             AddMetrics(metrics);
-            if (_diskSpaceEnabled) AddVolumeMetrics(metrics);
 
             return Task.FromResult(metrics);
         }
@@ -37,15 +36,6 @@ namespace Monitor.Collector.Host
             CommonFuncs.AddMetric(metrics, WriteBytesPerSecond());
             CommonFuncs.AddMetric(metrics, ReadOperationsPerSecond());
             CommonFuncs.AddMetric(metrics, WriteOperationsPerSecond());
-        }
-
-        private void AddVolumeMetrics(IList<Metric> metrics)
-        {
-            foreach (var volume in _stats.System.Volumes)
-            {
-                CommonFuncs.AddMetric(metrics, VolumeUsageRate(volume));
-                metrics.Add(VolumeTotalSize(volume));
-            }
         }
 
         private Metric? UsageRate()
@@ -174,34 +164,6 @@ namespace Monitor.Collector.Host
                 MetricType = MetricType.GAUGE,
                 Value = value.Value,
                 Unit = Unit.COUNT + "/" + Unit.SECOND,
-            };
-        }
-
-        private Metric? VolumeUsageRate(VolumeInfo volume)
-        {
-            if (volume.TotalBytes <= 0) return null;
-
-            return new Metric()
-            {
-                Category = Category.DISK,
-                MetricName = MetricName.USAGE_RATE,
-                MetricType = MetricType.GAUGE,
-                Value = (double)volume.UsedBytes / volume.TotalBytes * 100,
-                Unit = Unit.PERCENT,
-                InstanceId = volume.Name,
-            };
-        }
-
-        private Metric VolumeTotalSize(VolumeInfo volume)
-        {
-            return new Metric()
-            {
-                Category = Category.DISK,
-                MetricName = MetricName.TOTAL_SIZE,
-                MetricType = MetricType.GAUGE,
-                Value = volume.TotalBytes,
-                Unit = Unit.BYTE,
-                InstanceId = volume.Name,
             };
         }
     }

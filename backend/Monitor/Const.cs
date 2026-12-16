@@ -56,10 +56,6 @@
     public static class MetricName
     {
         /// <summary>
-        /// 分類ごとの使用状況を表す指標名
-        /// </summary>
-        public const string USAGE = "usage";
-        /// <summary>
         /// 対象リソースの総容量を表す指標名
         /// </summary>
         public const string TOTAL_SIZE = "total_size";

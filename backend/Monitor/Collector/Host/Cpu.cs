@@ -1,7 +1,7 @@
 ﻿using Monitor.Domain;
 using PerformanceStatistics;
 
-namespace Monitor.Collector.System
+namespace Monitor.Collector.Host
 {
     public class Cpu : IMetricCollector
     {

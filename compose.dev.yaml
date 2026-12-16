@@ -108,7 +108,7 @@ services:
       ArtifactsPath: /tmp/dotnet-artifacts/monitor
       UseArtifactsOutput: "true"
       ApiSettings__BaseUrl: http://private-api:5000
-      Monitor__System__Enabled: "false"
+      Monitor__Host__Enabled: "false"
       Monitor__Docker__Enabled: "true"
       Monitor__Docker__Endpoint: unix:///var/run/docker.sock
       Monitor__Docker__Containers__0: public-api

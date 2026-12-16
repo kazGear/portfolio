@@ -1,6 +1,4 @@
-﻿using Monitor.Domain;
-
-namespace Monitor.Collector
+﻿namespace Monitor.Collector
 {
     internal static class CommonFuncs
     {

@@ -1,7 +1,7 @@
 ﻿using Monitor.Domain;
 using PerformanceStatistics;
 
-namespace Monitor.Collector.System
+namespace Monitor.Collector.Host
 {
     public class Disk : IMetricCollector
     {
@@ -11,7 +11,7 @@ namespace Monitor.Collector.System
         public Disk(IPerformanceStatistics stats, IConfiguration configuration)
         {
             _stats = stats;
-            _diskSpaceEnabled = configuration.GetValue<bool>("Monitor:System:DiskSpaceEnabled");
+            _diskSpaceEnabled = configuration.GetValue<bool>("Monitor:Host:DiskSpaceEnabled");
         }
 
         public Task<IList<Metric>> CollectAsync()

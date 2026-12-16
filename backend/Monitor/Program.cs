@@ -3,7 +3,7 @@ using Monitor.Collector;
 using Monitor.Collector.Database;
 using Monitor.Collector.Dotnet;
 using Monitor.Collector.Docker;
-using Monitor.Collector.System;
+using Monitor.Collector.Host;
 using Monitor.Collector.WebServer;
 using Monitor.Worker;
 using PerformanceStatistics;
@@ -33,8 +33,8 @@ if (dockerEnabled)
 }
 
 // 確実にホストのデータを取れる場合に有効化する
-var systemEnabled = configuration.GetValue<bool>("Monitor:System:Enabled");
-if (systemEnabled)
+var hostEnabled = configuration.GetValue<bool>("Monitor:Host:Enabled");
+if (hostEnabled)
 {
     builder.Services.AddSingleton<IPerformanceStatistics>(
         _ => PerformanceStatisticsFactory.Create()
@@ -46,8 +46,8 @@ if (systemEnabled)
     builder.Services.AddTransient<IMetricCollector, Swap>();
     builder.Services.AddTransient<IMetricCollector, Process>();
 
-    var systemNetworkEnabled = configuration.GetValue<bool>("Monitor:System:NetworkEnabled");
-    if (systemNetworkEnabled)
+    var hostNetworkEnabled = configuration.GetValue<bool>("Monitor:Host:NetworkEnabled");
+    if (hostNetworkEnabled)
     {
         builder.Services.AddTransient<IMetricCollector, Network>();
     }

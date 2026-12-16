@@ -103,9 +103,9 @@ services:
       DOTNET_ENVIRONMENT: Production
       ApiSettings__BaseUrl: http://private-api:5000
       PERFSTATS_HOST_ROOT: /host
-      Monitor__System__Enabled: "true"
-      Monitor__System__NetworkEnabled: "false"
-      Monitor__System__DiskSpaceEnabled: "false"
+      Monitor__Host__Enabled: "true"
+      Monitor__Host__NetworkEnabled: "false"
+      Monitor__Host__DiskSpaceEnabled: "false"
       Monitor__Nginx__Enabled: "true"
       Monitor__Nginx__StatusUrl: http://nginx:8080/nginx_status
       Monitor__Docker__Enabled: "true"

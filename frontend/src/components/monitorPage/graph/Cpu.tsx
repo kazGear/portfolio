@@ -1,7 +1,7 @@
 import { Metric, NivoLineData } from "../../../types/Monitor";
-import { ResponsiveLine } from "@nivo/line";
-import { COLORS, MONITOR_NIVO } from "../../../lib/Constants";
 import { createMetricsForNivo } from "../../../lib/CommonLogic";
+import { SIZE } from "../../../lib/Constants";
+import MetricsGraph from "./MetricsGraph";
 
 interface ArgProps {
     recentMetrics: Metric[][];
@@ -19,32 +19,13 @@ const Cpu = ({recentMetrics}: ArgProps) => {
     const unit = cpuData.at(0)?.unit;
 
     return (
-        <div style={{ height: MONITOR_NIVO.GRAPH_HEIGHT }}>
+        <div style={{ height: SIZE.MONITOR_GRAPH_HEIGHT }}>
             <span>{metricName}（{unit}）</span><br/>
-            <ResponsiveLine
+            <MetricsGraph
                 data={dataForNivo}
-                margin={MONITOR_NIVO.MARGIN}
-                xScale={{ type: MONITOR_NIVO.X_SCALE_TYPE }}
-                yScale={{
-                    type: MONITOR_NIVO.Y_SCALE_TYPE,
-                    min: 0,
-                    max: 100
-                }}
-                axisBottom={MONITOR_NIVO.AXIS_BOTTOM}
-                axisLeft={{
-                    legendOffset: MONITOR_NIVO.LEGEND_OFFSET,
-                    legendPosition: MONITOR_NIVO.LEGEND_POSITION,
-                    tickValues: MONITOR_NIVO.TICK_VALUES_PERCENT,
-                }}
-                useMesh={true}
-                enableGridX={false}
-                animate={false}
-                theme={{
-                    text: {
-                        fill: COLORS.BRIGHT_FONT,
-                    },
-                }}
-            />
+                tickValues={[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]}
+                yScaleMin={0}
+                yScaleMax={100}/>
         </div>
     )
 };

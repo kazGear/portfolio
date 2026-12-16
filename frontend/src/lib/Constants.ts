@@ -64,6 +64,7 @@ export const SIZE = {
     INPUT_HEIGHT: "22px",
     HEADER_HEIGHT: "55px",
     MOBILE_LAYOUT_BREAKPOINT: "900px",
+    MONITOR_GRAPH_HEIGHT: "150px",
 } as const;
 
 export const STATE_TYPE = {
@@ -197,20 +198,4 @@ export const HTML_HEAD_DATA = {
     GUITAR_GALLERY_TITLE: "ギター検索・ギターデータベース | Guitar Gallery | KazApp",
     GUITAR_GALLERY_DESCRIPTION: "国内外のギターメーカー・モデルを検索できるGuitar Gallery。メーカー、カラー、名称、トップ材、ボディ材、価格などの条件からギターを探せます。" +
         "ESP, Fender, Gibson, .strandberg, SCHECTER, Ibanez, PRS, MusicMan, ZEMAITIS, Momose, Fernandes, MAYONES, Jackson, CHARVEL, KIESEL, FUJIGEN, GRETSCH, Caparison, Killer, TOM ANDERSON, B.C.Rich, DEAN 等",
-} as const;
-
-export const MONITOR_NIVO = {
-    AXIS_BOTTOM: null,
-    GRAPH_HEIGHT: "150px",
-    TICK_VALUES_PERCENT: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
-    LEGEND_OFFSET: -40,
-    LEGEND_POSITION: "middle",
-    X_SCALE_TYPE: "point",
-    Y_SCALE_TYPE: "linear",
-    MARGIN: {
-        top: 10,
-        right: 30,
-        bottom: 30,
-        left: 30,
-    },
 } as const;

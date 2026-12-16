@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styled from "styled-components";
-import { COLORS } from "../lib/Constants";
+import { COLORS, URLS } from "../lib/Constants";
 import Top from "../components/monitorPage/Top";
 import System from "../components/monitorPage/System";
 import Process from "../components/monitorPage/Process";
 import Database from "../components/monitorPage/Database";
+import { Metric } from "../types/Monitor";
+import { HubConnectionBuilder } from "@microsoft/signalr";
 
 type MonitorPageName = "Top" | "System" | "Process" | "Database";
 
@@ -25,6 +27,37 @@ const Button = styled.button<{ $isSelected: boolean }>`
 
 const MonitorPage = () => {
     const [selectedPage, setSelectedPage] = useState<MonitorPageName>("Top");
+    const [recentMetrics, setRecentMetrics] = useState<Metric[][]>([]);
+
+    useEffect(() => {
+        const connection = new HubConnectionBuilder()
+            .withUrl(URLS.RECEIVE_MONITOR)
+            .withAutomaticReconnect()
+            .build();
+
+        connection.on("ReceiveMetric", (metrics: Metric[]) => {
+            recentMetrics.push(metrics);
+            // 古い指標を削除
+            if (recentMetrics.length > 10) {
+                recentMetrics.shift();
+            }
+            setRecentMetrics([...recentMetrics]);
+        });
+
+        const start = async () => {
+            try {
+                await connection.start();
+            } catch (err) {
+                throw new Error("Connection failed");
+            }
+        };
+
+        void start();
+
+        return () => {
+            void connection.stop();
+        };
+    }, []);
 
     return (
         <div style={{ background: COLORS.DARK_BACKGROUND, color: COLORS.BRIGHT_FONT, minHeight: "100vh" }}>
@@ -43,8 +76,8 @@ const MonitorPage = () => {
             </div>
 
             <div>
-                {selectedPage === "Top" && <Top />}
-                {selectedPage === "System" && <System />}
+                {selectedPage === "Top" && <Top recentMetrics={recentMetrics}/>}
+                {selectedPage === "System" && <System recentMetrics={recentMetrics}/>}
                 {selectedPage === "Process" && <Process />}
                 {selectedPage === "Database" && <Database />}
             </div>

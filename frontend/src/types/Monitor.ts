@@ -1,5 +1,3 @@
-export type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
-
 export interface Metric {
     category: string | null;
     metricName: string | null;
@@ -8,5 +6,5 @@ export interface Metric {
     value: number | null;
     unit: string | null;
     instanceId: string | null;
-    others: JsonValue | null;
+    others: unknown;
 }

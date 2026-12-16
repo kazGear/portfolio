@@ -7,16 +7,16 @@ interface ArgProps {
     recentMetrics: Metric[][];
 }
 
-const Cpu = ({recentMetrics}: ArgProps) => {
-    const cpuData = recentMetrics.flat().filter(metric =>
+const CpuUsage = ({recentMetrics}: ArgProps) => {
+    const data = recentMetrics.flat().filter(metric =>
         metric.category === "cpu" &&
         metric.instanceId === "overall" &&
         metric.value !== null
     );
-    const dataForNivo: NivoLineData[] = createMetricsForNivo(cpuData);
+    const dataForNivo: NivoLineData[] = createMetricsForNivo(data);
 
-    const metricName = cpuData.at(0)?.category + " " + cpuData.at(0)?.metricName;
-    const unit = cpuData.at(0)?.unit;
+    const metricName = data.at(0)?.category + " " + data.at(0)?.metricName;
+    const unit = data.at(0)?.unit;
 
     return (
         <div style={{ height: SIZE.MONITOR_GRAPH_HEIGHT }}>
@@ -30,4 +30,4 @@ const Cpu = ({recentMetrics}: ArgProps) => {
     )
 };
 
-export default Cpu;
+export default CpuUsage;

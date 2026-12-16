@@ -18,7 +18,7 @@ namespace Monitor.Collector.Host
         {
             IList<Metric> metrics = new List<Metric>();
             AddMetrics(metrics);
-            AddVolumeMetrics(metrics);
+            if (_diskSpaceEnabled) AddVolumeMetrics(metrics);
 
             return Task.FromResult(metrics);
         }
@@ -27,7 +27,7 @@ namespace Monitor.Collector.Host
         {
             if (_diskSpaceEnabled)
             {
-                CommonFuncs.AddMetric(metrics, Usage());
+                CommonFuncs.AddMetric(metrics, UsageRate());
                 CommonFuncs.AddMetric(metrics, TotalSize());
                 CommonFuncs.AddMetric(metrics, FreeSize());
                 CommonFuncs.AddMetric(metrics, FreeRate());
@@ -43,24 +43,25 @@ namespace Monitor.Collector.Host
         {
             foreach (var volume in _stats.System.Volumes)
             {
-                metrics.Add(VolumeUsage(volume));
+                CommonFuncs.AddMetric(metrics, VolumeUsageRate(volume));
                 metrics.Add(VolumeTotalSize(volume));
             }
         }
 
-        private Metric? Usage()
+        private Metric? UsageRate()
         {
-            var value = _stats.System.TotalDiskUsedMegabytes;
+            var used = _stats.System.TotalDiskUsedMegabytes;
+            var total = _stats.System.TotalDiskSizeMegabytes;
 
-            if (!value.HasValue) return null;
+            if (!used.HasValue || !total.HasValue || total.Value <= 0) return null;
 
             return new Metric()
             {
                 Category = Category.DISK,
-                MetricName = MetricName.USAGE,
+                MetricName = MetricName.USAGE_RATE,
                 MetricType = MetricType.GAUGE,
-                Value = value.Value * 1024d * 1024d,
-                Unit = Unit.BYTE,
+                Value = used.Value / total.Value * 100,
+                Unit = Unit.PERCENT,
             };
         }
 
@@ -176,15 +177,17 @@ namespace Monitor.Collector.Host
             };
         }
 
-        private Metric VolumeUsage(VolumeInfo volume)
+        private Metric? VolumeUsageRate(VolumeInfo volume)
         {
+            if (volume.TotalBytes <= 0) return null;
+
             return new Metric()
             {
                 Category = Category.DISK,
-                MetricName = MetricName.USAGE,
+                MetricName = MetricName.USAGE_RATE,
                 MetricType = MetricType.GAUGE,
-                Value = volume.UsedBytes,
-                Unit = Unit.BYTE,
+                Value = (double)volume.UsedBytes / volume.TotalBytes * 100,
+                Unit = Unit.PERCENT,
                 InstanceId = volume.Name,
             };
         }

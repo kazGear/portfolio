@@ -17,7 +17,6 @@ namespace Monitor.Collector.Host
             IList<Metric> metrics = new List<Metric>();
 
             CommonFuncs.AddMetric(metrics, TotalSize());
-            CommonFuncs.AddMetric(metrics, Usage());
             CommonFuncs.AddMetric(metrics, UsageRate());
 
             return Task.FromResult(metrics);
@@ -33,22 +32,6 @@ namespace Monitor.Collector.Host
             {
                 Category = Category.SWAP,
                 MetricName = MetricName.TOTAL_SIZE,
-                MetricType = MetricType.GAUGE,
-                Value = value.Value * 1024d * 1024d,
-                Unit = Unit.BYTE,
-            };
-        }
-
-        private Metric? Usage()
-        {
-            var value = _stats.System.SwapUsedMegabytes;
-
-            if (!value.HasValue) return null;
-
-            return new Metric()
-            {
-                Category = Category.SWAP,
-                MetricName = MetricName.USAGE,
                 MetricType = MetricType.GAUGE,
                 Value = value.Value * 1024d * 1024d,
                 Unit = Unit.BYTE,

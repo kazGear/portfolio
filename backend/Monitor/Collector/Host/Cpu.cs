@@ -16,20 +16,20 @@ namespace Monitor.Collector.Host
         {
             IList<Metric> metrics = new List<Metric>();
             
-            var overallUsage = OverallUsage();
+            var overallUsageRate = OverallUsageRate();
 
-            if (overallUsage != null) metrics.Add(overallUsage);
+            if (overallUsageRate != null) metrics.Add(overallUsageRate);
 
             var coreUsages = _stats.System.PerCoreCpuUtilizationPercent;
             for (var coreIndex = 0; coreIndex < coreUsages.Count; coreIndex++)
             {
-                metrics.Add(CoreUsage(coreIndex, coreUsages[coreIndex]));
+                metrics.Add(CoreUsageRate(coreIndex, coreUsages[coreIndex]));
             }
 
             return Task.FromResult(metrics);
         }
 
-        private Metric? OverallUsage()
+        private Metric? OverallUsageRate()
         {
             var value = _stats.System.CpuUtilizationPercent;
 
@@ -38,7 +38,7 @@ namespace Monitor.Collector.Host
             return new Metric()
             {
                 Category = Category.CPU,
-                MetricName = MetricName.USAGE,
+                MetricName = MetricName.USAGE_RATE,
                 MetricType = MetricType.GAUGE,
                 Value = value.Value,
                 Unit = Unit.PERCENT,
@@ -46,14 +46,14 @@ namespace Monitor.Collector.Host
             };
         }
 
-        private Metric CoreUsage(int coreIndex, double usage)
+        private Metric CoreUsageRate(int coreIndex, double usageRate)
         {
             return new Metric()
             {
                 Category = Category.CPU,
                 MetricName = MetricName.CPU_CORE_USAGE,
                 MetricType = MetricType.GAUGE,
-                Value = usage,
+                Value = usageRate,
                 Unit = Unit.PERCENT,
                 InstanceId = $"cpu-{coreIndex}",
             };

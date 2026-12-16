@@ -6,11 +6,18 @@ namespace Monitor.Collector.Host
     public class Process : IMetricCollector
     {
         private readonly IReadOnlyList<IProcessCounters> _processCounters;
+        private readonly double? _totalMemoryBytes;
         private readonly int _takeAmount = 10;
 
         public Process(IPerformanceStatistics stats)
         {
             _processCounters = stats.GetAllProcesses();
+            
+            var totalMemoryMegabytes = stats.System.MemoryTotalMegabytes;
+            _totalMemoryBytes = 
+                totalMemoryMegabytes.HasValue
+                ? totalMemoryMegabytes.Value * 1024d * 1024d
+                : null;
         }
 
         public Task<IList<Metric>> CollectAsync()
@@ -24,7 +31,7 @@ namespace Monitor.Collector.Host
 
             foreach (IProcessCounters process in topCpuProcesses)
             {
-                result.Add(CpuUsage(process));
+                result.Add(CpuUsageRate(process));
             }
 
             var topMemoryProcesses = _processCounters
@@ -34,13 +41,13 @@ namespace Monitor.Collector.Host
 
             foreach (IProcessCounters process in topMemoryProcesses)
             {
-                result.Add(MemoryUsage(process));
+                CommonFuncs.AddMetric(result, MemoryUsageRate(process));
             }
 
             return Task.FromResult(result);
         }
 
-        private Metric CpuUsage(IProcessCounters process)
+        private Metric CpuUsageRate(IProcessCounters process)
         {
             return new Metric()
             {
@@ -53,15 +60,17 @@ namespace Monitor.Collector.Host
             };
         }
 
-        private Metric MemoryUsage(IProcessCounters process)
+        private Metric? MemoryUsageRate(IProcessCounters process)
         {
+            if (!_totalMemoryBytes.HasValue || _totalMemoryBytes.Value <= 0) return null;
+
             return new Metric()
             {
                 Category = Category.PROCESS,
                 MetricName = process.ProcessName,
                 MetricType = MetricType.GAUGE,
-                Value = process.WorkingSetMemory,
-                Unit = Unit.BYTE,
+                Value = process.WorkingSetMemory / _totalMemoryBytes.Value * 100,
+                Unit = Unit.PERCENT,
                 InstanceId = $"{process.ProcessId}(parent: {process.ParentProcessId})",
             };
         }

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { COLORS, URLS } from "../lib/Constants";
 import Top from "../components/monitorPage/Top";
-import System from "../components/monitorPage/System";
+import System from "../components/monitorPage/Host";
 import Process from "../components/monitorPage/Process";
 import Database from "../components/monitorPage/Database";
 import { Metric } from "../types/Monitor";
@@ -36,9 +36,10 @@ const MonitorPage = () => {
             .build();
 
         connection.on("ReceiveMetric", (metrics: Metric[]) => {
+            // 新しい指標のみ保持する
             recentMetrics.push(metrics);
-            // 古い指標を削除
             if (recentMetrics.length > 10) {
+                // 古い指標を削除
                 recentMetrics.shift();
             }
             setRecentMetrics([...recentMetrics]);

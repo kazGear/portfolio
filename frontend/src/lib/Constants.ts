@@ -64,7 +64,6 @@ export const SIZE = {
     INPUT_HEIGHT: "22px",
     HEADER_HEIGHT: "55px",
     MOBILE_LAYOUT_BREAKPOINT: "900px",
-    MONITOR_GRAPH_HEIGHT: "150px",
 } as const;
 
 export const STATE_TYPE = {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import styled from "styled-components";
-import { COLORS, URLS } from "../lib/Constants";
+import { COLORS, SIZE, URLS } from "../lib/Constants";
 import Top from "../components/monitorPage/subPage/Top";
 import System from "../components/monitorPage/subPage/Host";
 import Process from "../components/monitorPage/subPage/Process";
@@ -23,6 +23,16 @@ const Button = styled.button<{ $isSelected: boolean }>`
     cursor: pointer;
     padding: 8px 16px;
     white-space: nowrap;
+`;
+
+const ButtonFrame = styled.div`
+    display: flex;
+    gap: 10px;
+
+    @media (max-width: ${SIZE.MOBILE_LAYOUT_BREAKPOINT}) {
+        padding: 10px;
+        justify-content: center;
+    }
 `;
 
 const MonitorPage = () => {
@@ -62,7 +72,7 @@ const MonitorPage = () => {
 
     return (
         <div style={{ background: COLORS.DARK_BACKGROUND, color: COLORS.BRIGHT_FONT, minHeight: "100vh" }}>
-            <div style={{ display: "flex", flexWrap: "nowrap", gap: "8px", overflowX: "auto" }}>
+            <ButtonFrame>
                 {monitorPages.map(page =>
                     <Button
                         key={page}
@@ -74,7 +84,7 @@ const MonitorPage = () => {
                         {page}
                     </Button>
                 )}
-            </div>
+            </ButtonFrame>
 
             <div>
                 {selectedPage === "Top" && <Top recentMetrics={recentMetrics}/>}

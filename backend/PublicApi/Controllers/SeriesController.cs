@@ -1,4 +1,4 @@
-using CSLib.Lib;
+using CSLib.Database;
 using Microsoft.AspNetCore.Mvc;
 using PublicApi.RequestDtos;
 using PublicApi.ResponseDtos;

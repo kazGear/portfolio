@@ -1,3 +1,5 @@
+import { Metric, NivoLineData } from "../types/Monitor";
+
 /** 要素が空であるか判定 */
 export const isEmpty = (arg: any): boolean => {
     if (arg === null || arg === undefined) return true;
@@ -41,4 +43,17 @@ export const elemAddOrRemove = (array: string[], elem: string): string[] => {
         array = [...array, elem];
     }
     return array;
+}
+
+/** 監視指標をグラフで使える形に変換する */
+export const createMetricsForNivo = (metrics: Metric[]): NivoLineData[] => {
+    return [
+        {
+            id: metrics.at(0)?.metricName ?? "",
+            data: metrics.map(metric => ({
+                x: new Date(metric.collectedAt).toLocaleTimeString(),
+                y: metric.value,
+            })),
+        },
+    ];
 }

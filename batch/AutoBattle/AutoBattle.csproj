@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -11,7 +11,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\backend\CSLib\CSLib.csproj" />
     <ProjectReference Include="..\..\backend\PrivateApi\PrivateApi.csproj" />
-    <ProjectReference Include="..\..\backend\Repository\Repository.csproj" />
   </ItemGroup>
 
 

@@ -1,9 +1,19 @@
-Ôªøusing Monitor.Domain;
+using Monitor.Domain;
 
 namespace Monitor.Collector.WebServer
 {
     internal class Nginx : IMetricCollector
     {
+        /*
+         * éÊìæÇ≈Ç´ÇÈÉåÉXÉ|ÉìÉXÉTÉìÉvÉã
+         * 4çsñ⁄: Åiç∂Ç©ÇÁ éÛÇØïtÇØÇΩê⁄ë±êîÅAèàóùÇµÇΩê⁄ë±êîÅAèàóùÇµÇΩÉäÉNÉGÉXÉgêîÅj
+         * monitor-1  | response content :
+         * monitor-1  | Active connections: 1 
+         * monitor-1  | server accepts handled requests
+         * monitor-1  |  2 2 589 
+         * monitor-1  | Reading: 0 Writing: 1 Waiting: 0
+         */
+
         private readonly HttpClient _httpClient;
         private readonly string _statusUrl;
 
@@ -11,74 +21,137 @@ namespace Monitor.Collector.WebServer
         {
             _httpClient = httpClient;
 
-            _statusUrl = configuration["Nginx:StatusUrl"]
-                ?? throw new InvalidOperationException("Nginx:StatusUrl is not configured.");
+            _statusUrl = configuration["Monitor:Nginx:StatusUrl"]
+                ?? throw new InvalidOperationException("Monitor:Nginx:StatusUrl is not configured.");
         }
 
         public async Task<IList<Metric>> CollectAsync()
         {
             try
             {
-                Console.WriteLine($"get async to {_statusUrl}");
                 using var response = await _httpClient.GetAsync(_statusUrl);
-                //response.EnsureSuccessStatusCode();
-                var content = await response.Content.ReadAsStringAsync();
-                Console.WriteLine($"nginx success !! {response.StatusCode}\n{response.ToString()}\n");
-                Console.WriteLine($"response content :\n{content}\n");
-            } catch (Exception e)
-            {
-                Console.WriteLine($"nginx error. {e.ToString()}");
+                response.EnsureSuccessStatusCode();
+
+                var resString = await response.Content.ReadAsStringAsync();
+
+                return
+                [
+                    ActiveConnections(resString),
+                    ReadingConnections(resString),
+                    WritingConnections(resString),
+                    WaitingConnections(resString),
+                    AcceptedConnections(resString),
+                    HandledConnections(resString),
+                    Requests(resString),
+                ];
             }
-
-            return [];
+            catch (Exception e)
+            {
+                Console.WriteLine($"nginx error. {e}");
+                return [];
+            }
         }
-        private IEnumerable<Metric> ParseStatus(string response)
+
+        private Metric AcceptedConnections(string response)
         {
-            var tmp = """
-            nginx success !! OK
-            monitor-1  | StatusCode: 200, ReasonPhrase: 'OK', Version: 1.1, Content: System.Net.Http.HttpConnectionResponseContent, Headers:
-            monitor-1  | {
-            monitor-1  |   Server: nginx/1.25.5
-            monitor-1  |   Date: Fri, 11 Dec 2026 12:38:29 GMT
-            monitor-1  |   Connection: keep-alive
-            monitor-1  |   Content-Type: text/plain
-            monitor-1  |   Content-Length: 99
-            monitor-1  | }
-            monitor-1  | 
-            monitor-1  | response content :
-            monitor-1  | Active connections: 1 
-            monitor-1  | server accepts handled requests
-            monitor-1  |  2 2 589 
-            monitor-1  | Reading: 0 Writing: 1 Waiting: 0 
-            """;
-            var lines = response.Split(
-                '\n',
-                StringSplitOptions.RemoveEmptyEntries);
+            var statsLine = response.Split("server accepts handled requests")[1].Split('\n')[1];
+            var value = long.Parse(statsLine.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries)[0]);
 
-            var connections = int.Parse(
-                lines[0].Split(':')[1].Trim());
+            return new Metric()
+            {
+                Category = Category.NGINX,
+                MetricName = MetricName.ACCEPTED_CONNECTIONS,
+                MetricType = MetricType.COUNTER,
+                Value = value,
+                Unit = Unit.COUNT,
+            };
+        }
 
-            var requests = lines[2].Split(
-                ' ',
-                StringSplitOptions.RemoveEmptyEntries);
+        private Metric HandledConnections(string response)
+        {
+            var statsLine = response.Split("server accepts handled requests")[1].Split('\n')[1];
+            var value = long.Parse(statsLine.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries)[1]);
 
-            var states = lines[3].Split(
-                ' ',
-                StringSplitOptions.RemoveEmptyEntries);
+            return new Metric()
+            {
+                Category = Category.NGINX,
+                MetricName = MetricName.HANDLED_CONNECTIONS,
+                MetricType = MetricType.COUNTER,
+                Value = value,
+                Unit = Unit.COUNT,
+            };
+        }
 
-            var accepts = long.Parse(requests[0]);
-            var handled = long.Parse(requests[1]);
-            var totalRequests = long.Parse(requests[2]);
+        private Metric Requests(string response)
+        {
+            var statsLine = response.Split("server accepts handled requests")[1].Split('\n')[1];
+            var value = long.Parse(statsLine.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries)[2]);
 
-            var reading = int.Parse(states[1]);
-            var writing = int.Parse(states[3]);
-            var waiting = int.Parse(states[5]);
+            return new Metric()
+            {
+                Category = Category.NGINX,
+                MetricName = MetricName.REQUESTS,
+                MetricType = MetricType.COUNTER,
+                Value = value,
+                Unit = Unit.COUNT,
+            };
+        }
+        private Metric ActiveConnections(string response)
+        {
+            var line = response.Split('\n').First(line => line.Contains("Active connections:"));
 
-            // „Åì„Åì„ÅßÊó¢Â≠ò„ÅÆSystemMetric„Å´Â§âÊèõ„Åô„Çã
-            // Category: nginx
-            // MetricName: active_connections „Å™„Å©
+            var value = int.Parse(line.Split(':')[1]);
 
-            return [];
+            return new Metric()
+            {
+                Category = Category.NGINX,
+                MetricName = MetricName.ACTIVE_CONNECTIONS,
+                MetricType = MetricType.GAUGE,
+                Value = value,
+                Unit = Unit.COUNT,
+            };
+        }
+
+        private Metric ReadingConnections(string response)
+        {
+            var value = int.Parse(response.Split("Reading:")[1].Trim().Split(' ')[0]);
+
+            return new Metric()
+            {
+                Category = Category.NGINX,
+                MetricName = MetricName.READING_CONNECTIONS,
+                MetricType = MetricType.GAUGE,
+                Value = value,
+                Unit = Unit.COUNT,
+            };
+        }
+
+        private Metric WritingConnections(string response)
+        {
+            var value = int.Parse(response.Split("Writing:")[1].Trim().Split(' ')[0]);
+
+            return new Metric()
+            {
+                Category = Category.NGINX,
+                MetricName = MetricName.WRITING_CONNECTIONS,
+                MetricType = MetricType.GAUGE,
+                Value = value,
+                Unit = Unit.COUNT,
+            };
+        }
+
+        private Metric WaitingConnections(string response)
+        {
+            var value = int.Parse(response.Split("Waiting:")[1].Trim().Split(' ')[0]);
+
+            return new Metric()
+            {
+                Category = Category.NGINX,
+                MetricName = MetricName.WAITING_CONNECTIONS,
+                MetricType = MetricType.GAUGE,
+                Value = value,
+                Unit = Unit.COUNT,
+            };
         }
     }
 }

@@ -2,7 +2,7 @@
 using PrivateApi.Common._Filter;
 using PrivateApi.Domain.DTO;
 using PrivateApi.Service;
-using CSLib.Lib;
+using CSLib.Database;
 using PrivateApi.Common;
 
 namespace PrivateApi.Controller

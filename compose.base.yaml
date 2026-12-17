@@ -1,18 +1,28 @@
 name: portfolio
 
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   public-api:
+    logging: *default-logging
     networks:
       - portfolio-net
     environment:
       TZ: Asia/Tokyo
 
   private-api:
+    logging: *default-logging
     networks:
       - portfolio-net
     environment:
       TZ: Asia/Tokyo
 
+  monitor:
+    logging: *default-logging
 
   # local DB を使用する。local docker DB は立ち上げない。prod のみ DB を定義している
   # db:
@@ -22,42 +32,49 @@ services:
   #     TZ: Asia/Tokyo
 
   nginx:
+    logging: *default-logging
     networks:
       - portfolio-net
     environment:
       TZ: Asia/Tokyo
 
   batch-auto-battle:
+    logging: *default-logging
     networks:
       - portfolio-net
     environment:
       TZ: Asia/Tokyo
 
   batch-guitar-crawler:
+    logging: *default-logging
     networks:
       - portfolio-net
     environment:
       TZ: Asia/Tokyo
 
   batch-job-crawler:
+    logging: *default-logging
     networks:
       - portfolio-net
     environment:
       TZ: Asia/Tokyo
 
   batch-monitor:
+    logging: *default-logging
     networks:
       - portfolio-net
     environment:
       TZ: Asia/Tokyo
 
   batch-db-archiver:
+    logging: *default-logging
     networks:
       - portfolio-net
     environment:
       TZ: Asia/Tokyo
 
   sitemap-generator:
+    logging: *default-logging
     networks:
       - portfolio-net
     environment:

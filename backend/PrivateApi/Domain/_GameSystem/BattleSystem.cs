@@ -1,4 +1,4 @@
-﻿using CSLib.Lib;
+﻿using CSLib.Database;
 using PrivateApi.Domain._Monster;
 using PrivateApi.Domain._Monster._State;
 using PrivateApi.Domain.DTO;

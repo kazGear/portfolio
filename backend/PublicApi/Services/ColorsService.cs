@@ -1,7 +1,7 @@
-﻿using CSLib.Lib;
+using CSLib.Database;
 using PublicApi.ResponseDtos;
-using Repository.Repository;
-using Repository.Repository.sql.publicApi;
+using CSLib.Database;
+using PublicApi.Sql;
 
 namespace PublicApi.Services
 {

@@ -1,23 +1,53 @@
 import { useEffect, useState } from "react";
+import styled from "styled-components";
+import { COLORS, SIZE, URLS } from "../lib/Constants";
+import Top from "../components/monitorPage/subPage/Top";
+import Host from "../components/monitorPage/subPage/Host";
+import { Metric } from "../types/Monitor";
 import { HubConnectionBuilder } from "@microsoft/signalr";
-import { URLS } from "../lib/Constants";
 
-type Metric = {
-    Message: string;
-    ReceivedAt: string;
-    Data?: string;
-};
+const monitorPages: string[] = ["Top", "Host"];
 
-type Event = {
-    Message: string;
-    ReceivedAt: string;
-    Data?: string;
-};
+const MonitorFrame = styled.div`
+    background: ${COLORS.DARK_BACKGROUND};
+    color: ${COLORS.BRIGHT_FONT};
+    height: 100vh;
+`;
+const MetricsFrame = styled.div`
+    margin: auto;
+    max-width: 600px;
+`;
+const ButtonFrame = styled.div`
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+
+    @media (max-width: ${SIZE.MOBILE_LAYOUT_BREAKPOINT}) {
+        padding-top: 20px;
+        justify-content: center;
+    }
+    @media (min-width: ${SIZE.MOBILE_LAYOUT_BREAKPOINT}) {
+        padding-top: 60px;
+        overflow: hidden;
+    }
+`;
+const Button = styled.button<{ $isSelected: boolean }>`
+    background-color: ${({ $isSelected }) =>
+        $isSelected ? COLORS.BUTTON : COLORS.DARK_BACKGROUND
+    };
+    color: ${({ $isSelected }) =>
+        $isSelected ? COLORS.DARK_BACKGROUND : COLORS.BRIGHT_FONT
+    };
+    border: 1px solid ${COLORS.BUTTON};
+    cursor: pointer;
+    padding: 8px 16px;
+    white-space: nowrap;
+`;
+
 
 const MonitorPage = () => {
-    const [metric, setMetric] = useState<Metric | null>(null);
-    const [event, setEvent] = useState<Event | null>(null);
-    const [status, setStatus] = useState("Disconnected");
+    const [selectedPage, setSelectedPage] = useState<string>("Top");
+    const [recentMetrics, setRecentMetrics] = useState<Metric[][]>([]);
 
     useEffect(() => {
         const connection = new HubConnectionBuilder()
@@ -25,30 +55,23 @@ const MonitorPage = () => {
             .withAutomaticReconnect()
             .build();
 
-        connection.on("ReceiveMetric", (data: Metric) => {
-            console.log(data);
-            setMetric(data);
+        connection.on("ReceiveMetric", (metrics: Metric[]) => {
+            // 新しい指標のみ保持する
+            recentMetrics.push(metrics);
+            if (recentMetrics.length > 10) {
+                // 古い指標を削除
+                recentMetrics.shift();
+            }
+            setRecentMetrics([...recentMetrics]);
         });
-
-        connection.on("ReceiveEvent", (data: Event) => {
-            console.log(data);
-            setEvent(data);
-        });
-
-        connection.onreconnecting(() => setStatus("Reconnecting"));
-        connection.onreconnected(() => setStatus("Connected"));
-        connection.onclose(() => setStatus("Disconnected"));
 
         const start = async () => {
             try {
                 await connection.start();
-                setStatus("Connected");
             } catch (err) {
-                setStatus("Connection failed");
                 throw new Error("Connection failed");
             }
         };
-
         void start();
 
         return () => {
@@ -57,25 +80,26 @@ const MonitorPage = () => {
     }, []);
 
     return (
-        <div>
-        <h2>SignalR Monitor Test</h2>
-        <p>Status: {status}</p>
+        <MonitorFrame>
+            <ButtonFrame>
+                {monitorPages.map(page =>
+                    <Button
+                        key={page}
+                        type="button"
+                        onClick={() => setSelectedPage(page)}
+                        aria-pressed={selectedPage === page}
+                        $isSelected={selectedPage === page}
+                    >
+                        {page}
+                    </Button>
+                )}
+            </ButtonFrame>
 
-        {metric && (
-            <div>
-                <p>{metric.Message}</p>
-                <p>{metric.ReceivedAt}</p>
-                <p>{metric.Data}</p>
-            </div>
-        )}
-        {event && (
-            <div>
-                <p>{event.Message}</p>
-                <p>{event.ReceivedAt}</p>
-                <p>{event.Data}</p>
-            </div>
-        )}
-        </div>
+            <MetricsFrame>
+                {selectedPage === "Top" && <Top recentMetrics={recentMetrics}/>}
+                {selectedPage === "Host" && <Host recentMetrics={recentMetrics}/>}
+            </MetricsFrame>
+        </MonitorFrame>
     );
 };
 

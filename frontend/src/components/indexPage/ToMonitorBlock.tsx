@@ -14,7 +14,7 @@ const Description = styled.p`
 
 const classOfAnime: string = "noneAnimation";
 
-const ToGuitarGalleryBlock = () => {
+const ToMonitorBlock = () => {
     return (
         <div>
             <Slink to={"/MonitorPage"}>
@@ -23,11 +23,13 @@ const ToGuitarGalleryBlock = () => {
 
             <CommonFrame>
                 <Description>
-                    製作中
+                    アプリケーションや実行環境の状態を、指標の推移から確認できます。<br/><br/>
+                    CPU・メモリ・ネットワークなどの情報をグラフで表示し、負荷や変化を眺められます。<br/><br/>
+                    カテゴリごとに、収集した情報を確認できます。
                 </Description>
             </CommonFrame>
         </div>
     );
 };
 
-export default ToGuitarGalleryBlock;
+export default ToMonitorBlock;

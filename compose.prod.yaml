@@ -95,11 +95,25 @@ services:
       dockerfile: Dockerfile.monitor.prod
     working_dir: /app/publish
     command: ["dotnet", "Monitor.dll"]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
     environment:
       DOTNET_ENVIRONMENT: Production
       ApiSettings__BaseUrl: http://private-api:5000
-      Nginx__Enabled: "true"
-      Nginx__StatusUrl: http://nginx:8080/nginx_status
+      PERFSTATS_HOST_ROOT: /host
+      Monitor__Host__Enabled: "true"
+      Monitor__Host__NetworkEnabled: "false"
+      Monitor__Host__DiskSpaceEnabled: "false"
+      Monitor__Nginx__Enabled: "true"
+      Monitor__Nginx__StatusUrl: http://nginx:8080/nginx_status
+      Monitor__Docker__Enabled: "true"
+      Monitor__Docker__Endpoint: unix:///var/run/docker.sock
+      Monitor__Docker__Containers__0: public-api
+      Monitor__Docker__Containers__1: private-api
+      Monitor__Docker__Containers__2: nginx
+      Monitor__Docker__Containers__3: monitor
     restart: always
     depends_on:
       private-api:
@@ -169,6 +183,11 @@ services:
     env_file:
       - .env.prod
     environment:
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
       ENV_FILE: .env.prod
     depends_on:
       db:

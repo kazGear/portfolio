@@ -1,8 +1,8 @@
-﻿using CSLib.Lib;
+using CSLib.Database;
 using Dapper;
 using PrivateApi.Domain.DTO;
-using Repository.Repository;
-using Repository.Repository.sql;
+using CSLib.Database;
+using PrivateApi.Sql;
 
 namespace PrivateApi.Service
 {

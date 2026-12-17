@@ -1,5 +1,5 @@
-﻿using CSLib.Const;
-using CSLib.Lib;
+using CSLib.Const;
+using CSLib.Database;
 using Microsoft.Extensions.Configuration;
 using PrivateApi.Common._Log;
 using PrivateApi.Domain._Factory;
@@ -8,7 +8,7 @@ using PrivateApi.Domain._Monster;
 using PrivateApi.Domain._Monster._State;
 using PrivateApi.Domain.DTO;
 using PrivateApi.Service;
-using Repository.Repository;
+using CSLib.Database;
 using System.Text;
 
 Console.WriteLine("Auto battle start...");

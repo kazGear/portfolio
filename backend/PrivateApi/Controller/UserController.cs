@@ -1,11 +1,11 @@
-﻿using CSLib.Lib;
+using CSLib.Database;
 using Microsoft.AspNetCore.Mvc;
 using PrivateApi.Common;
 using PrivateApi.Common._Filter;
 using PrivateApi.Domain.DTO;
 using PrivateApi.Service;
-using Repository.Repository;
-using Repository.Repository.sql;
+using CSLib.Database;
+using PrivateApi.Sql;
 using System.Transactions;
 
 namespace PrivateApi.Controller

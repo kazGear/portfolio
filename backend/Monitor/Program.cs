@@ -1,30 +1,61 @@
+using CSLib.Database;
 using Monitor.Collector;
-using Monitor.Collector.System;
+using Monitor.Collector.Database;
+using Monitor.Collector.Dotnet;
+using Monitor.Collector.Docker;
+using Monitor.Collector.Host;
 using Monitor.Collector.WebServer;
 using Monitor.Worker;
 using PerformanceStatistics;
-using System.Configuration;
 
 var builder = Host.CreateApplicationBuilder(args);
 var configuration = builder.Configuration;
 
-// DI�o�^
-builder.Services.AddSingleton<IPerformanceStatistics>(
-    _ => PerformanceStatisticsFactory.Create()
-    );
+// DI登録
+Console.WriteLine($"conf: {configuration}");
 builder.Services.AddSingleton<HttpClient>();
-builder.Services.AddTransient<IMetricCollector, Cpu>();
-builder.Services.AddTransient<IMetricCollector, Memory>();
-builder.Services.AddTransient<IMetricCollector, Disk>();
-builder.Services.AddTransient<IMetricCollector, Swap>();
-builder.Services.AddTransient<IMetricCollector, Network>();
-builder.Services.AddTransient<IMetricCollector, Process>();
 
-var nginxEnabled = configuration.GetValue<bool>("Nginx:Enabled");
+builder.Services.AddSingleton<IDatabase>(
+    _ => new PostgreSQL(ConnectionString.Get(configuration))
+    );
+
+var nginxEnabled = configuration.GetValue<bool>("Monitor:Nginx:Enabled");
 if (nginxEnabled)
 {
     builder.Services.AddSingleton<IMetricCollector, Nginx>();
 }
+
+var dockerEnabled = configuration.GetValue<bool>("Monitor:Docker:Enabled");
+if (dockerEnabled)
+{
+    builder.Services.AddSingleton<DockerEngineClient>();
+    builder.Services.AddTransient<IMetricCollector, ContainerStats>();
+}
+
+// 確実にホストのデータを取れる場合に有効化する
+var hostEnabled = configuration.GetValue<bool>("Monitor:Host:Enabled");
+if (hostEnabled)
+{
+    builder.Services.AddSingleton<IPerformanceStatistics>(
+        _ => PerformanceStatisticsFactory.Create()
+        );
+
+    builder.Services.AddTransient<IMetricCollector, Cpu>();
+    builder.Services.AddTransient<IMetricCollector, Memory>();
+    builder.Services.AddTransient<IMetricCollector, Disk>();
+    builder.Services.AddTransient<IMetricCollector, Swap>();
+    builder.Services.AddTransient<IMetricCollector, Process>();
+
+    var hostNetworkEnabled = configuration.GetValue<bool>("Monitor:Host:NetworkEnabled");
+    if (hostNetworkEnabled)
+    {
+        builder.Services.AddTransient<IMetricCollector, Network>();
+    }
+}
+
+builder.Services.AddTransient<IMetricCollector, GarbageCollection>();
+builder.Services.AddTransient<IMetricCollector, Runtime>();
+builder.Services.AddTransient<IMetricCollector, Postgres>();
 
 builder.Services.AddHostedService<MetricWorker>();
 builder.Services.AddHostedService<EventWorker>();

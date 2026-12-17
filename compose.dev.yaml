@@ -25,9 +25,10 @@ services:
     working_dir: /src/backend/PublicApi
     volumes:
       - ./backend:/src/backend
+      - nuget_packages:/root/.nuget/packages
     expose:
       - "5000"
-    command: ["dotnet", "watch", "--non-interactive", "run", "--urls", "http://0.0.0.0:5000"]
+    command: ["sh", "-c", "dotnet restore && dotnet watch --non-interactive run --urls http://0.0.0.0:5000"]
     environment:
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
@@ -39,6 +40,7 @@ services:
       ArtifactsPath: /tmp/dotnet-artifacts/public-api
       UseArtifactsOutput: "true"
       DOTNET_USE_POLLING_FILE_WATCHER: "true"
+      NUGET_PACKAGES: /root/.nuget/packages
       TZ: Asia/Tokyo
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:5000/health"]
@@ -52,9 +54,10 @@ services:
     working_dir: /src/backend/PrivateApi
     volumes:
       - ./backend:/src/backend
+      - nuget_packages:/root/.nuget/packages
     expose:
       - "5000"
-    command: ["dotnet", "watch", "--non-interactive", "run", "--urls", "http://0.0.0.0:5000"]
+    command: ["sh", "-c", "dotnet restore && dotnet watch --non-interactive run --urls http://0.0.0.0:5000"]
     environment:
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
@@ -66,6 +69,7 @@ services:
       ArtifactsPath: /tmp/dotnet-artifacts/private-api
       UseArtifactsOutput: "true"
       DOTNET_USE_POLLING_FILE_WATCHER: "true"
+      NUGET_PACKAGES: /root/.nuget/packages
       TZ: Asia/Tokyo
       # Keep exception notifications inside this container during security testing.
       Discord__WebhookUrl: http://127.0.0.1:1/disabled
@@ -81,9 +85,11 @@ services:
   monitor:
     image: mcr.microsoft.com/dotnet/sdk:8.0
     working_dir: /src/backend/Monitor
-    command: dotnet watch run --urls http://0.0.0.0:5000
+    command: sh -c "dotnet restore && dotnet watch run --urls http://0.0.0.0:5000"
     volumes:
       - ./backend:/src/backend
+      - nuget_packages:/root/.nuget/packages
+      - /var/run/docker.sock:/var/run/docker.sock
     networks:
       portfolio-net:
         ipv4_address: 172.20.0.6
@@ -92,12 +98,25 @@ services:
     restart: unless-stopped
     environment:
       TZ: Asia/Tokyo
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
       DOTNET_USE_POLLING_FILE_WATCHER: "true"
+      NUGET_PACKAGES: /root/.nuget/packages
       ArtifactsPath: /tmp/dotnet-artifacts/monitor
       UseArtifactsOutput: "true"
       ApiSettings__BaseUrl: http://private-api:5000
-      Nginx__Enabled: "true"
-      Nginx__StatusUrl: http://nginx:8080/nginx_status
+      Monitor__Host__Enabled: "false"
+      Monitor__Docker__Enabled: "true"
+      Monitor__Docker__Endpoint: unix:///var/run/docker.sock
+      Monitor__Docker__Containers__0: public-api
+      Monitor__Docker__Containers__1: private-api
+      Monitor__Docker__Containers__2: nginx
+      Monitor__Docker__Containers__3: monitor
+      Monitor__Nginx__Enabled: "true"
+      Monitor__Nginx__StatusUrl: http://nginx:8080/nginx_status
 
   # local DB を使用する。local docker DB は立ち上げない。
   # db:
@@ -224,6 +243,7 @@ services:
 
 volumes:
   frontend_node_modules:
+  nuget_packages:
 
 networks:
   portfolio-net:

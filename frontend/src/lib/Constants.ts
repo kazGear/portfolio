@@ -7,6 +7,7 @@ const SHADOW_COLOR: string = "#15400e";
 
 export const COLORS = {
     MAIN_FONT: "#545454",
+    BRIGHT_FONT: "#e9e9e9",
     ACCENT_FONT_GREEN: `${ACCENT_COLOR}`,
     ACCENT_FONT_PINK: `${ACCENT_COLOR2}`,
     LOSER_FONT: "#EC008C",
@@ -62,7 +63,7 @@ export const SIZE = {
     INPUT_WIDTH: "150px",
     INPUT_HEIGHT: "22px",
     HEADER_HEIGHT: "55px",
-    MOBILE_LAYOUT_BREAKPOINT: "900px"
+    MOBILE_LAYOUT_BREAKPOINT: "900px",
 } as const;
 
 export const STATE_TYPE = {

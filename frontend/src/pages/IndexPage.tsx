@@ -1,6 +1,6 @@
 import styled from "styled-components";
 import { useEffect, useState } from "react";
-import { COLORS, KEYS, USER_ROLE } from "../lib/Constants";
+import { COLORS, KEYS, SIZE, USER_ROLE } from "../lib/Constants";
 import { useCheckLogin } from "../hooks/useHooksOfIndex";
 import ToLoginPageBlock from "../components/indexPage/ToLoginPageBlock";
 import ToUserPageBlock from "../components/indexPage/ToUserPageBlock";
@@ -18,11 +18,18 @@ const LinkFrame = styled.div`
     width: 90%;
     margin: 0px auto 0px;
 `;
-const ContentsFrame = styled.div`
-    width: 50%;
+const MobileFrame = styled.div`
+    width: 100%;
     margin: 0 20px 0 20px;
 `;
+const DesktopFrame = styled.div`
+    width: 100%;
+    margin: 0 20px 0 20px;
 
+    @media (max-width: ${SIZE.MOBILE_LAYOUT_BREAKPOINT}) {
+        display: none;
+    }
+`;
 const Div = styled.div`
     display: flex;
     justify-content: space-around;
@@ -55,90 +62,81 @@ const IndexPage = () => {
     return (
         <LinkFrame>
             <Div>
-                <ContentsFrame>
+                <MobileFrame>
                     {/* ギターギャラリー */}
                     <ToGuitarGalleryBlock />
-                </ContentsFrame>
+                </MobileFrame>
 
-                <ContentsFrame>
+                <DesktopFrame>
                     {/* 戦闘ページ */}
                     <ToBattlePageBlock validToken={validToken}
                                        classOfAnime={classOfAnime}
                                        titleStyle={titleStyle}/>
-                </ContentsFrame>
+                </DesktopFrame>
             </Div>
 
             <Div>
-                <ContentsFrame>
+                <DesktopFrame>
                     {/* 案件検索 */}
                     <ToJobBlock />
-                </ContentsFrame>
+                </DesktopFrame>
 
-                <ContentsFrame>
+                <DesktopFrame>
                     {/* 案件分析 */}
                     <ToJobAnalyzeBlock />
-                </ContentsFrame>
+                </DesktopFrame>
             </Div>
 
             <Div>
-                <ContentsFrame>
+                <DesktopFrame>
                     {/* 経歴書ページ */}
                     <ToCareerPageBlock/>
-                </ContentsFrame>
+                </DesktopFrame>
 
-                <ContentsFrame>
+                <DesktopFrame>
                     {/* ログインページ */}
                     <ToLoginPageBlock />
-                </ContentsFrame>
+                </DesktopFrame>
             </Div>
 
             <Div>
-                <ContentsFrame>
+                <DesktopFrame>
                     {/* 戦闘レポートページ */}
                     <ToBattleResultPageBlock validToken={validToken}
                                              classOfAnime={classOfAnime}
                                              titleStyle={titleStyle}/>
-                </ContentsFrame>
+                </DesktopFrame>
 
-                <ContentsFrame>
+                <DesktopFrame>
                     {/* ショップページ */}
                     <ToShopPageBlock validToken={validToken}
                                      classOfAnime={classOfAnime}
                                      titleStyle={titleStyle}/>
-                </ContentsFrame>
+                </DesktopFrame>
             </Div>
 
             <Div>
-                <ContentsFrame>
+                <DesktopFrame>
                     {/* ユーザーページ */}
                     <ToUserPageBlock validToken={validToken}
                                      classOfAnime={classOfAnime}
                                      titleStyle={titleStyle} />
-                </ContentsFrame>
+                </DesktopFrame>
 
-                <ContentsFrame>
+                <DesktopFrame>
                     {/* 設定ページ */}
                     <ToEditPageBlock isValid={validToken && usableSettings}
                                      classOfAnime={classOfAnime}
                                      titleStyle={titleStyle}/>
-                </ContentsFrame>
+                </DesktopFrame>
             </Div>
 
-            {/* <Div>
-                <ContentsFrame>
-                    // 監視モニタページ
+            <Div>
+                <MobileFrame>
+                    {/* 監視モニタページ */}
                     <ToMonitorBlock/>
-                </ContentsFrame>
-            </Div> */}
-
-            <h3 style={{
-                color: `${COLORS.ACCENT_FONT_PINK}`,
-                background: "white",
-                height: "30px",
-                borderRadius: "15px",
-                }}>
-                &emsp;※対応環境：PC(Chrome, edge推奨) ~ iPad mini(横画面1024px: safari推奨)
-            </h3>
+                </MobileFrame>
+            </Div>
         </LinkFrame>
     );
 };

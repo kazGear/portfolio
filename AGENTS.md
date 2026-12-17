@@ -2,17 +2,91 @@
 
 This file provides guidance to Codex (Codex.ai/code) when working with code in this repository.
 
+## 作業方針
+
+基本方針
+
+保守性・拡張性・可読性重視する。
+既存の設計や実装方針を尊重する。既存のものに明確に問題がある場合は指摘する。
+シンプルで分かりやすい実装を優先する。
+過剰な抽象化や複雑化を避ける。
+変更範囲は必要最小限にする。
+
+開発プロセス
+
+実装前に関連する既存コードを調査する。
+既存の処理フローや依存関係を把握してから変更する。
+要件や仕様が不明確な場合は、独断で決定せず確認する。
+設計に影響する変更は、実装前に方針を説明する。
+実装後は可能な限りビルドを実施する。
+作業完了時には変更内容と検証結果を報告する。
+
+設計・実装
+
+クラスやコンポーネントの責務を明確にする。
+適切な責務分離と依存関係を意識する。
+DIなど、各技術の標準的な設計手法を活用する。
+重複した処理やロジックは適切に共通化する。
+インターフェースや抽象化は必要性を考慮して導入する。
+エラー処理やリソース管理を適切に行う。
+型安全性を重視する。
+引数にoutキーワードを使用して変数を出力しない。
+
+データ・インフラ
+
+DB設計やSQLはデータ量と実行効率を考慮する。
+トランザクションやデータ整合性を適切に管理する。
+Dockerなどの実行環境は既存構成を尊重する。
+環境ごとの差異は適切に設定で管理する。
+ログや監視情報の取り扱いにも配慮する。
+
+セキュリティ
+
+セキュリティを常に意識して実装する。
+外部からの入力を信用しない。
+認証・認可・入力検証を適切に行う。
+秘密情報や認証情報をソースコードやログに含めない。
+セキュリティ上の問題を発見した場合は報告する。
+
+<!-- テスト・品質
+
+新規機能や変更箇所には適切なテストを検討する。
+正常系だけでなく異常系も考慮する。
+既存機能への影響を確認する。
+テストやビルドで問題が発生した場合は原因を調査する。
+実行していない検証を実施済みと報告しない。 -->
+
+変更管理
+
+依頼範囲外の変更は原則として行わない。
+既存仕様を独断で変更しない。
+不必要なライブラリやパッケージを追加しない。
+変更箇所のコミットはしない。
+破壊的な操作は事前に確認する。
+
+作業報告
+
+作業完了時には以下を報告する。
+
+実施した変更の概要
+変更したファイル
+設計上の判断や変更理由
+ビルド・テストの実行結果
+残っている課題や懸念事項
+不確実な情報は断定せず、事実と推測を区別する。
+
 ## リポジトリ概要
 
 複数のWebサービス（Monster Battle Arena / Guitar Gallery / web版経歴書 / 案件検索・分析）を
-1つのプラットフォームへ統合するモノレポ。4つのランタイムが同居する。
+1つのプラットフォームへ統合するモノレポ。フロントエンド、API、常駐監視ワーカー、Go / C# バッチの複数ランタイムが同居する。
 
 | ディレクトリ | 技術 | 役割 |
 | --- | --- | --- |
 | `frontend/` | React 18 + Vite + TypeScript + styled-components | SPA（全サービス共通のUI） |
 | `backend/PublicApi/` | ASP.NET Core 8 (net8.0) | 認証不要の公開REST API（`/public/v1/...`） |
 | `backend/PrivateApi/` | ASP.NET Core 8 (net8.0) | アプリ用API（`/api/...`）。JWT認証あり |
-| `backend/CSLib/`, `backend/Repository/` | C# クラスライブラリ | 共通基盤（ログ・通知・例外・定数）とDapper+Npgsqlのデータアクセス |
+| `backend/CSLib/` | C# クラスライブラリ | 共通基盤（ログ・通知・例外・定数）とDapper+NpgsqlのDBアクセス |
+| `backend/Monitor/` | .NET 8 Worker Service | CPU・メモリ・ディスク・ネットワーク・PostgreSQL・Nginx等を監視し、PrivateApi経由でメトリクス／イベントを配信 |
 | `batch/goBatch/` | Go 1.26（モジュール `github.com/kazGear/portfolio/goBatch`） | スクレイピング・バッチ監視・DBアーカイブ |
 | `batch/AutoBattle/` | C# コンソール | 毎日の自動バトル実行バッチ（PrivateApiのDomain層を再利用） |
 | `infrastructure/` | nginx, PostgreSQL 17 初期化SQL | リバースプロキシ、DB init |
@@ -73,7 +147,12 @@ dotnet run --project backend/PublicApi     # http://localhost:7170 (swagger)
 dotnet run --project backend/PrivateApi    # http://localhost:5000
 ```
 
-テストプロジェクトは存在しない。C#バッチの動作確認はSwaggerから該当APIを叩く運用。
+C#のテストプロジェクトは存在しない。APIの動作確認はSwaggerから該当APIを叩く運用。
+監視ワーカーの開発起動:
+
+```bash
+dotnet run --project backend/Monitor
+```
 
 ### batch (Go)
 
@@ -91,8 +170,8 @@ go run ./cmd/dbArchiver    # pg_dump によるDBバックアップ
 テストがあるのは `internal/crawler/scraper/*_test.go` と `pkg/utils/utils_test.go` のみ。
 
 注意: Dockerイメージ（`batch/goBatch/Dockerfile.dev|prod`）は `guitar` / `batchMonitor` /
-`dbArchiver` の3つしかビルドしない。`cmd/job` はコンテナに含まれないため、追加するなら
-Dockerfile と `cron/*.txt` の両方に追記が必要。
+`dbArchiver` / `job` の4つをビルドする。バッチを追加したらDockerfileと対応する
+`cron/*.txt`、`compose.*.yaml` のサービス設定も確認する。
 
 ### DB
 
@@ -138,7 +217,7 @@ prodのcomposeに frontend サービスは存在しない。HTTPSはnginxで終�
 
 `Controller → Service → IDatabase(PostgreSQL/Dapper) → sql/*SQL.cs`
 
-- SQL文は `backend/Repository/Repository/sql/` の `static class XxxSQL` に文字列として集約。
+- SQL文は各APIプロジェクトの `Sql/` フォルダにある `static class XxxSQL` に文字列として集約。
   検索条件は `CreateConditions()` などでSQL断片を組み立て、値は必ず Dapper の `DynamicParameters` でバインドする。
 - Controller は `new XxxService(configuration)` で直接生成する（Serviceの DI 登録はしていない）。
 - 接続文字列は `CSLib/Lib/ConnectionString.Get()` が決定する。
@@ -197,6 +276,7 @@ prodのcomposeに frontend サービスは存在しない。HTTPSはnginxで終�
 | `batch-db-archiver` | 20:30 | DBダンプを `infrastructure/db/backup/` へ |
 | `batch-guitar-crawler` | 21:01 | ギター情報クロール |
 | `batch-monitor` | 09:00 | バッチ実行状況の異常検知 → Discord |
+| `batch-job-crawler` | 10:00 | 案件情報クロール |
 
 cronファイルは**末尾を改行（LF）で終わらせる**こと。CRLFが混ざるとcronが起動しない。
 `entrypoint.sh` が `printenv > /etc/environment` してから cron を前面起動する仕組みのため、

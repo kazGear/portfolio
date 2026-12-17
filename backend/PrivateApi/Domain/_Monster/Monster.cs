@@ -1,5 +1,5 @@
 ﻿using CSLib.Const;
-using CSLib.Lib;
+using CSLib.Database;
 using PrivateApi.Common._Log;
 using PrivateApi.Domain._Monster._Skill;
 using PrivateApi.Domain._Monster._State;

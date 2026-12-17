@@ -5,7 +5,7 @@ using System.Security.Claims;
 using System.Text;
 
 
-namespace CSLib.Lib
+namespace CSLib.Database
 {
     /// <summary>
     /// Json Web Token Util

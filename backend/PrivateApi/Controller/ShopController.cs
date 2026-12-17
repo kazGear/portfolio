@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using PrivateApi.Domain.DTO;
 using PrivateApi.Service;
-using CSLib.Lib;
+using CSLib.Database;
 using PrivateApi.Common;
 using System.Transactions;
 

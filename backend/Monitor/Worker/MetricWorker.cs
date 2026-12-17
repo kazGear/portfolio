@@ -43,7 +43,13 @@ namespace Monitor.Worker
             while (!stoppingToken.IsCancellationRequested)
             {
                 var metrics = await CollectMetrics();
-                
+
+                // TODO Ç†Ç∆Ç≈è¡Ç∑
+                foreach (var metric in metrics)
+                {
+                    Console.WriteLine(metric);
+                }
+
                 try
                 {
                     var response = await _httpClient.PostAsJsonAsync(

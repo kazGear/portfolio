@@ -1,4 +1,4 @@
-﻿namespace CSLib.Lib
+﻿namespace CSLib.Database
 {
     /// <summary>
     /// レスポンス用DTO

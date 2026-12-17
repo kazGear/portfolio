@@ -1,9 +1,9 @@
-﻿using CSLib.Const;
-using CSLib.Lib;
+using CSLib.Const;
+using CSLib.Database;
 using Dapper;
 using PrivateApi.Domain.DTO;
-using Repository.Repository;
-using Repository.Repository.sql;
+using CSLib.Database;
+using PrivateApi.Sql;
 using System.Text;
 
 namespace PrivateApi.Service

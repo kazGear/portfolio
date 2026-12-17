@@ -134,7 +134,7 @@ const IndexPage = () => {
             <Div>
                 <MobileFrame>
                     {/* 監視モニタページ */}
-                    <ToMonitorBlock/>
+                    {/* <ToMonitorBlock/> */}
                 </MobileFrame>
             </Div>
         </LinkFrame>

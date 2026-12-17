@@ -26,6 +26,9 @@ const Top = ({recentMetrics}: ArgProps) => {
     const date = new Date(lastCollectedAt ?? "");
     const datetime = `${date.toLocaleDateString()} ${date.toLocaleTimeString()}`;
 
+    const cpuMetricsCount = recentMetrics.flat().filter(metric => metric.category === "cpu").length
+    const memoryMetricsCount = recentMetrics.flat().filter(metric => metric.category === "memory").length
+
     return (
         <div>
             <div>
@@ -35,12 +38,18 @@ const Top = ({recentMetrics}: ArgProps) => {
                 <P>指標の収集日時：{datetime}</P>
             </div>
 
-            <div>
-                <CpuUsage recentMetrics={recentMetrics} />
-            </div>
-            <div>
-                <MemoryUsage recentMetrics={recentMetrics} />
-            </div>
+            { cpuMetricsCount > 0 ?
+                <div>
+                    <CpuUsage recentMetrics={recentMetrics} />
+                </div>
+                : null
+            }
+            { memoryMetricsCount > 0 ?
+                <div>
+                    <MemoryUsage recentMetrics={recentMetrics} />
+                </div>
+                : null
+            }
 
 
         </div>

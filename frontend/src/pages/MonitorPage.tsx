@@ -3,8 +3,6 @@ import styled from "styled-components";
 import { COLORS, SIZE, URLS } from "../lib/Constants";
 import Top from "../components/monitorPage/subPage/Top";
 import Host from "../components/monitorPage/subPage/Host";
-import Process from "../components/monitorPage/subPage/Process";
-import Database from "../components/monitorPage/subPage/Database";
 import { Metric } from "../types/Monitor";
 import { HubConnectionBuilder } from "@microsoft/signalr";
 

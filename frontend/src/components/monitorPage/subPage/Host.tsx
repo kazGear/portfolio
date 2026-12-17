@@ -19,15 +19,22 @@ interface ArgProps {
 }
 
 const Host = ({recentMetrics}: ArgProps) => {
+
+    const cpuMetricsCount = recentMetrics.flat().filter(metric => metric.category === "cpu").length;
+    const memoryMetricsCount = recentMetrics.flat().filter(metric => metric.category === "memory").length;
+    const diskMetricsCount = recentMetrics.flat().filter(metric => metric.category === "disk").length;
+    const swapMetricsCount = recentMetrics.flat().filter(metric => metric.category === "swap").length;
+    const networkMetricsCount = recentMetrics.flat().filter(metric => metric.category === "network").length;
+
     return (
         <div>
             <GraphDiv>
-                <CpuUsage recentMetrics={recentMetrics}/>
-                <MemoryUsage recentMetrics={recentMetrics}/>
-                <DiskUsage recentMetrics={recentMetrics}/>
-                <SwapUsage recentMetrics={recentMetrics}/>
-                <NetworkReceived recentMetrics={recentMetrics}/>
-                <NetworkSent recentMetrics={recentMetrics}/>
+                { cpuMetricsCount > 0 ? <CpuUsage recentMetrics={recentMetrics}/> : null }
+                { memoryMetricsCount > 0 ? <MemoryUsage recentMetrics={recentMetrics}/> : null }
+                { diskMetricsCount > 0 ? <DiskUsage recentMetrics={recentMetrics}/> : null }
+                { swapMetricsCount > 0 ? <SwapUsage recentMetrics={recentMetrics}/> : null }
+                { networkMetricsCount > 0 ? <NetworkReceived recentMetrics={recentMetrics}/> : null }
+                { networkMetricsCount > 0 ? <NetworkSent recentMetrics={recentMetrics}/> : null }
             </GraphDiv>
         </div>
 

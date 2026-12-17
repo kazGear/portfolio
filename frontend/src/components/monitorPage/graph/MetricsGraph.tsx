@@ -4,9 +4,9 @@ import { COLORS } from "../../../lib/Constants";
 
 interface ArgProps {
     data: NivoLineData[];
-    tickValues: number[];
+    tickValues: number | number[];
     yScaleMin: number;
-    yScaleMax: number;
+    yScaleMax: number | "auto";
 }
 
 const MetricsGraph = (
@@ -16,10 +16,10 @@ const MetricsGraph = (
         <ResponsiveLine
             data={data}
             margin={{
-                top: 20,
+                top: 15,
                 right: 20,
-                bottom: 20,
-                left: 30,
+                bottom: 50,
+                left: 45,
             }}
             xScale={{ type: "point" }}
             yScale={{

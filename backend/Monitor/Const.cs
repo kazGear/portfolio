@@ -44,7 +44,7 @@
         public const string BYTE = "B";
 
         // Time
-        public const string SECOND = "second";
+        public const string SECOND = "s";
 
         // Frequency
         public const string HERTZ = "Hz";

@@ -6,7 +6,14 @@ interface ArgProps {
 const GraphTitle = ({metricName, unit}: ArgProps) => {
     return (
         <div>
-            <span>{metricName}（{unit}）</span>
+            <p style={{
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                margin: "5px 0px 5px 10px",
+            }}>
+                {metricName}（{unit}）
+            </p>
         </div>
     )
 }

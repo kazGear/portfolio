@@ -2,15 +2,15 @@ import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { COLORS, SIZE, URLS } from "../lib/Constants";
 import Top from "../components/monitorPage/subPage/Top";
-import System from "../components/monitorPage/subPage/Host";
+import Host from "../components/monitorPage/subPage/Host";
 import Process from "../components/monitorPage/subPage/Process";
 import Database from "../components/monitorPage/subPage/Database";
 import { Metric } from "../types/Monitor";
 import { HubConnectionBuilder } from "@microsoft/signalr";
 
-type MonitorPageName = "Top" | "System" | "Process" | "Database";
+type MonitorPageName = "Top" | "Host" | "Process" | "Database";
 
-const monitorPages: MonitorPageName[] = ["Top", "System", "Process", "Database"];
+const monitorPages: MonitorPageName[] = ["Top", "Host", "Process", "Database"];
 
 const Button = styled.button<{ $isSelected: boolean }>`
     background-color: ${({ $isSelected }) =>
@@ -62,7 +62,6 @@ const MonitorPage = () => {
                 throw new Error("Connection failed");
             }
         };
-
         void start();
 
         return () => {
@@ -88,7 +87,7 @@ const MonitorPage = () => {
 
             <div>
                 {selectedPage === "Top" && <Top recentMetrics={recentMetrics}/>}
-                {selectedPage === "System" && <System recentMetrics={recentMetrics}/>}
+                {selectedPage === "Host" && <Host recentMetrics={recentMetrics}/>}
                 {selectedPage === "Process" && <Process />}
                 {selectedPage === "Database" && <Database />}
             </div>

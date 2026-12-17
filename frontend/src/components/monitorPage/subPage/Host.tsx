@@ -4,6 +4,8 @@ import CpuUsage from "../graph/CpuUsage";
 import MemoryUsage from "../graph/MemoryUsage";
 import DiskUsage from "../graph/DiskUsage";
 import SwapUsage from "../graph/SwapUsage";
+import NetworkReceived from "../graph/NetworkReceived";
+import NetworkSent from "../graph/NetworkSent";
 
 const GraphDiv = styled.div`
     display: grid;
@@ -16,7 +18,7 @@ interface ArgProps {
     recentMetrics: Metric[][];
 }
 
-const System = ({recentMetrics}: ArgProps) => {
+const Host = ({recentMetrics}: ArgProps) => {
     return (
         <div>
             <GraphDiv>
@@ -24,10 +26,12 @@ const System = ({recentMetrics}: ArgProps) => {
                 <MemoryUsage recentMetrics={recentMetrics}/>
                 <DiskUsage recentMetrics={recentMetrics}/>
                 <SwapUsage recentMetrics={recentMetrics}/>
+                <NetworkReceived recentMetrics={recentMetrics}/>
+                <NetworkSent recentMetrics={recentMetrics}/>
             </GraphDiv>
         </div>
 
     )
 };
 
-export default System;
+export default Host;

@@ -1,8 +1,10 @@
 import styled from "styled-components";
+import { COLORS } from "../../../lib/Constants";
 
 const Div = styled.div`
-    height: 170px;
-    padding-top: 20px;
+    height: 180px;
+    border: 1px solid ${COLORS.BORDER};
+    margin: 5px;
 `;
 
 interface ArgProps {

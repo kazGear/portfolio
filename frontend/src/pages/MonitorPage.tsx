@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { COLORS, URLS } from "../lib/Constants";
-import Top from "../components/monitorPage/Top";
-import System from "../components/monitorPage/Host";
-import Process from "../components/monitorPage/Process";
-import Database from "../components/monitorPage/Database";
+import Top from "../components/monitorPage/subPage/Top";
+import System from "../components/monitorPage/subPage/Host";
+import Process from "../components/monitorPage/subPage/Process";
+import Database from "../components/monitorPage/subPage/Database";
 import { Metric } from "../types/Monitor";
 import { HubConnectionBuilder } from "@microsoft/signalr";
 

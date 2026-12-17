@@ -1,4 +1,4 @@
-import { Metric } from "../../types/Monitor";
+import { Metric } from "../../../types/Monitor";
 import { useEffect, useState } from "react";
 interface ArgProps {
     recentMetrics: Metric[][] | null;

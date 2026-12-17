@@ -1,8 +1,8 @@
 import styled from "styled-components";
-import { Metric } from "../../types/Monitor";
-import CpuUsage from "./graph/CpuUsage";
-import MemoryUsage from "./graph/MemoryUsage";
-import DiskUsage from "./graph/DiskUsage";
+import { Metric } from "../../../types/Monitor";
+import CpuUsage from "../graph/CpuUsage";
+import MemoryUsage from "../graph/MemoryUsage";
+import DiskUsage from "../graph/DiskUsage";
 
 const GraphDiv = styled.div`
     display: grid;

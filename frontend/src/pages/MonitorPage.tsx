@@ -8,6 +8,29 @@ import { HubConnectionBuilder } from "@microsoft/signalr";
 
 const monitorPages: string[] = ["Top", "Host"];
 
+const MonitorFrame = styled.div`
+    background: ${COLORS.DARK_BACKGROUND};
+    color: ${COLORS.BRIGHT_FONT};
+    height: 100vh;
+`;
+const MetricsFrame = styled.div`
+    margin: auto;
+    max-width: 600px;
+`;
+const ButtonFrame = styled.div`
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+
+    @media (max-width: ${SIZE.MOBILE_LAYOUT_BREAKPOINT}) {
+        padding-top: 20px;
+        justify-content: center;
+    }
+    @media (min-width: ${SIZE.MOBILE_LAYOUT_BREAKPOINT}) {
+        padding-top: 60px;
+        overflow: hidden;
+    }
+`;
 const Button = styled.button<{ $isSelected: boolean }>`
     background-color: ${({ $isSelected }) =>
         $isSelected ? COLORS.BUTTON : COLORS.DARK_BACKGROUND
@@ -21,15 +44,6 @@ const Button = styled.button<{ $isSelected: boolean }>`
     white-space: nowrap;
 `;
 
-const ButtonFrame = styled.div`
-    display: flex;
-    gap: 10px;
-
-    @media (max-width: ${SIZE.MOBILE_LAYOUT_BREAKPOINT}) {
-        padding: 10px;
-        justify-content: center;
-    }
-`;
 
 const MonitorPage = () => {
     const [selectedPage, setSelectedPage] = useState<string>("Top");
@@ -66,7 +80,7 @@ const MonitorPage = () => {
     }, []);
 
     return (
-        <div style={{ background: COLORS.DARK_BACKGROUND, color: COLORS.BRIGHT_FONT, minHeight: "100vh" }}>
+        <MonitorFrame>
             <ButtonFrame>
                 {monitorPages.map(page =>
                     <Button
@@ -81,11 +95,11 @@ const MonitorPage = () => {
                 )}
             </ButtonFrame>
 
-            <div>
+            <MetricsFrame>
                 {selectedPage === "Top" && <Top recentMetrics={recentMetrics}/>}
                 {selectedPage === "Host" && <Host recentMetrics={recentMetrics}/>}
-            </div>
-        </div>
+            </MetricsFrame>
+        </MonitorFrame>
     );
 };
 

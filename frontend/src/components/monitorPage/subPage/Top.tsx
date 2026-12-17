@@ -1,7 +1,16 @@
 import { Metric } from "../../../types/Monitor";
 import { useEffect, useState } from "react";
+import CpuUsage from "../graph/CpuUsage";
+import MemoryUsage from "../graph/MemoryUsage";
+import styled from "styled-components";
+
+const P = styled.p`
+    text-align: left;
+    margin-left: 15px;
+`;
+
 interface ArgProps {
-    recentMetrics: Metric[][] | null;
+    recentMetrics: Metric[][];
 }
 
 const Top = ({recentMetrics}: ArgProps) => {
@@ -14,17 +23,24 @@ const Top = ({recentMetrics}: ArgProps) => {
         setLastCollectedAt(lastMetrics?.pop()?.collectedAt);
     }, [recentMetrics]);
 
+    const date = new Date(lastCollectedAt ?? "");
+    const datetime = `${date.toLocaleDateString()} ${date.toLocaleTimeString()}`;
+
     return (
         <div>
-            <p>Top</p>
-
-            <div style={{ backgroundColor: "yellowgreen", width: "95%", margin: "10px", height: "100px" }}>
-                <p style={{ textAlign: "left", marginLeft: "15px"}}>指標の種類数: {metricsTypeCount}</p>
+            <div>
+                <P>受信指標：{metricsTypeCount} 種類</P>
             </div>
-            <div style={{ backgroundColor: "yellowgreen", width: "95%", margin: "10px", height: "100px" }}>
-                <p style={{ textAlign: "left", marginLeft: "15px"}}>指標の収集日時<br/>{lastCollectedAt}</p>
+            <div>
+                <P>指標の収集日時：{datetime}</P>
             </div>
 
+            <div>
+                <CpuUsage recentMetrics={recentMetrics} />
+            </div>
+            <div>
+                <MemoryUsage recentMetrics={recentMetrics} />
+            </div>
 
 
         </div>

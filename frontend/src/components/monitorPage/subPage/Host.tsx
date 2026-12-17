@@ -3,6 +3,7 @@ import { Metric } from "../../../types/Monitor";
 import CpuUsage from "../graph/CpuUsage";
 import MemoryUsage from "../graph/MemoryUsage";
 import DiskUsage from "../graph/DiskUsage";
+import SwapUsage from "../graph/SwapUsage";
 
 const GraphDiv = styled.div`
     display: grid;
@@ -22,6 +23,7 @@ const System = ({recentMetrics}: ArgProps) => {
                 <CpuUsage recentMetrics={recentMetrics}/>
                 <MemoryUsage recentMetrics={recentMetrics}/>
                 <DiskUsage recentMetrics={recentMetrics}/>
+                <SwapUsage recentMetrics={recentMetrics}/>
             </GraphDiv>
         </div>
 

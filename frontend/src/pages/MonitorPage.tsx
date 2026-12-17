@@ -8,18 +8,16 @@ import Database from "../components/monitorPage/subPage/Database";
 import { Metric } from "../types/Monitor";
 import { HubConnectionBuilder } from "@microsoft/signalr";
 
-type MonitorPageName = "Top" | "Host" | "Process" | "Database";
-
-const monitorPages: MonitorPageName[] = ["Top", "Host", "Process", "Database"];
+const monitorPages: string[] = ["Top", "Host"];
 
 const Button = styled.button<{ $isSelected: boolean }>`
     background-color: ${({ $isSelected }) =>
-        $isSelected ? COLORS.ACCENT_FONT_GREEN : COLORS.DARK_BACKGROUND
+        $isSelected ? COLORS.BUTTON : COLORS.DARK_BACKGROUND
     };
     color: ${({ $isSelected }) =>
         $isSelected ? COLORS.DARK_BACKGROUND : COLORS.BRIGHT_FONT
     };
-    border: 1px solid ${COLORS.ACCENT_FONT_GREEN};
+    border: 1px solid ${COLORS.BUTTON};
     cursor: pointer;
     padding: 8px 16px;
     white-space: nowrap;
@@ -36,7 +34,7 @@ const ButtonFrame = styled.div`
 `;
 
 const MonitorPage = () => {
-    const [selectedPage, setSelectedPage] = useState<MonitorPageName>("Top");
+    const [selectedPage, setSelectedPage] = useState<string>("Top");
     const [recentMetrics, setRecentMetrics] = useState<Metric[][]>([]);
 
     useEffect(() => {
@@ -88,8 +86,6 @@ const MonitorPage = () => {
             <div>
                 {selectedPage === "Top" && <Top recentMetrics={recentMetrics}/>}
                 {selectedPage === "Host" && <Host recentMetrics={recentMetrics}/>}
-                {selectedPage === "Process" && <Process />}
-                {selectedPage === "Database" && <Database />}
             </div>
         </div>
     );

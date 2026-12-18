@@ -15,6 +15,7 @@ This file provides guidance to Codex (Codex.ai/code) when working with code in t
 1行は原則として100文字以内に制限する。
 メソッドチェーンが長くなる場合には、適切に分割する。
 3項演算子のネストは禁止。
+コードの各行について、文脈や役割等が異なるコードは空行を挟んで読み安くすること。
 
 開発プロセス
 

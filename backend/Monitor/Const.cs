@@ -10,7 +10,6 @@
         public const string PROCESS = "process";
         public const string NGINX = "nginx";
         public const string DOTNET = "dotnet";
-        public const string RUNTIME = "runtime";
         public const string DATABASE = "database";
         public const string DOCKER = "docker";
     }

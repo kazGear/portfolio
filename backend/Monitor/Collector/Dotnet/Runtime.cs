@@ -21,7 +21,7 @@ namespace Monitor.Collector.Dotnet
         {
             return new Metric()
             {
-                Category = Category.RUNTIME,
+                Category = Category.DOTNET,
                 MetricName = MetricName.THREAD_POOL_THREAD_COUNT,
                 MetricType = MetricType.GAUGE,
                 Value = ThreadPool.ThreadCount,
@@ -33,7 +33,7 @@ namespace Monitor.Collector.Dotnet
         {
             return new Metric()
             {
-                Category = Category.RUNTIME,
+                Category = Category.DOTNET,
                 MetricName = MetricName.THREAD_POOL_PENDING_WORK_ITEM_COUNT,
                 MetricType = MetricType.GAUGE,
                 Value = ThreadPool.PendingWorkItemCount,
@@ -45,7 +45,7 @@ namespace Monitor.Collector.Dotnet
         {
             return new Metric()
             {
-                Category = Category.RUNTIME,
+                Category = Category.DOTNET,
                 MetricName = MetricName.THREAD_POOL_COMPLETED_WORK_ITEM_COUNT,
                 MetricType = MetricType.COUNTER,
                 Value = ThreadPool.CompletedWorkItemCount,
@@ -57,7 +57,7 @@ namespace Monitor.Collector.Dotnet
         {
             return new Metric()
             {
-                Category = Category.RUNTIME,
+                Category = Category.DOTNET,
                 MetricName = MetricName.LOCK_CONTENTION_COUNT,
                 MetricType = MetricType.COUNTER,
                 Value = global::System.Threading.Monitor.LockContentionCount,

@@ -31,12 +31,18 @@ const Top = ({recentMetrics}: ArgProps) => {
 
     return (
         <div>
-            <div>
-                <P>受信指標：{metricsTypeCount} 種類</P>
-            </div>
-            <div>
-                <P>指標の収集日時：{datetime}</P>
-            </div>
+            { recentMetrics.length !== 0 ?
+                <div>
+                    <div>
+                        <P>受信指標：{metricsTypeCount} 種類</P>
+                    </div>
+                    <div>
+                        <P>指標の収集日時：{datetime}</P>
+                    </div>
+                </div>
+                :
+                <p style={{ paddingLeft: "20px" }}>データ取得中...</p>
+            }
 
             { cpuMetricsCount > 0 ?
                 <div>

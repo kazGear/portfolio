@@ -5,6 +5,7 @@ import Top from "../components/monitorPage/subPage/Top";
 import Host from "../components/monitorPage/subPage/Host";
 import { Metric } from "../types/Monitor";
 import { HubConnectionBuilder } from "@microsoft/signalr";
+import { useNavigate } from "react-router-dom";
 
 const monitorPages: string[] = ["Top", "Host"];
 
@@ -28,7 +29,6 @@ const ButtonFrame = styled.div`
     }
     @media (min-width: ${SIZE.MOBILE_LAYOUT_BREAKPOINT}) {
         padding-top: 60px;
-        overflow: hidden;
     }
 `;
 const Button = styled.button<{ $isSelected: boolean }>`
@@ -44,10 +44,11 @@ const Button = styled.button<{ $isSelected: boolean }>`
     white-space: nowrap;
 `;
 
-
 const MonitorPage = () => {
     const [selectedPage, setSelectedPage] = useState<string>("Top");
     const [recentMetrics, setRecentMetrics] = useState<Metric[][]>([]);
+
+    const navigate = useNavigate();
 
     useEffect(() => {
         const connection = new HubConnectionBuilder()
@@ -82,6 +83,14 @@ const MonitorPage = () => {
     return (
         <MonitorFrame>
             <ButtonFrame>
+                <Button
+                    type="button"
+                    onClick={() => navigate("/")}
+                    // aria-pressed={selectedPage === page}
+                    $isSelected={false}
+                >
+                    戻る
+                </Button>
                 {monitorPages.map(page =>
                     <Button
                         key={page}

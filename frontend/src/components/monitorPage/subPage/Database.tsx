@@ -1,8 +1,7 @@
-import { MESSAGES } from "../../../lib/Constants";
-import type { Metric, NivoLineData } from "../../../types/Monitor";
-import MetricsGraph from "../graph/MetricsGraph";
-import { GraphArea, GraphFrame, GraphHeader, GraphTitle } from "../parts/Graph";
+import type { Metric } from "../../../types/Monitor";
+import CacheHitRate from "../graph/CacheHitRate";
 import { SectionStack, Stat, Summary } from "../parts/Summary";
+import { readMetricValue } from "../readMetricValue";
 
 const summaryMetrics = [
     { name: "transactions_committed", label: "コミット累計", unit: "回" },
@@ -11,15 +10,6 @@ const summaryMetrics = [
     { name: "deadlocks", label: "デッドロック累計", unit: "回" },
 ] as const;
 
-const readValue = (metrics: Metric[] | undefined, metricName: string): number | null => {
-    const metric = metrics?.find(metric =>
-        metric.category === "database" && metric.metricName === metricName
-    );
-
-    const value = metric?.value;
-    return typeof value === "number" && Number.isFinite(value) ? value : null;
-};
-
 interface ArgProps {
     recentMetrics: Metric[][];
 }
@@ -27,21 +17,11 @@ interface ArgProps {
 const Database = ({ recentMetrics }: ArgProps) => {
     const latest = recentMetrics.at(-1);
 
-    const cacheHitPoints = recentMetrics.map((batch, index) => ({
-        x: String(index + 1),
-        y: readValue(batch, "cache_hit_rate"),
-    }));
-    const cacheHitData: NivoLineData[] = [
-        { id: "キャッシュヒット率（%）", data: cacheHitPoints },
-    ];
-    const hasCacheHitData = cacheHitPoints.some(point => point.y !== null);
-    const cacheHitRate = cacheHitPoints.at(-1)?.y ?? null;
-
     return (
         <SectionStack>
             <Summary>
                 {summaryMetrics.map(({ name, label, unit }) => {
-                    const value = readValue(latest, name);
+                    const value = readMetricValue(latest, "database", name);
                     const formatted = value === null
                         ? "—"
                         : `${value.toLocaleString("ja-JP")} ${unit}`;
@@ -54,22 +34,7 @@ const Database = ({ recentMetrics }: ArgProps) => {
                     );
                 })}
             </Summary>
-            <GraphFrame>
-                <GraphHeader>
-                    <GraphTitle>キャッシュヒット率（%）</GraphTitle>
-                    <span>{cacheHitRate === null ? "—" : `${cacheHitRate.toFixed(1)} %`}</span>
-                </GraphHeader>
-                {hasCacheHitData ? (
-                    <GraphArea>
-                        <MetricsGraph
-                            data={cacheHitData}
-                            tickValues={[0, 25, 50, 75, 100]}
-                            yScaleMin={0}
-                            yScaleMax={100}
-                        />
-                    </GraphArea>
-                ) : <p>{MESSAGES.WAITING_FOR_DATA}</p>}
-            </GraphFrame>
+            <CacheHitRate recentMetrics={recentMetrics} />
         </SectionStack>
     );
 };

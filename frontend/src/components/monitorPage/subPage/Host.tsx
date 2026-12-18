@@ -6,6 +6,7 @@ import DiskUsage from "../graph/DiskUsage";
 import SwapUsage from "../graph/SwapUsage";
 import NetworkReceived from "../graph/NetworkReceived";
 import NetworkSent from "../graph/NetworkSent";
+import { MESSAGES } from "../../../lib/Constants";
 
 const GraphDiv = styled.div`
     display: grid;
@@ -28,14 +29,17 @@ const Host = ({recentMetrics}: ArgProps) => {
 
     return (
         <div>
-            <GraphDiv>
-                { cpuMetricsCount > 0 ? <CpuUsage recentMetrics={recentMetrics}/> : null }
-                { memoryMetricsCount > 0 ? <MemoryUsage recentMetrics={recentMetrics}/> : null }
-                { diskMetricsCount > 0 ? <DiskUsage recentMetrics={recentMetrics}/> : null }
-                { swapMetricsCount > 0 ? <SwapUsage recentMetrics={recentMetrics}/> : null }
-                { networkMetricsCount > 0 ? <NetworkReceived recentMetrics={recentMetrics}/> : null }
-                { networkMetricsCount > 0 ? <NetworkSent recentMetrics={recentMetrics}/> : null }
-            </GraphDiv>
+            { recentMetrics.length > 0 ?
+                <GraphDiv>
+                    { cpuMetricsCount > 0 ? <CpuUsage recentMetrics={recentMetrics}/> : null }
+                    { memoryMetricsCount > 0 ? <MemoryUsage recentMetrics={recentMetrics}/> : null }
+                    { diskMetricsCount > 0 ? <DiskUsage recentMetrics={recentMetrics}/> : null }
+                    { swapMetricsCount > 0 ? <SwapUsage recentMetrics={recentMetrics}/> : null }
+                    { networkMetricsCount > 0 ? <NetworkReceived recentMetrics={recentMetrics}/> : null }
+                    { networkMetricsCount > 0 ? <NetworkSent recentMetrics={recentMetrics}/> : null }
+                </GraphDiv>
+                : <p style={{ paddingLeft: "20px" }}>{ MESSAGES.WAITING_FOR_DATA }</p>
+            }
         </div>
 
     )

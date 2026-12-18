@@ -1,3 +1,4 @@
+import { MESSAGES } from "../../../lib/Constants";
 import { Metric } from "../../../types/Monitor";
 import CpuUsage from "../graph/CpuUsage";
 import MemoryUsage from "../graph/MemoryUsage";
@@ -35,7 +36,7 @@ const Top = ({recentMetrics}: ArgProps) => {
                     </div>
                 </div>
                 :
-                <p style={{ paddingLeft: "20px" }}>データ取得中...</p>
+                <p style={{ paddingLeft: "20px" }}>{ MESSAGES.WAITING_FOR_DATA }</p>
             }
 
             { cpuMetricsCount > 0 ?

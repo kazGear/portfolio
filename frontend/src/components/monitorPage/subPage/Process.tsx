@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { COLORS } from "../../../lib/Constants";
+import { COLORS, MESSAGES } from "../../../lib/Constants";
 import type { Metric } from "../../../types/Monitor";
 
 const RankingFrame = styled.div`
@@ -111,7 +111,7 @@ const Ranking = ({ title, metrics }: RankingProps) => {
     return (
         <RankingSection aria-label={title}>
             <p>{title}</p>
-            {metrics.length === 0 ? <p>データがありません。</p> : (
+            {metrics.length === 0 ? <p>{ MESSAGES.WAITING_FOR_DATA }</p> : (
                 <RankingTable>
                     <thead>
                         <tr>

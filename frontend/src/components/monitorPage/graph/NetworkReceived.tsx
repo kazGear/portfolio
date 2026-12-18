@@ -16,12 +16,11 @@ const NetworkReceived = ({recentMetrics}: ArgProps) => {
     );
     const dataForNivo: NivoLineData[] = createMetricsForNivo(data);
 
-    const metricName = data.at(0)?.category + " " + data.at(0)?.metricName;
     const unit = data.at(0)?.unit ?? "";
 
     return (
         <GraphFrame>
-            <GraphTitle metricName={metricName} unit={unit} />
+            <GraphTitle metricName={"Network 送信量"} unit={unit} />
             <MetricsGraph
                 data={dataForNivo}
                 tickValues={5}

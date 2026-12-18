@@ -16,13 +16,12 @@ const SwapUsage = ({recentMetrics}: ArgProps) => {
     );
     const dataForNivo: NivoLineData[] = createMetricsForNivo(data);
 
-    const metricName = data.at(0)?.category + " " + data.at(0)?.metricName;
     const unit = data.at(0)?.unit ?? "";
 
     return (
         <div>
             <GraphFrame>
-                <GraphTitle metricName={metricName} unit={unit} />
+                <GraphTitle metricName={"Swap 使用率"} unit={unit} />
                 <MetricsGraph
                     data={dataForNivo}
                     tickValues={[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]}

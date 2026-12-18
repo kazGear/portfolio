@@ -5,6 +5,7 @@ COPY CSLib/CSLib.csproj ./CSLib/
 COPY Monitor/Monitor.csproj ./Monitor/
 RUN dotnet restore ./Monitor/Monitor.csproj
 
+COPY CSLib/ ./CSLib/
 COPY Monitor/ ./Monitor/
 RUN dotnet publish ./Monitor/Monitor.csproj \
     -c Release \

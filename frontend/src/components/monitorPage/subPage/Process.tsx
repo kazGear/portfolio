@@ -34,11 +34,11 @@ const RankingTable = styled.table`
     }
 
     th:first-child {
-        width: 40px;
+        width: 30px;
     }
 
     th:last-child {
-        width: 35%;
+        width: 40%;
         text-align: right;
     }
 `;

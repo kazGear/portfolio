@@ -1,6 +1,7 @@
 import styled from "styled-components";
 import { COLORS, MESSAGES } from "../../../lib/Constants";
 import type { Metric } from "../../../types/Monitor";
+import { GraphTitle } from "../parts/Graph";
 
 const RankingFrame = styled.div`
     display: grid;
@@ -21,6 +22,7 @@ const RankingSection = styled.section`
 
 const RankingTable = styled.table`
     width: 100%;
+    margin-top: 5px;
     table-layout: fixed;
     border-collapse: collapse;
     text-align: left;
@@ -110,7 +112,7 @@ const Ranking = ({ title, metrics }: RankingProps) => {
 
     return (
         <RankingSection aria-label={title}>
-            <p>{title}</p>
+            <GraphTitle>{title}</GraphTitle>
             {metrics.length === 0 ? <p>{ MESSAGES.WAITING_FOR_DATA }</p> : (
                 <RankingTable>
                     <thead>

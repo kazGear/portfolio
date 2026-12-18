@@ -1,8 +1,9 @@
-import { MESSAGES } from "../../../lib/Constants";
 import { Metric } from "../../../types/Monitor";
 import CpuUsage from "../graph/CpuUsage";
 import MemoryUsage from "../graph/MemoryUsage";
 import styled from "styled-components";
+import { SectionStack } from "../parts/Summary";
+import WaitingForData from "../parts/WaitingForData";
 
 const P = styled.p`
     text-align: left;
@@ -36,21 +37,15 @@ const Top = ({recentMetrics}: ArgProps) => {
                     </div>
                 </div>
                 :
-                <p style={{ paddingLeft: "20px" }}>{ MESSAGES.WAITING_FOR_DATA }</p>
+                <WaitingForData />
             }
 
-            { cpuMetricsCount > 0 ?
-                <div>
-                    <CpuUsage recentMetrics={recentMetrics} />
-                </div>
-                : null
-            }
-            { memoryMetricsCount > 0 ?
-                <div>
-                    <MemoryUsage recentMetrics={recentMetrics} />
-                </div>
-                : null
-            }
+            {(cpuMetricsCount > 0 || memoryMetricsCount > 0) && (
+                <SectionStack>
+                    {cpuMetricsCount > 0 && <CpuUsage recentMetrics={recentMetrics} />}
+                    {memoryMetricsCount > 0 && <MemoryUsage recentMetrics={recentMetrics} />}
+                </SectionStack>
+            )}
 
 
         </div>

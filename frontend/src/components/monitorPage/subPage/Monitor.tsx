@@ -1,65 +1,8 @@
-import styled from "styled-components";
-import { COLORS, MESSAGES } from "../../../lib/Constants";
+import { MESSAGES } from "../../../lib/Constants";
 import type { Metric, NivoLineData } from "../../../types/Monitor";
 import MetricsGraph from "../graph/MetricsGraph";
-
-const Layout = styled.div`
-    display: grid;
-    gap: 12px;
-    width: 95%;
-    margin: 0 auto;
-    padding: 16px 0;
-`;
-
-const Summary = styled.dl`
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    margin: 0;
-`;
-
-const Stat = styled.div`
-    border: 1px solid ${COLORS.BORDER};
-    padding: 8px;
-
-    dt {
-        font-size: 0.85rem;
-        overflow-wrap: anywhere;
-    }
-
-    dd {
-        margin: 8px 0 0;
-        font-size: 1.1rem;
-        font-variant-numeric: tabular-nums;
-    }
-`;
-
-const ChartFrame = styled.section`
-    min-width: 0;
-    border: 1px solid ${COLORS.BORDER};
-    padding: 12px;
-
-    h2 {
-        margin: 0;
-        font-size: 1rem;
-    }
-
-    p {
-        margin: 0;
-        font-size: 0.85rem;
-    }
-`;
-
-const ChartHeader = styled.div`
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px;
-`;
-
-const Chart = styled.div`
-    height: 180px;
-`;
+import { GraphArea, GraphFrame, GraphHeader, GraphTitle } from "../parts/Graph";
+import { SectionStack, Stat, Summary } from "../parts/Summary";
 
 interface ArgProps {
     recentMetrics: Metric[][];
@@ -122,7 +65,7 @@ const Monitor = ({ recentMetrics }: ArgProps) => {
     const hasPauseData = pausePoints.some(point => point.y !== null);
 
     return (
-        <Layout>
+        <SectionStack>
             <Summary>
                 <Stat>
                     <dt>スレッドプール<br/>待ち件数</dt>
@@ -133,45 +76,45 @@ const Monitor = ({ recentMetrics }: ArgProps) => {
                     <dd>{formatValue(threads, "本")}</dd>
                 </Stat>
             </Summary>
-            <ChartFrame>
-                <ChartHeader>
-                    <h2>GC ヒープサイズ（MB）</h2>
+            <GraphFrame>
+                <GraphHeader>
+                    <GraphTitle>GC ヒープサイズ（MB）</GraphTitle>
                     <span>{formatValue(toMB(latest), "MB", 1)}</span>
-                </ChartHeader>
+                </GraphHeader>
                 { hasHeapData ? (
                     <div>
-                        <Chart>
+                        <GraphArea>
                             <MetricsGraph
                                 data={heapData}
                                 tickValues={5}
                                 yScaleMin={0}
                                 yScaleMax="auto"
                             />
-                        </Chart>
+                        </GraphArea>
                     </div>
                     ) :
                     <p>{ MESSAGES.WAITING_FOR_DATA }</p>
                 }
-            </ChartFrame>
-            <ChartFrame>
-                <ChartHeader>
-                    <h2>GC停止時間（ms, 今回計測分）</h2>
+            </GraphFrame>
+            <GraphFrame>
+                <GraphHeader>
+                    <GraphTitle>GC停止時間（ms, 今回計測分）</GraphTitle>
                     <span>{formatValue(pausePoints.at(-1)?.y ?? null, "ms", 1)}</span>
-                </ChartHeader>
+                </GraphHeader>
                 { hasPauseData ? (
-                    <Chart>
+                    <GraphArea>
                         <MetricsGraph
                             data={pauseData}
                             tickValues={5}
                             yScaleMin={0}
                             yScaleMax={pauseMax}
                         />
-                    </Chart>
+                    </GraphArea>
                     ) :
                     <p>{ MESSAGES.WAITING_FOR_DATA }</p>
                 }
-            </ChartFrame>
-        </Layout>
+            </GraphFrame>
+        </SectionStack>
     );
 };
 

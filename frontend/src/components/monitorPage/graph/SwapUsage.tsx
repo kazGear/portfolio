@@ -1,8 +1,7 @@
 import { Metric, NivoLineData } from "../../../types/Monitor";
 import { createMetricsForNivo } from "../../../lib/CommonLogic";
 import MetricsGraph from "./MetricsGraph";
-import GraphTitle from "../parts/GraphTitle";
-import GraphFrame from "../parts/GraphFrame";
+import { Graph } from "../parts/Graph";
 
 interface ArgProps {
     recentMetrics: Metric[][];
@@ -20,14 +19,13 @@ const SwapUsage = ({recentMetrics}: ArgProps) => {
 
     return (
         <div>
-            <GraphFrame>
-                <GraphTitle metricName={"Swap 使用率"} unit={unit} />
+            <Graph metricName="Swap 使用率" unit={unit}>
                 <MetricsGraph
                     data={dataForNivo}
                     tickValues={[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]}
                     yScaleMin={0}
                     yScaleMax={100}/>
-            </GraphFrame>
+            </Graph>
         </div>
     )
 };

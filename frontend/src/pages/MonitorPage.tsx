@@ -25,16 +25,20 @@ const ButtonFrame = styled.div`
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
+    padding-top: 60px;
 
     @media (max-width: ${SIZE.MOBILE_LAYOUT_BREAKPOINT}) {
-        padding-top: 20px;
-        justify-content: center;
-    }
-    @media (min-width: ${SIZE.MOBILE_LAYOUT_BREAKPOINT}) {
-        padding-top: 60px;
+        box-sizing: border-box;
+        max-width: 100%;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        justify-content: safe center;
+        overflow-x: auto;
+        padding: 15px 12px 4px;
     }
 `;
 const Button = styled.button<{ $isSelected: boolean }>`
+    flex-shrink: 0;
     background-color: ${({ $isSelected }) =>
         $isSelected ? COLORS.BUTTON : COLORS.DARK_BACKGROUND
     };

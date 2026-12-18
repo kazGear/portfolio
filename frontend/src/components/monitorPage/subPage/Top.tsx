@@ -1,8 +1,9 @@
 import { Metric } from "../../../types/Monitor";
-import { useEffect, useState } from "react";
 import CpuUsage from "../graph/CpuUsage";
 import MemoryUsage from "../graph/MemoryUsage";
 import styled from "styled-components";
+import { SectionStack } from "../parts/Summary";
+import WaitingForData from "../parts/WaitingForData";
 
 const P = styled.p`
     text-align: left;
@@ -14,14 +15,9 @@ interface ArgProps {
 }
 
 const Top = ({recentMetrics}: ArgProps) => {
-    const [metricsTypeCount, setMetricsTypeCount] = useState<number | undefined>(undefined);
-    const [lastCollectedAt, setLastCollectedAt] = useState<string | undefined>(undefined);
-
-    useEffect(() => {
-        const lastMetrics = recentMetrics?.pop();
-        setMetricsTypeCount(lastMetrics?.length);
-        setLastCollectedAt(lastMetrics?.pop()?.collectedAt);
-    }, [recentMetrics]);
+    const lastMetrics = recentMetrics.at(-1);
+    const metricsTypeCount = lastMetrics?.length;
+    const lastCollectedAt = lastMetrics?.at(-1)?.collectedAt;
 
     const date = new Date(lastCollectedAt ?? "");
     const datetime = `${date.toLocaleDateString()} ${date.toLocaleTimeString()}`;
@@ -31,25 +27,25 @@ const Top = ({recentMetrics}: ArgProps) => {
 
     return (
         <div>
-            <div>
-                <P>受信指標：{metricsTypeCount} 種類</P>
-            </div>
-            <div>
-                <P>指標の収集日時：{datetime}</P>
-            </div>
+            { recentMetrics.length !== 0 ?
+                <div>
+                    <div>
+                        <P>受信指標：{metricsTypeCount} 種類</P>
+                    </div>
+                    <div>
+                        <P>指標の収集日時：{datetime}</P>
+                    </div>
+                </div>
+                :
+                <WaitingForData />
+            }
 
-            { cpuMetricsCount > 0 ?
-                <div>
-                    <CpuUsage recentMetrics={recentMetrics} />
-                </div>
-                : null
-            }
-            { memoryMetricsCount > 0 ?
-                <div>
-                    <MemoryUsage recentMetrics={recentMetrics} />
-                </div>
-                : null
-            }
+            {(cpuMetricsCount > 0 || memoryMetricsCount > 0) && (
+                <SectionStack>
+                    {cpuMetricsCount > 0 && <CpuUsage recentMetrics={recentMetrics} />}
+                    {memoryMetricsCount > 0 && <MemoryUsage recentMetrics={recentMetrics} />}
+                </SectionStack>
+            )}
 
 
         </div>

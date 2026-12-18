@@ -17,8 +17,8 @@ const MetricsGraph = (
             data={data}
             margin={{
                 top: 15,
-                right: 20,
-                bottom: 50,
+                right: 8,
+                bottom: 8,
                 left: 45,
             }}
             xScale={{ type: "point" }}

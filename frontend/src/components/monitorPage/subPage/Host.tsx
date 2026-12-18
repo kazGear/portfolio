@@ -6,12 +6,16 @@ import DiskUsage from "../graph/DiskUsage";
 import SwapUsage from "../graph/SwapUsage";
 import NetworkReceived from "../graph/NetworkReceived";
 import NetworkSent from "../graph/NetworkSent";
+import { GraphArea } from "../parts/Graph";
+import { SectionStack } from "../parts/Summary";
+import WaitingForData from "../parts/WaitingForData";
 
-const GraphDiv = styled.div`
-    display: grid;
+const GraphDiv = styled(SectionStack)`
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 95%;
-    margin: auto;
+
+    ${GraphArea} {
+        height: 135px;
+    }
 `;
 
 interface ArgProps {
@@ -28,14 +32,17 @@ const Host = ({recentMetrics}: ArgProps) => {
 
     return (
         <div>
-            <GraphDiv>
-                { cpuMetricsCount > 0 ? <CpuUsage recentMetrics={recentMetrics}/> : null }
-                { memoryMetricsCount > 0 ? <MemoryUsage recentMetrics={recentMetrics}/> : null }
-                { diskMetricsCount > 0 ? <DiskUsage recentMetrics={recentMetrics}/> : null }
-                { swapMetricsCount > 0 ? <SwapUsage recentMetrics={recentMetrics}/> : null }
-                { networkMetricsCount > 0 ? <NetworkReceived recentMetrics={recentMetrics}/> : null }
-                { networkMetricsCount > 0 ? <NetworkSent recentMetrics={recentMetrics}/> : null }
-            </GraphDiv>
+            { recentMetrics.length > 0 ?
+                <GraphDiv>
+                    { cpuMetricsCount > 0 ? <CpuUsage recentMetrics={recentMetrics}/> : null }
+                    { memoryMetricsCount > 0 ? <MemoryUsage recentMetrics={recentMetrics}/> : null }
+                    { diskMetricsCount > 0 ? <DiskUsage recentMetrics={recentMetrics}/> : null }
+                    { swapMetricsCount > 0 ? <SwapUsage recentMetrics={recentMetrics}/> : null }
+                    { networkMetricsCount > 0 ? <NetworkReceived recentMetrics={recentMetrics}/> : null }
+                    { networkMetricsCount > 0 ? <NetworkSent recentMetrics={recentMetrics}/> : null }
+                </GraphDiv>
+                : <WaitingForData />
+            }
         </div>
 
     )

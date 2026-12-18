@@ -198,3 +198,7 @@ export const HTML_HEAD_DATA = {
     GUITAR_GALLERY_DESCRIPTION: "国内外のギターメーカー・モデルを検索できるGuitar Gallery。メーカー、カラー、名称、トップ材、ボディ材、価格などの条件からギターを探せます。" +
         "ESP, Fender, Gibson, .strandberg, SCHECTER, Ibanez, PRS, MusicMan, ZEMAITIS, Momose, Fernandes, MAYONES, Jackson, CHARVEL, KIESEL, FUJIGEN, GRETSCH, Caparison, Killer, TOM ANDERSON, B.C.Rich, DEAN 等",
 } as const;
+
+export const MESSAGES = {
+    WAITING_FOR_DATA: "データを待っています...",
+} as const;

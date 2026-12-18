@@ -6,6 +6,7 @@ This file provides guidance to Codex (Codex.ai/code) when working with code in t
 
 基本方針
 
+指定していない変更は実施しない、例えばメソッドAを修正してと依頼があれば、そこ以外は許可なしに変更しない。
 保守性・拡張性・可読性重視する。
 既存の設計や実装方針を尊重する。既存のものに明確に問題がある場合は指摘する。
 変更範囲は必要最小限にする。

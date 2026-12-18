@@ -4,11 +4,12 @@ import { COLORS, SIZE, URLS } from "../lib/Constants";
 import Top from "../components/monitorPage/subPage/Top";
 import Host from "../components/monitorPage/subPage/Host";
 import Process from "../components/monitorPage/subPage/Process";
+import Monitor from "../components/monitorPage/subPage/Monitor";
 import { Metric } from "../types/Monitor";
 import { HubConnectionBuilder } from "@microsoft/signalr";
 import { useNavigate } from "react-router-dom";
 
-const monitorPages: string[] = ["Top", "Host", "Process"];
+const monitorPages: string[] = ["Top", "Host", "Process", "Self"];
 
 const MonitorFrame = styled.div`
     background: ${COLORS.DARK_BACKGROUND};
@@ -21,6 +22,7 @@ const MetricsFrame = styled.div`
 `;
 const ButtonFrame = styled.div`
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
 
@@ -103,6 +105,7 @@ const MonitorPage = () => {
                 {selectedPage === "Top" && <Top recentMetrics={recentMetrics}/>}
                 {selectedPage === "Host" && <Host recentMetrics={recentMetrics}/>}
                 {selectedPage === "Process" && <Process recentMetrics={recentMetrics}/>}
+                {selectedPage === "Self" && <Monitor recentMetrics={recentMetrics}/>}
             </MetricsFrame>
         </MonitorFrame>
     );

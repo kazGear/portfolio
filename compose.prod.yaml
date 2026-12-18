@@ -100,6 +100,11 @@ services:
       - /sys:/host/sys:ro
     environment:
       DOTNET_ENVIRONMENT: Production
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
       ApiSettings__BaseUrl: http://private-api:5000
       PERFSTATS_HOST_ROOT: /host
       Monitor__Host__Enabled: "true"

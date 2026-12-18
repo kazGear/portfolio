@@ -1,5 +1,6 @@
 ﻿using Monitor.Domain;
 using PerformanceStatistics;
+using System.Text.Json;
 
 namespace Monitor.Collector.Host
 {
@@ -56,6 +57,7 @@ namespace Monitor.Collector.Host
                 MetricType = MetricType.GAUGE,
                 Value = process.CpuUtilizationPercent,
                 Unit = Unit.PERCENT,
+                Others = JsonSerializer.SerializeToDocument(new { resource = "cpu" }),
                 InstanceId = $"{process.ProcessId}(parent: {process.ParentProcessId})",
             };
         }
@@ -71,6 +73,7 @@ namespace Monitor.Collector.Host
                 MetricType = MetricType.GAUGE,
                 Value = process.WorkingSetMemory / _totalMemoryBytes.Value * 100,
                 Unit = Unit.PERCENT,
+                Others = JsonSerializer.SerializeToDocument(new { resource = "memory" }),
                 InstanceId = $"{process.ProcessId}(parent: {process.ParentProcessId})",
             };
         }

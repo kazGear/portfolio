@@ -1,5 +1,4 @@
 import { Metric } from "../../../types/Monitor";
-import { useEffect, useState } from "react";
 import CpuUsage from "../graph/CpuUsage";
 import MemoryUsage from "../graph/MemoryUsage";
 import styled from "styled-components";
@@ -14,14 +13,9 @@ interface ArgProps {
 }
 
 const Top = ({recentMetrics}: ArgProps) => {
-    const [metricsTypeCount, setMetricsTypeCount] = useState<number | undefined>(undefined);
-    const [lastCollectedAt, setLastCollectedAt] = useState<string | undefined>(undefined);
-
-    useEffect(() => {
-        const lastMetrics = recentMetrics?.pop();
-        setMetricsTypeCount(lastMetrics?.length);
-        setLastCollectedAt(lastMetrics?.pop()?.collectedAt);
-    }, [recentMetrics]);
+    const lastMetrics = recentMetrics.at(-1);
+    const metricsTypeCount = lastMetrics?.length;
+    const lastCollectedAt = lastMetrics?.at(-1)?.collectedAt;
 
     const date = new Date(lastCollectedAt ?? "");
     const datetime = `${date.toLocaleDateString()} ${date.toLocaleTimeString()}`;

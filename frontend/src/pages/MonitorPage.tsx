@@ -3,16 +3,17 @@ import styled from "styled-components";
 import { COLORS, SIZE, URLS } from "../lib/Constants";
 import Top from "../components/monitorPage/subPage/Top";
 import Host from "../components/monitorPage/subPage/Host";
+import Process from "../components/monitorPage/subPage/Process";
 import { Metric } from "../types/Monitor";
 import { HubConnectionBuilder } from "@microsoft/signalr";
 import { useNavigate } from "react-router-dom";
 
-const monitorPages: string[] = ["Top", "Host"];
+const monitorPages: string[] = ["Top", "Host", "Process"];
 
 const MonitorFrame = styled.div`
     background: ${COLORS.DARK_BACKGROUND};
     color: ${COLORS.BRIGHT_FONT};
-    height: 100vh;
+    min-height: 100vh;
 `;
 const MetricsFrame = styled.div`
     margin: auto;
@@ -58,12 +59,7 @@ const MonitorPage = () => {
 
         connection.on("ReceiveMetric", (metrics: Metric[]) => {
             // 新しい指標のみ保持する
-            recentMetrics.push(metrics);
-            if (recentMetrics.length > 10) {
-                // 古い指標を削除
-                recentMetrics.shift();
-            }
-            setRecentMetrics([...recentMetrics]);
+            setRecentMetrics(previous => [...previous, metrics].slice(-10));
         });
 
         const start = async () => {
@@ -86,7 +82,6 @@ const MonitorPage = () => {
                 <Button
                     type="button"
                     onClick={() => navigate("/")}
-                    // aria-pressed={selectedPage === page}
                     $isSelected={false}
                 >
                     戻る
@@ -107,6 +102,7 @@ const MonitorPage = () => {
             <MetricsFrame>
                 {selectedPage === "Top" && <Top recentMetrics={recentMetrics}/>}
                 {selectedPage === "Host" && <Host recentMetrics={recentMetrics}/>}
+                {selectedPage === "Process" && <Process recentMetrics={recentMetrics}/>}
             </MetricsFrame>
         </MonitorFrame>
     );

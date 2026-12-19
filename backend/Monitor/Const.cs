@@ -52,6 +52,28 @@
         public const string GIGAHERTZ = "GHz";
     }
 
+    internal static class LinuxCpuStat
+    {
+        // /proc/stat の cpu 行を空白で分割した後の位置。
+        public const int LABEL_INDEX = 0;
+        public const int USER_TICKS_INDEX = 1;
+
+        // user から steal までの項目数。guest と guest_nice は合計に含めない。
+        public const int TOTAL_TICK_FIELD_COUNT = 8;
+        public const int REQUIRED_FIELD_COUNT = USER_TICKS_INDEX + TOTAL_TICK_FIELD_COUNT;
+    }
+
+    internal static class LinuxProcessStat
+    {
+        // /proc/<PID>/stat から PID とプロセス名を除き、state を先頭にした配列の位置。
+        public const int PARENT_PID_INDEX = 1;
+        public const int USER_CPU_TICKS_INDEX = 11;
+        public const int SYSTEM_CPU_TICKS_INDEX = 12;
+        public const int START_TIME_TICKS_INDEX = 19;
+        public const int RESIDENT_PAGE_COUNT_INDEX = 21;
+        public const int REQUIRED_FIELD_COUNT = RESIDENT_PAGE_COUNT_INDEX + 1;
+    }
+
     public static class MetricName
     {
         /// <summary>

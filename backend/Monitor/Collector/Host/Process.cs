@@ -1,80 +1,68 @@
-Ôªøusing Monitor.Domain;
+using Monitor.Domain;
 using PerformanceStatistics;
 using System.Text.Json;
 
 namespace Monitor.Collector.Host
 {
+    internal sealed record ProcessUsage(
+        int? Id, int? ParentId, string Name, double? CpuPercent, double? MemoryPercent
+        );
+
     public class Process : IMetricCollector
     {
-        private readonly IReadOnlyList<IProcessCounters> _processCounters;
-        private readonly double? _totalMemoryBytes;
-        private readonly int _takeAmount = 10;
+        private const int TakeAmount = 10;
+        private readonly Func<IReadOnlyList<ProcessUsage>> _readProcesses;
 
         public Process(IPerformanceStatistics stats)
         {
-            _processCounters = stats.GetAllProcesses();
-            
-            var totalMemoryMegabytes = stats.System.MemoryTotalMegabytes;
-            _totalMemoryBytes = 
-                totalMemoryMegabytes.HasValue
-                ? totalMemoryMegabytes.Value * 1024d * 1024d
-                : null;
+            if (OperatingSystem.IsLinux())
+            {
+                var inContainer = Environment.GetEnvironmentVariable("DOTNET_RUNNING_IN_CONTAINER");
+                var procPath = inContainer == "true" ? "/host/proc" : "/proc";
+                _readProcesses = new LinuxProcessSampler(procPath).Read;
+                return;
+            }
+
+            _readProcesses = new WindowsProcessSampler(stats).Read;
         }
 
         public Task<IList<Metric>> CollectAsync()
         {
-            IList<Metric> result = new List<Metric>();
+            var processes = _readProcesses(); // OSÇ…âûÇ∂ÇΩÉvÉçÉZÉXé˚èW
+            IList<Metric> metrics = new List<Metric>();
 
-            var topCpuProcesses = _processCounters
-                .OrderByDescending(process => process.CpuUtilizationPercent)
-                .Take(_takeAmount)
-                .ToList();
-
-            foreach (IProcessCounters process in topCpuProcesses)
+            var topCpu = processes
+                .Where(process => process.CpuPercent.HasValue)
+                .OrderByDescending(process => process.CpuPercent)
+                .Take(TakeAmount);
+            foreach (var process in topCpu)
             {
-                result.Add(CpuUsageRate(process));
+                metrics.Add(CreateMetric(process, "cpu", process.CpuPercent));
             }
 
-            var topMemoryProcesses = _processCounters
-                .OrderByDescending(process => process.WorkingSetMemory)
-                .Take(_takeAmount)
-                .ToList();
-
-            foreach (IProcessCounters process in topMemoryProcesses)
+            var topMemory = processes
+                .Where(process => process.MemoryPercent.HasValue)
+                .OrderByDescending(process => process.MemoryPercent)
+                .Take(TakeAmount);
+            foreach (var process in topMemory)
             {
-                CommonFuncs.AddMetric(result, MemoryUsageRate(process));
+                metrics.Add(CreateMetric(process, "memory", process.MemoryPercent));
             }
 
-            return Task.FromResult(result);
+            return Task.FromResult(metrics);
         }
 
-        private Metric CpuUsageRate(IProcessCounters process)
+        private static Metric CreateMetric(ProcessUsage process, string resource, double? value)
         {
             return new Metric()
             {
                 Category = Category.PROCESS,
-                MetricName = process.ProcessName,
+                MetricName = process.Name,
                 MetricType = MetricType.GAUGE,
-                Value = process.CpuUtilizationPercent,
+                Value = value,
                 Unit = Unit.PERCENT,
-                Others = JsonSerializer.SerializeToDocument(new { resource = "cpu" }),
-                InstanceId = $"{process.ProcessId}(parent: {process.ParentProcessId})",
-            };
-        }
-
-        private Metric? MemoryUsageRate(IProcessCounters process)
-        {
-            if (!_totalMemoryBytes.HasValue || _totalMemoryBytes.Value <= 0) return null;
-
-            return new Metric()
-            {
-                Category = Category.PROCESS,
-                MetricName = process.ProcessName,
-                MetricType = MetricType.GAUGE,
-                Value = process.WorkingSetMemory / _totalMemoryBytes.Value * 100,
-                Unit = Unit.PERCENT,
-                Others = JsonSerializer.SerializeToDocument(new { resource = "memory" }),
-                InstanceId = $"{process.ProcessId}(parent: {process.ParentProcessId})",
+                Others = JsonSerializer.SerializeToDocument(new { resource }),
+                InstanceId = $"{process.Id}(parent: {process.ParentId})",
             };
         }
     }

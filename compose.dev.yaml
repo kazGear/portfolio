@@ -90,6 +90,7 @@ services:
       - ./backend:/src/backend
       - nuget_packages:/root/.nuget/packages
       - /var/run/docker.sock:/var/run/docker.sock
+      - /proc:/host/proc:ro
     networks:
       portfolio-net:
         ipv4_address: 172.20.0.6
@@ -108,7 +109,7 @@ services:
       ArtifactsPath: /tmp/dotnet-artifacts/monitor
       UseArtifactsOutput: "true"
       ApiSettings__BaseUrl: http://private-api:5000
-      Monitor__Host__Enabled: "false"
+      Monitor__Host__Enabled: "true"
       Monitor__Docker__Enabled: "true"
       Monitor__Docker__Endpoint: unix:///var/run/docker.sock
       Monitor__Docker__Containers__0: public-api

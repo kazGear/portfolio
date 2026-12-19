@@ -1,11 +1,13 @@
 using Monitor.Collector;
 using Monitor.Domain;
+using System.Diagnostics;
 using System.Net.Http.Json;
 
 namespace Monitor.Worker
 {
     public class MetricWorker : BackgroundService
     {
+        private static readonly TimeSpan CollectionInterval = TimeSpan.FromSeconds(1);
         private readonly ILogger<MetricWorker> _logger;
         private readonly IConfiguration _configuration;
         private readonly HttpClient _httpClient;
@@ -42,6 +44,7 @@ namespace Monitor.Worker
 
             while (!stoppingToken.IsCancellationRequested)
             {
+                var startedAt = Stopwatch.GetTimestamp();
                 var metrics = await CollectMetrics();
 
                 try
@@ -54,7 +57,13 @@ namespace Monitor.Worker
                 {
                     Console.WriteLine($"‘—MŽ¸”s: {ex.Message}");
                 }
-                await Task.Delay(1000, stoppingToken);
+
+                // ˆ—‚ª‘‚­I‚í‚Á‚Ä‚¢‚ê‚Î‘Ò‚Â
+                var remaining = CollectionInterval - Stopwatch.GetElapsedTime(startedAt);
+                if (remaining > TimeSpan.Zero)
+                {
+                    await Task.Delay(remaining, stoppingToken);
+                }
             }
         }
 

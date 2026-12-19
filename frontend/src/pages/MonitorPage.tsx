@@ -6,11 +6,12 @@ import Host from "../components/monitorPage/subPage/Host";
 import Process from "../components/monitorPage/subPage/Process";
 import Monitor from "../components/monitorPage/subPage/Monitor";
 import Database from "../components/monitorPage/subPage/Database";
+import Docker from "../components/monitorPage/subPage/Docker";
 import { Metric } from "../types/Monitor";
 import { HubConnectionBuilder } from "@microsoft/signalr";
 import { useNavigate } from "react-router-dom";
 
-const monitorPages: string[] = ["Top", "Host", "Process", "Self", "Database"];
+const monitorPages: string[] = ["Top", "Host", "Process", "Self", "Database", "Docker"];
 
 const MonitorFrame = styled.div`
     background: ${COLORS.DARK_BACKGROUND};
@@ -112,6 +113,7 @@ const MonitorPage = () => {
                 {selectedPage === "Process" && <Process recentMetrics={recentMetrics}/>}
                 {selectedPage === "Self" && <Monitor recentMetrics={recentMetrics}/>}
                 {selectedPage === "Database" && <Database recentMetrics={recentMetrics}/>}
+                {selectedPage === "Docker" && <Docker recentMetrics={recentMetrics}/>}
             </MetricsFrame>
         </MonitorFrame>
     );

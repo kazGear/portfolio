@@ -67,7 +67,7 @@ const MonitorPage = () => {
 
         connection.on("ReceiveMetric", (metrics: Metric[]) => {
             // 新しい指標のみ保持する
-            setRecentMetrics(previous => [...previous, metrics].slice(-10));
+            setRecentMetrics(previous => [...previous, metrics].slice(-30));
         });
 
         const start = async () => {

@@ -35,6 +35,7 @@ const MetricsGraph = (
             }}
             useMesh={true}
             enableGridX={false}
+            enablePoints={false}
             animate={false}
             theme={{
                 text: {

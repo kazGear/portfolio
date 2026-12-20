@@ -29,13 +29,10 @@ namespace Monitor.Collector.Host
                 CommonFuncs.AddMetric(metrics, UsageRate());
                 CommonFuncs.AddMetric(metrics, TotalSize());
                 CommonFuncs.AddMetric(metrics, FreeSize());
-                CommonFuncs.AddMetric(metrics, FreeRate());
             }
 
             CommonFuncs.AddMetric(metrics, ReadBytesPerSecond());
             CommonFuncs.AddMetric(metrics, WriteBytesPerSecond());
-            CommonFuncs.AddMetric(metrics, ReadOperationsPerSecond());
-            CommonFuncs.AddMetric(metrics, WriteOperationsPerSecond());
         }
 
         private Metric? UsageRate()
@@ -87,22 +84,6 @@ namespace Monitor.Collector.Host
             };
         }
 
-        private Metric? FreeRate()
-        {
-            var value = _stats.System.TotalDiskFreePercent;
-
-            if (!value.HasValue) return null;
-
-            return new Metric()
-            {
-                Category = Category.DISK,
-                MetricName = MetricName.FREE_RATE,
-                MetricType = MetricType.GAUGE,
-                Value = value.Value,
-                Unit = Unit.PERCENT,
-            };
-        }
-
         private Metric? ReadBytesPerSecond()
         {
             var value = _stats.System.TotalDiskReadBytesPerSecond;
@@ -132,38 +113,6 @@ namespace Monitor.Collector.Host
                 MetricType = MetricType.GAUGE,
                 Value = value.Value,
                 Unit = Unit.BYTE + "/" + Unit.SECOND,
-            };
-        }
-
-        private Metric? ReadOperationsPerSecond()
-        {
-            var value = _stats.System.TotalDiskReadOperations;
-
-            if (!value.HasValue) return null;
-
-            return new Metric()
-            {
-                Category = Category.DISK,
-                MetricName = MetricName.DISK_READ_OPERATIONS_PER_SECOND,
-                MetricType = MetricType.GAUGE,
-                Value = value.Value,
-                Unit = Unit.COUNT + "/" + Unit.SECOND,
-            };
-        }
-
-        private Metric? WriteOperationsPerSecond()
-        {
-            var value = _stats.System.TotalDiskWriteOperations;
-
-            if (!value.HasValue) return null;
-
-            return new Metric()
-            {
-                Category = Category.DISK,
-                MetricName = MetricName.DISK_WRITE_OPERATIONS_PER_SECOND,
-                MetricType = MetricType.GAUGE,
-                Value = value.Value,
-                Unit = Unit.COUNT + "/" + Unit.SECOND,
             };
         }
     }

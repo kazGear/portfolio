@@ -16,27 +16,10 @@ namespace Monitor.Collector.Host
         {
             IList<Metric> metrics = new List<Metric>();
 
-            CommonFuncs.AddMetric(metrics, TotalSize());
             CommonFuncs.AddMetric(metrics, FreeSize());
             CommonFuncs.AddMetric(metrics, UsageRate());
 
             return Task.FromResult(metrics);
-        }
-
-        private Metric? TotalSize()
-        {
-            var value = _stats.System.MemoryTotalMegabytes;
-
-            if (!value.HasValue) return null;
-
-            return new Metric()
-            {
-                Category = Category.MEMORY,
-                MetricName = MetricName.TOTAL_SIZE,
-                MetricType = MetricType.GAUGE,
-                Value = value.Value * 1024d * 1024d,
-                Unit = Unit.BYTE,
-            };
         }
 
         private Metric? FreeSize()

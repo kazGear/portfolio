@@ -24,6 +24,7 @@ var configuration = new ConfigurationBuilder()
     .SetBasePath(AppContext.BaseDirectory)
     .AddJsonFile("appsettings.json", optional: false)
     .AddJsonFile($"appsettings.{environment}.json", optional: true)
+    .AddEnvironmentVariables()
     .Build();
 
 // batch log

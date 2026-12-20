@@ -11,14 +11,15 @@ const NetworkReceived = ({recentMetrics}: ArgProps) => {
     const data = recentMetrics.flat().filter(metric =>
         metric.category === "network" &&
         metric.metricName === "receive" &&
-        metric.value !== null
+        metric.value !== null &&
+        metric.instanceId === null
     );
     const dataForNivo: NivoLineData[] = createMetricsForNivo(data);
 
     const unit = data.at(0)?.unit ?? "";
 
     return (
-        <Graph metricName="Network 送信量" unit={unit}>
+        <Graph metricName="Network 受信量" unit={unit}>
             <MetricsGraph
                 data={dataForNivo}
                 tickValues={5}

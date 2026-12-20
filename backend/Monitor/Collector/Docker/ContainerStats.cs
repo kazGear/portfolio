@@ -58,9 +58,6 @@ namespace Monitor.Collector.Docker
                     MemoryUsageRate(target, stats),
                     NetworkReceived(target, stats),
                     NetworkSent(target, stats),
-                    BlockRead(target, stats),
-                    BlockWrite(target, stats),
-                    PidCount(target, stats),
                 ]);
             }
             catch (Exception e)
@@ -199,53 +196,6 @@ namespace Monitor.Collector.Docker
                 MetricType = MetricType.COUNTER,
                 Value = value,
                 Unit = Unit.BYTE,
-                InstanceId = target,
-            };
-        }
-
-        private Metric BlockRead(string target, ContainerStatsDto stats)
-        {
-            var value = stats.BlockIoStats.ServiceBytes
-                .Where(item => item.Operation.Equals("read", StringComparison.OrdinalIgnoreCase))
-                .Sum(item => item.Value);
-
-            return new Metric()
-            {
-                Category = Category.DOCKER,
-                MetricName = MetricName.DOCKER_BLOCK_READ,
-                MetricType = MetricType.COUNTER,
-                Value = value,
-                Unit = Unit.BYTE,
-                InstanceId = target,
-            };
-        }
-
-        private Metric BlockWrite(string target, ContainerStatsDto stats)
-        {
-            var value = stats.BlockIoStats.ServiceBytes
-                .Where(item => item.Operation.Equals("write", StringComparison.OrdinalIgnoreCase))
-                .Sum(item => item.Value);
-
-            return new Metric()
-            {
-                Category = Category.DOCKER,
-                MetricName = MetricName.DOCKER_BLOCK_WRITE,
-                MetricType = MetricType.COUNTER,
-                Value = value,
-                Unit = Unit.BYTE,
-                InstanceId = target,
-            };
-        }
-
-        private Metric PidCount(string target, ContainerStatsDto stats)
-        {
-            return new Metric()
-            {
-                Category = Category.DOCKER,
-                MetricName = MetricName.DOCKER_PID_COUNT,
-                MetricType = MetricType.GAUGE,
-                Value = stats.PidsStats.Current,
-                Unit = Unit.COUNT,
                 InstanceId = target,
             };
         }

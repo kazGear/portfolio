@@ -10,8 +10,6 @@ namespace Monitor.Collector.Dotnet
             {
                 TotalPauseTime(),
                 HeapSize(),
-                FragmentedSize(),
-                TotalCommitted(),
                 Generation0CollectionCount(),
                 Generation1CollectionCount(),
                 Generation2CollectionCount(),
@@ -42,34 +40,6 @@ namespace Monitor.Collector.Dotnet
             {
                 Category = Category.DOTNET,
                 MetricName = MetricName.HEAP_SIZE,
-                MetricType = MetricType.GAUGE,
-                Value = value,
-                Unit = Unit.BYTE,
-            };
-        }
-
-        private Metric FragmentedSize()
-        {
-            var value = GC.GetGCMemoryInfo().FragmentedBytes;
-
-            return new Metric()
-            {
-                Category = Category.DOTNET,
-                MetricName = MetricName.FRAGMENTED_SIZE,
-                MetricType = MetricType.GAUGE,
-                Value = value,
-                Unit = Unit.BYTE,
-            };
-        }
-
-        private Metric TotalCommitted()
-        {
-            var value = GC.GetGCMemoryInfo().TotalCommittedBytes;
-
-            return new Metric()
-            {
-                Category = Category.DOTNET,
-                MetricName = MetricName.TOTAL_COMMITED_SIZE,
                 MetricType = MetricType.GAUGE,
                 Value = value,
                 Unit = Unit.BYTE,

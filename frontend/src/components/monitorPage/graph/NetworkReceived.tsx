@@ -11,7 +11,8 @@ const NetworkReceived = ({recentMetrics}: ArgProps) => {
     const data = recentMetrics.flat().filter(metric =>
         metric.category === "network" &&
         metric.metricName === "receive" &&
-        metric.value !== null
+        metric.value !== null &&
+        metric.instanceId === null
     );
     const dataForNivo: NivoLineData[] = createMetricsForNivo(data);
 

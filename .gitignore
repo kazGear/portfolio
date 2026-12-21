@@ -81,3 +81,4 @@ infrastructure/db/backup/*.dump
 /certbot/conf/*
 /certbot/www/*
 infrastructure/db/init/init.sql
+_docs/todo.security.md

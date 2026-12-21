@@ -21,7 +21,7 @@ const GcPauseTime = ({ recentMetrics }: ArgProps) => {
         x: String(index + 1),
         y: pauseMilliseconds(batch, recentMetrics[index - 1]),
     }));
-    const data: NivoLineData[] = [{ id: "GC 停止時間（ms）", data: points }];
+    const data: NivoLineData[] = [{ id: "GC 停止時間", data: points }];
     const hasData = points.some(point => point.y !== null);
     const latest = points.at(-1)?.y ?? null;
     const maxPause = Math.max(1, ...points.map(point => point.y ?? 0));
@@ -29,7 +29,7 @@ const GcPauseTime = ({ recentMetrics }: ArgProps) => {
     return (
         <GraphFrame>
             <GraphHeader>
-                <GraphTitle>GC停止時間（ms, 今回計測分）</GraphTitle>
+                <GraphTitle>GC停止時間（今回計測分）</GraphTitle>
                 <span>{latest === null ? "—" : `${latest.toFixed(1)} ms`}</span>
             </GraphHeader>
             {hasData ? (

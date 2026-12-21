@@ -1,6 +1,6 @@
 import type { Metric } from "../../../types/Monitor";
 import GcPauseTime from "../graph/GcPauseTime";
-import HeapSize from "../graph/HeapSize";
+import GcHeapSize from "../graph/GcHeapSize";
 import { SectionStack, Stat, Summary } from "../parts/Summary";
 import { readMetricValue } from "../readMetricValue";
 
@@ -31,7 +31,7 @@ const Monitor = ({ recentMetrics }: ArgProps) => {
                     <dd>{formatValue(threads, "本")}</dd>
                 </Stat>
             </Summary>
-            <HeapSize recentMetrics={recentMetrics} />
+            <GcHeapSize recentMetrics={recentMetrics} />
             <GcPauseTime recentMetrics={recentMetrics} />
         </SectionStack>
     );

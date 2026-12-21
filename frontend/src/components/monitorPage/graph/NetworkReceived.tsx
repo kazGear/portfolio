@@ -1,7 +1,8 @@
 import { Metric, NivoLineData } from "../../../types/Monitor";
 import { createMetricsForNivo } from "../../../lib/CommonLogic";
 import MetricsGraph from "./MetricsGraph";
-import { Graph } from "../parts/Graph";
+import { GraphArea, GraphFrame, GraphHeader, GraphTitle } from "../parts/Graph";
+import { MESSAGES } from "../../../lib/Constants";
 
 interface ArgProps {
     recentMetrics: Metric[][];
@@ -16,16 +17,25 @@ const NetworkReceived = ({recentMetrics}: ArgProps) => {
     );
     const dataForNivo: NivoLineData[] = createMetricsForNivo(data);
 
-    const unit = data.at(0)?.unit ?? "";
+    const latest = data.at(-1) ?? null;
 
     return (
-        <Graph metricName="Network 受信量" unit={unit}>
-            <MetricsGraph
-                data={dataForNivo}
-                tickValues={5}
-                yScaleMin={0}
-                yScaleMax="auto" />
-        </Graph>
+        <GraphFrame>
+            <GraphHeader>
+                <GraphTitle>Network 受信量</GraphTitle>
+                <span>{ latest === null ? "-" : `${latest.value?.toLocaleString()} B`}</span>
+            </GraphHeader>
+            { dataForNivo.length > 0 ? (
+                <GraphArea>
+                    <MetricsGraph
+                        data={dataForNivo}
+                        tickValues={5}
+                        yScaleMin={0}
+                        yScaleMax={"auto"}
+                    />
+                </GraphArea>
+            ) : <p>{MESSAGES.WAITING_FOR_DATA}</p>}
+        </GraphFrame>
     )
 };
 

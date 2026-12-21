@@ -1,7 +1,7 @@
+import { createMetricsForNivo } from "../../../lib/CommonLogic";
 import { MESSAGES } from "../../../lib/Constants";
 import type { Metric, NivoLineData } from "../../../types/Monitor";
 import { GraphArea, GraphFrame, GraphHeader, GraphTitle } from "../parts/Graph";
-import { readMetricValue } from "../readMetricValue";
 import MetricsGraph from "./MetricsGraph";
 
 interface ArgProps {
@@ -9,24 +9,25 @@ interface ArgProps {
 }
 
 const CacheHitRate = ({ recentMetrics }: ArgProps) => {
-    const points = recentMetrics.map((batch, index) => ({
-        x: String(index + 1),
-        y: readMetricValue(batch, "database", "cache_hit_rate"),
-    }));
-    const data: NivoLineData[] = [{ id: "キャッシュヒット率（%）", data: points }];
-    const hasData = points.some(point => point.y !== null);
-    const latest = points.at(-1)?.y ?? null;
+    const data = recentMetrics.flat().filter(metric =>
+        metric.category === "database" &&
+        metric.metricName === "cache_hit_rate" &&
+        metric.value !== null
+    );
+    const dataForNivo: NivoLineData[] = createMetricsForNivo(data);
+
+    const latest = dataForNivo.at(-1)?.data.at(-1) ?? null;
 
     return (
         <GraphFrame>
             <GraphHeader>
                 <GraphTitle>キャッシュヒット率</GraphTitle>
-                <span>{latest === null ? "—" : `${latest.toFixed(1)} %`}</span>
+                <span>{latest === null ? "—" : `${latest.y?.toFixed(1)} %`}</span>
             </GraphHeader>
-            {hasData ? (
+            { dataForNivo.length > 0 ? (
                 <GraphArea>
                     <MetricsGraph
-                        data={data}
+                        data={dataForNivo}
                         tickValues={[0, 25, 50, 75, 100]}
                         yScaleMin={0}
                         yScaleMax={100}

@@ -1,5 +1,5 @@
 import { MESSAGES } from "../../../lib/Constants";
-import type { Metric, NivoLineData } from "../../../types/Monitor";
+import type { Metric, NivoLineData, NivoLineNode } from "../../../types/Monitor";
 import { GraphArea, GraphFrame, GraphHeader, GraphTitle } from "../parts/Graph";
 import { readMetricValue } from "../readMetricValue";
 import MetricsGraph from "./MetricsGraph";
@@ -14,13 +14,13 @@ const heapSize = (batch: Metric[]): number | null => {
 };
 
 const GcHeapSize = ({ recentMetrics }: ArgProps) => {
-    const points = recentMetrics.map((batch, index) => ({
+    const nodes: NivoLineNode[] = recentMetrics.map((batch, index) => ({
         x: String(index + 1),
         y: heapSize(batch),
     }));
-    const data: NivoLineData[] = [{ id: "GC ヒープサイズ", data: points }];
-    const hasData = points.some(point => point.y !== null);
-    const latest = points.at(-1)?.y ?? null;
+    const data: NivoLineData[] = [{ id: "GC ヒープサイズ", data: nodes }];
+    const hasData = nodes.some(node => node.y !== null);
+    const latest = nodes.at(-1)?.y ?? null;
 
     return (
         <GraphFrame>

@@ -89,9 +89,9 @@ Dockerなどの実行環境は既存構成を尊重する。
 | --- | --- | --- |
 | `frontend/` | React 18 + Vite + TypeScript + styled-components | SPA（全サービス共通のUI） |
 | `backend/PublicApi/` | ASP.NET Core 8 (net8.0) | 認証不要の公開REST API（`/public/v1/...`） |
-| `backend/PrivateApi/` | ASP.NET Core 8 (net8.0) | アプリ用API（`/api/...`）。JWT認証あり |
+| `backend/PrivateApi/` | ASP.NET Core 8 (net8.0) | アプリ用API（`/api/...`）。ログイン時のJWT発行とトークン確認を提供 |
 | `backend/CSLib/` | C# クラスライブラリ | 共通基盤（ログ・通知・例外・定数）とDapper+NpgsqlのDBアクセス |
-| `backend/Monitor/` | .NET 8 Worker Service | CPU・メモリ・ディスク・ネットワーク・PostgreSQL・Nginx等を監視し、PrivateApi経由でメトリクス／イベントを配信 |
+| `backend/Monitor/` | .NET 8 Worker Service | ホスト、Docker、PostgreSQL、nginx、自身の.NETランタイムを監視し、PrivateApi経由でメトリクス／イベントを配信 |
 | `batch/goBatch/` | Go 1.26（モジュール `github.com/kazGear/portfolio/goBatch`） | スクレイピング・バッチ監視・DBアーカイブ |
 | `batch/AutoBattle/` | C# コンソール | 毎日の自動バトル実行バッチ（PrivateApiのDomain層を再利用） |
 | `infrastructure/` | nginx, PostgreSQL 17 初期化SQL | リバースプロキシ、DB init |
@@ -112,8 +112,12 @@ docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml down
 docker compose --env-file .env.prod -f compose.base.yaml -f compose.prod.yaml up --build --detach
 ```
 
-`compose.base.yaml`（ネットワーク・TZ・依存関係）に `compose.dev.yaml` / `compose.prod.yaml` を
+`compose.base.yaml`（共通サービス、ネットワーク、ログ設定、TZ）に `compose.dev.yaml` / `compose.prod.yaml` を
 必ず重ねて指定する。単体では起動しない。
+
+開発用Composeでは `db` サービスが無効になっている。`.env.dev` の `DB_*` に、
+コンテナから接続できるローカルのPostgreSQLを指定する。nginxの入口は `https://localhost:8443` で、
+`http://localhost:8080` からHTTPSに転送される。証明書と秘密鍵は `certs/local/` に配置する。
 
 ログ・切り分け:
 
@@ -122,11 +126,16 @@ docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml logs
 docker exec -it <container> bash
 ```
 
-バッチの手動実行（cron待ちしない）:
+開発用のバッチと `sitemap-generator` は `batch` プロファイルに属する。
+ギタークローラーをcronを待たずに実行するには、以下のコマンドを使う。
 
 ```bash
-docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml exec batch-guitar-crawler ./guitar
+docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml run --rm \
+  batch-guitar-crawler ./guitar
 ```
+
+Linuxで動的ページを取得する処理は `/usr/bin/chromium` を使う。GoバッチのDockerfileは
+本番用でChromiumをインストールする。開発用イメージで動的ページを取得する場合はChromiumが必要。
 
 ### frontend
 
@@ -138,21 +147,21 @@ npm run build    # vite build --mode prod → .env.prod が必要
 ```
 
 `npm run dev` 単体起動時は `vite.config.ts` の proxy で `/public` → `localhost:7170`、
-`/api` → `localhost:5000` に転送される（= dotnet を別途ローカル起動している前提）。
-Docker経由の場合はnginxがルーティングするため、`frontend/.env.*` のbase URLは空文字（相対URL）。
+`/api` と `/hubs` → `localhost:5000` に転送される（= dotnet を別途ローカル起動している前提）。
+Viteのproxyまたはnginxを経由する構成では、APIのbase URLを空文字にして相対URLを使う。
 
-lint・テストのスクリプトは未設定。`src/App.test.tsx` / `setupTests.ts` / `reportWebVitals.ts` は
+lint・テストのスクリプトは未設定。`src/App.test.*` / `setupTests.*` / `reportWebVitals.*` は
 CRA由来の未使用ファイル。
 
 ### backend (C#)
 
 ```bash
 dotnet build backend/KazApi.sln
-dotnet run --project backend/PublicApi     # http://localhost:7170 (swagger)
-dotnet run --project backend/PrivateApi    # http://localhost:5000
+dotnet run --project backend/PublicApi -- --urls http://localhost:7170
+dotnet run --project backend/PrivateApi -- --urls http://localhost:5000
 ```
 
-C#のテストプロジェクトは存在しない。APIの動作確認はSwaggerから該当APIを叩く運用。
+C#のテストプロジェクトは存在しない。APIの動作確認には `Development` 環境で有効になるSwaggerを使う。
 監視ワーカーの開発起動:
 
 ```bash
@@ -188,12 +197,13 @@ pg_dump -U postgres -h localhost -p 5432 -d kaz_app --no-owner --no-privileges -
 pg_restore -h localhost -p 5432 -U postgres -d kaz_app .\infrastructure\db\backup\kaz_app_yyyymmdd_hhmmss.dump
 ```
 
-`infrastructure/db/init/` はコンテナ初回起動時のみ実行される（`pg-data` ボリュームが空のとき）。
+`infrastructure/db/init/` は本番Composeの `db` にマウントされ、`pg-data` が空の初期化時に実行される。
+上記コマンドはローカルのPostgreSQL（ポート `5432`）を対象としている。
 
 ### DBスキーマ
 
 命名は `m_*`（マスタ）/ `t_*`（トランザクション・蓄積データ）。`init.sql` に入っているのは16テーブルで、
-モンスターバトル系（`m_monster`, `m_monster_skills`, `m_skill`, `m_item`, `m_shop*`, `m_user`,
+モンスターバトル系（`m_monster`, `m_monster_skills`, `m_skill`, `m_item`, `m_shop*`, `m_available_stores`, `m_user`,
 `t_battle_result`, `t_my_item`）、コード値マスタ `m_code`、ギター `t_guitars`、
 バッチ基盤（`m_batch_config`, `t_batch_execution`）。
 `m_monster_origin` / `m_monster_skills_origin` は編集リセット用の初期値。
@@ -208,33 +218,39 @@ dumpからのリストアか手動DDLが必要。`init.sql` を再生成すれ�
 
 ```
 ブラウザ → nginx(80/443)
-             ├ /            → frontend:5173（dev） / ビルド済み静的ファイル（prod）
-             ├ /public/v1/  → public-api:5000
-             └ /api/        → private-api:5000
-                                    ↓
-                            PostgreSQL 17 (service名 db)
+             ├ /               → frontend:5173（dev） / ビルド済み静的ファイル（prod）
+             ├ /public/v1/     → public-api:5000
+             ├ /api/           → private-api:5000
+             └ /hubs/monitor   → private-api:5000（SignalR）
+
+public-api と private-api → 開発はローカルPostgreSQL / 本番は db:5432（PostgreSQL 17）
 ```
 
 prodでは `infrastructure/nginx/Dockerfile.prod` が React を multi-stage build して nginx に載せるため、
-prodのcomposeに frontend サービスは存在しない。HTTPSはnginxで終端し、certbotコンテナが12時間ごとに更新。
+prodのcomposeに frontend サービスは存在しない。HTTPSはnginxで終端する。
+certbotは12時間間隔で証明書の更新を試み、nginxも12時間間隔で設定と証明書を再読み込みする。
+
+監視ワーカーは `/api/monitor/metric` と `/api/monitor/event` にPOSTする。PrivateApiは
+SignalRの `/hubs/monitor` に `ReceiveMetric`（`Metric[]`）と `ReceiveEvent` を配信し、
+フロントの `MonitorPage` は `ReceiveMetric` を購読する。
 
 ### C# 3層 + SQL分離
 
-`Controller → Service → IDatabase(PostgreSQL/Dapper) → sql/*SQL.cs`
+`Controller → Service → IDatabase (PostgreSQL / Dapper)`
 
 - SQL文は各APIプロジェクトの `Sql/` フォルダにある `static class XxxSQL` に文字列として集約。
   検索条件は `CreateConditions()` などでSQL断片を組み立て、値は必ず Dapper の `DynamicParameters` でバインドする。
 - Controller は `new XxxService(configuration)` で直接生成する（Serviceの DI 登録はしていない）。
-- 接続文字列は `CSLib/Lib/ConnectionString.Get()` が決定する。
+- 接続文字列は `backend/CSLib/Database/ConnectionString.cs` の `ConnectionString.Get()` が決定する。
   コンテナ内（`DOTNET_RUNNING_IN_CONTAINER=true`）は `DB_*` 環境変数から組み立て、
-  ローカル実行時は `appsettings.{Environment}.json` の `ConnectionStrings:DefaultConnection` を使う。
-- 一覧系レスポンスは `TotalCount / Page / PageSize / TotalPages / HasPrev / HasNext + 配列` の形に統一
-  （`GuitarsResponse`, `JobsResponse`）。ページ範囲外はエラーではなく空配列。
-- PrivateApi は `PropertyNamingPolicy = null` を設定しており、**JSONのキーはC#のPascalCaseそのまま**。
-  フロントの型定義（`frontend/src/types/`）もPascalCaseで揃える必要がある。
+  ローカル実行時は `IConfiguration` の `ConnectionStrings:DefaultConnection` を使う。
+- ギターと案件の一覧は `TotalCount / Page / PageSize / TotalPages / HasPrev / HasNext + 配列` の形で返す
+  （`GuitarsResponse`, `JobsResponse`）。有効なページ番号で最終ページを超えた場合は空配列を返す。
+- PrivateApiのコントローラーは `PropertyNamingPolicy = null` でC#のプロパティ名を維持する。
+  PublicApiとSignalRのJSONはcamelCase。フロントの型定義は各レスポンスのキーに揃える。
 - 例外は `CSLib/Middleware/ExceptionHandler.cs`（`ExceptionMiddleware`）で一括処理し、
   Discord通知 + Serilogログ + 500レスポンス（`{ message }`）を返す。
-  React StrictModeの二重呼び出し対策として `notifyKey`（時刻時単位+パス+例外種別）で重複通知を抑止している。
+  React StrictModeの二重呼び出し対策として、時刻（時間単位）、パス、例外型、メッセージで重複通知を抑止する。
 - PrivateApi のみ `Startup` クラス構成（`Program.cs` 内）。JWT設定・CORS許可オリジンもここ。
   PublicApi は minimal hosting の `Program.cs`。
 - コード値（属性・状態・対象種別など）は `m_code` テーブル ＋ `CSLib/Const/C*.cs`（`Enumeration<T>` 派生の
@@ -244,13 +260,14 @@ prodのcomposeに frontend サービスは存在しない。HTTPSはnginxで終�
 
 `POST /api/auth/login` → `AuthService.AuthenticateUser` → `Jwt.GenerateJwtToken` でトークン発行し、
 `UserDTO.Token` として返す → フロントが localStorage（`KEYS.TOKEN`）に保存 →
-`apiClient` が全リクエストの `Authorization` ヘッダに**生のトークン（`Bearer ` 接頭辞なし）**を載せる →
+トークンがある場合、`apiClient` が `Authorization` ヘッダに**生のトークン（`Bearer ` 接頭辞なし）**を載せる →
 有効性確認は `POST /api/auth/checkToken` で `Jwt.IsValidToken()` を自前で呼ぶ（`useHooksOfCommon` /
 `useHooksOfIndex` から実行）。
 
-`AddJwtBearer` の設定はしてあるが `[Authorize]` 属性はどこにも付いていないため、
-エンドポイントの保護はフレームワークではなく上記の自前チェックで行っている。
-`[Authorize]` を後から付ける場合、ヘッダが `Bearer ` 形式でないため `apiClient` 側も直す必要がある。
+`AddJwtBearer` は設定済み。`[Authorize]` の付与はなく、`AuthActionFilter` のグローバル登録も
+コメントアウトされている。`checkToken` はフロント側のログイン状態確認で使われており、
+このチェックで他のAPIリクエストの認可が強制されるわけではない。
+`[Authorize]` を導入する場合は、JWT Bearer設定に合わせて `apiClient` 側のヘッダ形式も見直す。
 
 ### Go クローラー（抽象化フレーム + メーカー別実装）
 
@@ -262,18 +279,17 @@ prodのcomposeに frontend サービスは存在しない。HTTPSはnginxで終�
   `Scraper[T]` / `PageProvider` / `ModelParser[T]` を実装、
   `service/guitar.go` の `makersFactory()` または `service/job.go` の `jobBoardFactory()` に登録する。
 - 静的HTMLは colly、JSレンダリングが必要なページは chromedp を使い分ける。判定手順は `_docs/memo.md` の
-  「SPA判定基準」参照。デバッグ時は `service_core.go` の `createChromedpCtxDebug()`（headless=false）に差し替える。
+  「SPA判定基準」参照。chromedpの起動オプションは `service_core.go` の `createChromedpCtx()` にある。
 - 抽出値は `map[string]string` に詰めて受け渡す。キーは `pkg/constants`（`C` エイリアスでimport）の
   定数名（`C.Title`, `C.MinSalaryAtMonth` など）を使い、`BuildModel` がそこからモデルを組む。
   項目を増やすときは constants → model → `repository/sql` の3箇所を揃える。
-- 並列数は `PARALLEL_COUNT_GUITAR` / `PARALLEL_COUNT_JOB`、ログ保持数は `LOGS_KEEP_COUNT` で制御。
-  メーカーごとに `utils.NewLogger` でログファイルを分ける。
-- 案件サイトは商品ページのURLが連番のため、`.env` の `PAGE_ID_FROM_*` 〜 `PAGE_ID_TO_*` で
-  巡回範囲を指定する方式（サイト追加時はこのペアも追加）。
+- 並列数は `PARALLEL_COUNT_GUITAR` / `PARALLEL_COUNT_JOB` で制御する。
+  ギターと案件のログは `utils.InitLogger` でバッチごとに設定し、標準エラー出力とファイルに書き込む。
+- 案件詳細のURLはサイト別の `CollectLinks()` で収集する。取得方法やページ範囲は各サイトの実装を確認する。
 - 各バッチは開始時に `batchLogger` でDBへ開始ログを入れ、`recover()` でpanicを捕まえて
   エラーステータスを記録する。`cmd/batchMonitor` がそのログを見て未実行・異常をDiscord通知する。
 
-### バッチのスケジュール（cronはコンテナ内、`batch/goBatch/cron/*.txt` を bind mount）
+### バッチのスケジュール（コンテナ内のcron）
 
 | バッチ | 時刻 | 内容 |
 | --- | --- | --- |
@@ -283,9 +299,10 @@ prodのcomposeに frontend サービスは存在しない。HTTPSはnginxで終�
 | `batch-monitor` | 09:00 | バッチ実行状況の異常検知 → Discord |
 | `batch-job-crawler` | 10:00 | 案件情報クロール |
 
-cronファイルは**末尾を改行（LF）で終わらせる**こと。CRLFが混ざるとcronが起動しない。
-`entrypoint.sh` が `printenv > /etc/environment` してから cron を前面起動する仕組みのため、
-環境変数はcron行側で `. /etc/environment` して読み込んでいる。
+Goのcron定義は `batch/goBatch/cron/*.txt` をbind mountし、AutoBattleは
+`batch/AutoBattle/crontab.txt` をイメージにコピーする。cronファイルはLFで記述し、末尾も改行で終える。
+Goバッチと本番用AutoBattleの `entrypoint.sh` は `printenv > /etc/environment` を実行してから
+cronを前面起動する。cron行は `. /etc/environment` で環境変数を読み込む。
 
 ### frontend
 
@@ -298,10 +315,11 @@ cronファイルは**末尾を改行（LF）で終わらせる**こと。CRLFが
   localStorage のトークンを `Authorization` ヘッダに自動付与し、非2xxは `ApiError` を投げる。
   受け側は `useApiErrorHandler`（500系は `/ErrorPage` へ遷移）で処理し、
   最上位は `CommonErrorBoundary` で包む。
-- エンドポイントURLは `src/lib/Constants.ts` に集約（`config/env.ts` のbase URLと連結）。色・サイズもここ。
-  API を追加したら Controller / `Constants.ts` / `src/types/` の3点セットで更新する。
-- スタイルは styled-components。インデントは4スペース（`.prettierrc` / `.vscode/settings.json`）。
-- グラフは `@nivo/bar`。案件分析の各グラフは `src/components/JobAnalyzePage/`
+- PrivateApiのエンドポイントURLとSignalRの接続先は `src/lib/Constants.ts` に集約する。色・サイズもここ。
+  ギター画面では `config/env.ts` の公開API用base URLからリクエスト先を組み立てる。
+  フロントから使うAPIを追加したら、Controller、URLの定義箇所、`src/types/` を揃える。
+- スタイルは styled-components。インデントは4スペース（`frontend/.prettierrc`）。
+- グラフは案件分析で `@nivo/bar`、監視画面で `@nivo/line` を使う。案件分析は `src/components/JobAnalyzePage/`
   （`ProjectUsageByFeature` / `WorkPlaceByPrefecture` / `SalaryRangeByFeature`）で、
   対応APIは `/api/projectUsageByFeature/get`・`/api/workPlaceByPrefecture/get`・
   `/api/salaryRangeByFeature/get`（いずれも `JobController`）。
@@ -310,32 +328,36 @@ cronファイルは**末尾を改行（LF）で終わらせる**こと。CRLFが
 
 ## 開発・デプロイフロー
 
-`develop` で作業 → commit → push → GitHubで `develop → main` のPR → merge が**デプロイのトリガー**。
-`.github/workflows/deploy.yml` が VPS へSSHして `./deploy.sh` を実行し、
-`git pull origin main` → `docker compose up --build -d` → 全コンテナのstatus検証（1つでも非runningならexit 1）。
+`develop` で作業 → commit → push → GitHubで `develop → main` のPR → merge が通常の流れ。
+`.github/workflows/deploy.yml` は `main` へのpushまたは手動実行で起動し、VPSへSSHして `./deploy.sh` を実行する。
+スクリプトは `git pull origin main` → DB起動 → サイトマップ生成 →
+`docker compose up --build --detach` の順に実行する。
+起動後に `portfolio-sitemap-generator-1` を除くコンテナの状態を確認し、`running` 以外があれば `exit 1`。
 
 main に直接pushしない。ローカルのgit管理は `C:/repository/portfolio`、動作確認は WSL + Docker で行う。
 
 ## 環境ファイル（すべて .gitignore 対象・コミットしない）
 
-- `.env.dev` / `.env.prod`（ルート）: DB接続、Discord Webhook、クロール対象pageIdの範囲（`PAGE_ID_FROM_*` / `PAGE_ID_TO_*`）、nginxポート
+- `.env.dev` / `.env.prod`（ルート）: DB接続、GoバッチのDiscord Webhook・クローラー設定、本番nginxの公開ポート
 - `frontend/.env.dev` / `.env.prod`: `VITE_PUBLIC_API_BASE_URL` / `VITE_PRIVATE_API_BASE_URL`
 - `backend/*/appsettings*.json`: ローカル実行用の接続文字列、`Jwt:Key`、Discord Webhook
 - `**/Properties/launchSettings*.json`
 
-環境ファイル・`infrastructure/db/init/init.sql`・`*.dump` は追跡されていないため、
-新しい環境では手動配置が必要。
+新しい環境では必要な環境ファイルを配置する。`infrastructure/db/init/init.sql` はGitで追跡している。
+`infrastructure/db/backup/*.dump` は `.gitignore` の対象で、復元に使う場合は別途用意する。
 
 ## Docker + Visual Studio でのデバッグ
 
 VSのF5では起動しない。コンテナが Up の状態で
-「デバッグ → プロセスにアタッチ」→ 接続対象を Docker → `dotnet (KazApi.dll)` を選択 →
+「デバッグ → プロセスにアタッチ」→ 接続対象を Docker → 対象プロジェクトの `dotnet` プロセスを選択 →
 エンジンは「マネージド（Unix 用 .NET Core）」。
+対象DLLは `PublicApi.dll` / `PrivateApi.dll` / `Monitor.dll`。
 
 ## その他
 
 - `_docs/memo.md` に運用手順の一次情報（docker操作、cron、pg_dump、SPA判定など）がまとまっている。
   運用手順を変えたらここも更新する。
 - コード内のコメント・ログメッセージは日本語。C#/Goともに `=` の位置を揃える整形スタイルが多用されている。
-- ログは `backend/*/logs/`（Serilog、日付ローテート）と
-  `batch/goBatch/internal/crawler/logs/<種別>/<サイト名>_<日付>.log`。
+- APIのファイルログは各プロセスの作業ディレクトリの `logs/`（Serilog、日付ローテート）。
+  GoクローラーのファイルログはWindowsでは作業ディレクトリの `logs/<種別>/`、
+  Linuxでは `/app/portfolio/logs/<種別>/`。本番Composeでは `./logs/guitar` と `./logs/job` に保存される。

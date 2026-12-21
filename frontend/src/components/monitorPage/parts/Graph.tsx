@@ -43,7 +43,7 @@ interface GraphProps {
 export const Graph = ({ metricName, unit, children }: GraphProps) => (
     <GraphFrame>
         <GraphHeader>
-            <GraphTitle>{metricName}（{unit}）</GraphTitle>
+            <GraphTitle>{metricName}</GraphTitle>
         </GraphHeader>
         <GraphArea>{children}</GraphArea>
     </GraphFrame>

@@ -13,19 +13,19 @@ const heapSize = (batch: Metric[]): number | null => {
     return bytes === null ? null : bytes / (1024 ** 2);
 };
 
-const HeapSize = ({ recentMetrics }: ArgProps) => {
+const GcHeapSize = ({ recentMetrics }: ArgProps) => {
     const points = recentMetrics.map((batch, index) => ({
         x: String(index + 1),
         y: heapSize(batch),
     }));
-    const data: NivoLineData[] = [{ id: "GC ヒープサイズ（MiB）", data: points }];
+    const data: NivoLineData[] = [{ id: "GC ヒープサイズ", data: points }];
     const hasData = points.some(point => point.y !== null);
     const latest = points.at(-1)?.y ?? null;
 
     return (
         <GraphFrame>
             <GraphHeader>
-                <GraphTitle>GC ヒープサイズ（MB）</GraphTitle>
+                <GraphTitle>GC ヒープサイズ</GraphTitle>
                 <span>{latest === null ? "—" : `${latest.toFixed(1)} MB`}</span>
             </GraphHeader>
             {hasData ? (
@@ -42,4 +42,4 @@ const HeapSize = ({ recentMetrics }: ArgProps) => {
     );
 };
 
-export default HeapSize;
+export default GcHeapSize;

@@ -20,7 +20,7 @@ const CacheHitRate = ({ recentMetrics }: ArgProps) => {
     return (
         <GraphFrame>
             <GraphHeader>
-                <GraphTitle>キャッシュヒット率（%）</GraphTitle>
+                <GraphTitle>キャッシュヒット率</GraphTitle>
                 <span>{latest === null ? "—" : `${latest.toFixed(1)} %`}</span>
             </GraphHeader>
             {hasData ? (

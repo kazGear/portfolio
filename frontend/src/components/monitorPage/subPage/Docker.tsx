@@ -1,18 +1,13 @@
 import styled from "styled-components";
 import type { Metric } from "../../../types/Monitor";
 import DockerUsage, { getDockerCpuScaleMax } from "../graph/DockerUsage";
-import { GraphArea } from "../parts/Graph";
+import { GraphArea, GraphTitle } from "../parts/Graph";
 import { SectionStack } from "../parts/Summary";
 
 const containers = ["public-api", "private-api", "nginx", "monitor"];
 
 const ContainerSection = styled.section`
     min-width: 0;
-`;
-
-const ContainerTitle = styled.h2`
-    margin: 0 0 8px;
-    font-size: 1rem;
 `;
 
 const GraphRow = styled.div`
@@ -36,7 +31,7 @@ const Docker = ({ recentMetrics }: ArgProps) => {
         <SectionStack>
             {containers.map(container => (
                 <ContainerSection key={container} aria-label={container}>
-                    <ContainerTitle>{container}</ContainerTitle>
+                    <GraphTitle>{container}</GraphTitle>
                     <GraphRow>
                         <DockerUsage
                             recentMetrics={recentMetrics}

@@ -4,7 +4,6 @@ using PrivateApi.Common;
 using PrivateApi.Common._Filter;
 using PrivateApi.Domain.DTO;
 using PrivateApi.Service;
-using CSLib.Database;
 using PrivateApi.Sql;
 using System.Transactions;
 

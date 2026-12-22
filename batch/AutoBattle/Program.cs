@@ -8,7 +8,6 @@ using PrivateApi.Domain._Monster;
 using PrivateApi.Domain._Monster._State;
 using PrivateApi.Domain.DTO;
 using PrivateApi.Service;
-using CSLib.Database;
 using System.Text;
 
 Console.WriteLine("Auto battle start...");

@@ -111,6 +111,9 @@ public class Startup
 
         // リアルタイム配信
         services.AddSignalR();
+
+        // DI
+        //services.AddScoped<IRandoms, Randoms>();
     }
 
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ILogger<Startup> logger)

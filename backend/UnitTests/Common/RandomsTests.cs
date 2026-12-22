@@ -13,7 +13,7 @@ namespace UnitTests.Common
         {
             for (int i = 0; i < SampleCount; i++)
             {
-                int actual = _randoms.RandomInt(1, 10);
+                int actual = _randoms.Int(1, 10);
 
                 Assert.InRange(actual, 1, 9);
             }
@@ -24,7 +24,7 @@ namespace UnitTests.Common
         {
             for (int i = 0; i < SampleCount; i++)
             {
-                int actual = _randoms.RandomInt(-10, -1);
+                int actual = _randoms.Int(-10, -1);
 
                 Assert.InRange(actual, -10, -2);
             }
@@ -35,7 +35,7 @@ namespace UnitTests.Common
         {
             for (int i = 0; i < SampleCount; i++)
             {
-                int actual = _randoms.RandomInt(-10, 10);
+                int actual = _randoms.Int(-10, 10);
 
                 Assert.InRange(actual, -10, 9);
             }
@@ -44,7 +44,7 @@ namespace UnitTests.Common
         [Fact(DisplayName = "RandomInt：上限と下限の差が1の場合、下限値が返ること")]
         public void UT0004()
         {
-            int actual = _randoms.RandomInt(5, 6);
+            int actual = _randoms.Int(5, 6);
 
             Assert.Equal(5, actual);
         }
@@ -52,7 +52,7 @@ namespace UnitTests.Common
         [Fact(DisplayName = "RandomInt：上限と下限が同じ場合、指定値が返ること")]
         public void UT0005()
         {
-            int actual = _randoms.RandomInt(5, 5);
+            int actual = _randoms.Int(5, 5);
 
             Assert.Equal(5, actual);
         }
@@ -60,7 +60,7 @@ namespace UnitTests.Common
         [Fact(DisplayName = "RandomInt：上限が下限を下回る場合、例外が発生すること")]
         public void UT0006()
         {
-            Assert.Throws<ArgumentOutOfRangeException>(() => _randoms.RandomInt(10, 1));
+            Assert.Throws<ArgumentOutOfRangeException>(() => _randoms.Int(10, 1));
         }
 
         [Fact(DisplayName = "RandomDouble：指定範囲内の小数が返り、上限値を含まないこと")]
@@ -68,7 +68,7 @@ namespace UnitTests.Common
         {
             for (int i = 0; i < SampleCount; i++)
             {
-                double actual = _randoms.RandomDouble(1.25, 5.75);
+                double actual = _randoms.Double(1.25, 5.75);
 
                 Assert.InRange(actual, 1.25, 5.75);
                 Assert.True(actual < 5.75);
@@ -80,7 +80,7 @@ namespace UnitTests.Common
         {
             for (int i = 0; i < SampleCount; i++)
             {
-                double actual = _randoms.RandomDouble(-5.75, -1.25);
+                double actual = _randoms.Double(-5.75, -1.25);
 
                 Assert.InRange(actual, -5.75, -1.25);
                 Assert.True(actual < -1.25);
@@ -92,7 +92,7 @@ namespace UnitTests.Common
         {
             for (int i = 0; i < SampleCount; i++)
             {
-                double actual = _randoms.RandomDouble(-5.5, 5.5);
+                double actual = _randoms.Double(-5.5, 5.5);
 
                 Assert.InRange(actual, -5.5, 5.5);
                 Assert.True(actual < 5.5);
@@ -102,7 +102,7 @@ namespace UnitTests.Common
         [Fact(DisplayName = "RandomDouble：上限と下限が同じ場合、指定値が返ること")]
         public void UT0010()
         {
-            double actual = _randoms.RandomDouble(2.5, 2.5);
+            double actual = _randoms.Double(2.5, 2.5);
 
             Assert.Equal(2.5, actual);
         }
@@ -112,7 +112,7 @@ namespace UnitTests.Common
         {
             for (int i = 0; i < SampleCount; i++)
             {
-                int actual = _randoms.RandomChangeInt(100, 0.2);
+                int actual = _randoms.ChangeInt(100, 0.2);
 
                 Assert.InRange(actual, 80, 120);
             }
@@ -121,7 +121,7 @@ namespace UnitTests.Common
         [Fact(DisplayName = "RandomChangeInt：変動率が0の場合、対象値が変化しないこと")]
         public void UT0012()
         {
-            int actual = _randoms.RandomChangeInt(100, 0.0);
+            int actual = _randoms.ChangeInt(100, 0.0);
 
             Assert.Equal(100, actual);
         }
@@ -131,7 +131,7 @@ namespace UnitTests.Common
         {
             for (int i = 0; i < SampleCount; i++)
             {
-                int actual = _randoms.RandomChangeInt(100, 1.0);
+                int actual = _randoms.ChangeInt(100, 1.0);
 
                 Assert.InRange(actual, 0, 200);
             }
@@ -140,7 +140,7 @@ namespace UnitTests.Common
         [Fact(DisplayName = "RandomChangeInt：変動対象値が0の場合、0が返ること")]
         public void UT0014()
         {
-            int actual = _randoms.RandomChangeInt(0, 0.2);
+            int actual = _randoms.ChangeInt(0, 0.2);
 
             Assert.Equal(0, actual);
         }
@@ -150,7 +150,7 @@ namespace UnitTests.Common
         {
             for (int i = 0; i < SampleCount; i++)
             {
-                int actual = _randoms.RandomChangeInt(-100, 0.2);
+                int actual = _randoms.ChangeInt(-100, 0.2);
 
                 Assert.InRange(actual, -120, -80);
             }
@@ -161,7 +161,7 @@ namespace UnitTests.Common
         {
             for (int i = 0; i < SampleCount; i++)
             {
-                int actual = _randoms.RandomChangeInt(1, 0.5);
+                int actual = _randoms.ChangeInt(1, 0.5);
 
                 Assert.Equal(1, actual);
             }
@@ -170,32 +170,32 @@ namespace UnitTests.Common
         [Fact(DisplayName = "RandomChangeInt：変動率が負数の場合、例外が発生すること")]
         public void UT0017()
         {
-            Assert.ThrowsAny<ArgumentException>(() => _randoms.RandomChangeInt(100, -0.1));
+            Assert.ThrowsAny<ArgumentException>(() => _randoms.ChangeInt(100, -0.1));
         }
 
         [Fact(DisplayName = "RandomChangeInt：変動率が1をわずかに超える場合、例外が発生すること")]
         public void UT0018()
         {
-            Assert.ThrowsAny<ArgumentException>(() => _randoms.RandomChangeInt(100, 1.005));
+            Assert.ThrowsAny<ArgumentException>(() => _randoms.ChangeInt(100, 1.005));
         }
 
         [Fact(DisplayName = "RandomChangeInt：変動率が1.01の場合、例外が発生すること")]
         public void UT0019()
         {
-            Assert.ThrowsAny<ArgumentException>(() => _randoms.RandomChangeInt(100, 1.01));
+            Assert.ThrowsAny<ArgumentException>(() => _randoms.ChangeInt(100, 1.01));
         }
 
         [Fact(DisplayName = "RandomChangeInt：変動率がNaNの場合、例外が発生すること")]
         public void UT0020()
         {
-            Assert.ThrowsAny<ArgumentException>(() => _randoms.RandomChangeInt(100, double.NaN));
+            Assert.ThrowsAny<ArgumentException>(() => _randoms.ChangeInt(100, double.NaN));
         }
 
         [Fact(DisplayName = "RandomChangeInt：変動率が正の無限大の場合、例外が発生すること")]
         public void UT0021()
         {
             Assert.ThrowsAny<ArgumentException>(() =>
-                _randoms.RandomChangeInt(100, double.PositiveInfinity));
+                _randoms.ChangeInt(100, double.PositiveInfinity));
         }
     }
 }

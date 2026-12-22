@@ -55,7 +55,7 @@ namespace PrivateApi.Domain._Monster._Skill
         /// </summary>
         public void PowerDown()
         {
-            double allAttackDamage = Attack * new Randoms().RandomDouble(
+            double allAttackDamage = Attack * new Randoms().Double(
                 CSysRate.ALL_ATTACK_ADJUST_MIN.Value,
                 CSysRate.ALL_ATTACK_ADJUST_MAX.Value
                 );
@@ -101,7 +101,7 @@ namespace PrivateApi.Domain._Monster._Skill
         /// </summary>
         public int CriticalDamage(ISkill skill, int damage, ILog<BattleMetaData> logger)
         {
-            double randomVal = new Randoms().RandomDouble(0.0, 1.0);
+            double randomVal = new Randoms().Double(0.0, 1.0);
             bool isCritical = randomVal <= skill.Critical;
 
             if (isCritical)
@@ -119,7 +119,7 @@ namespace PrivateApi.Domain._Monster._Skill
         public bool IsHitSkill(ISkill skill, IMonster enemy)
         {
             bool result = false;
-            double randVal = new Randoms().RandomDouble(0.0, 1.0);
+            double randVal = new Randoms().Double(0.0, 1.0);
 
             if (randVal <= (skill.HitRate - enemy.Dodge)) result = true;
 

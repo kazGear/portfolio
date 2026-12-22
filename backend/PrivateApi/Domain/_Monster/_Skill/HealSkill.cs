@@ -21,7 +21,7 @@ namespace PrivateApi.Domain._Monster._Skill
             IMonster me,
             ILog<BattleMetaData> logger)
         {
-            int healPoint = new Randoms().RandomChangeInt(
+            int healPoint = new Randoms().ChangeInt(
                 (Attack + me.Attack), CSysRate.MAGIC_SKILL_DAMAGE.Value
                 );
 

@@ -1,4 +1,5 @@
-﻿using PrivateApi.Domain._Monster;
+﻿using PrivateApi.Domain._GameSystem;
+using PrivateApi.Domain._Monster;
 using PrivateApi.Domain._Monster._Skill;
 using PrivateApi.Domain._Monster._State;
 using PrivateApi.Domain.DTO;
@@ -10,12 +11,14 @@ namespace PrivateApi.Domain._Factory
     /// </summary>
     public class MonsterFactory
     {
+        private readonly BattleSystem _battleSystem;
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public MonsterFactory()
+        public MonsterFactory(BattleSystem battleSystem)
         {
-
+            _battleSystem = battleSystem;
         }
  
         /// <summary>
@@ -58,7 +61,7 @@ namespace PrivateApi.Domain._Factory
             IEnumerable<MonsterDTO> monsters,
             IEnumerable<CodeDTO> codes)
         {
-            SkillFactory skillFactory = new SkillFactory(codes);
+            SkillFactory skillFactory = new SkillFactory(codes, _battleSystem);
             StateFactory stateFactory = new StateFactory(codes);
 
             // バトルモンスター構築
@@ -74,7 +77,7 @@ namespace PrivateApi.Domain._Factory
                     status.Add(stateFactory.Create(state.StateType, state));
                 }
                 // スキル、ステータスを設定
-                IMonster battleMonster = new Monster(m, skills, status);
+                IMonster battleMonster = new Monster(m, skills, status, _battleSystem);
                 battleMonsters.Add(battleMonster);
             }
             return battleMonsters;

@@ -10,20 +10,25 @@ namespace PrivateApi.Domain._Monster._Skill
     /// </summary>
     public class DeadSkill : ISkill
     {
+        private readonly BattleSystem _battleSystem;
+
         private static readonly int DEAD_DAMAGE = 999;
 
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public DeadSkill(SkillDTO dto)
-                  : base(dto) { }
+        public DeadSkill(SkillDTO dto, BattleSystem battleSystem)
+            : base(dto)
+        {
+            _battleSystem = battleSystem;
+        }
 
         public override void Use(
             IEnumerable<IMonster> monsters,
             IMonster me,
             ILog<BattleMetaData> logger)
         {
-            IMonster enemy = BattleSystem.SelectOneEnemy(monsters);
+            IMonster enemy = _battleSystem.SelectOneEnemy(monsters);
 
             // 即死確立
             double rate = 1.0 - enemy.Hp / (double)enemy.MaxHp;

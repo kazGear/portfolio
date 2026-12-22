@@ -1,8 +1,11 @@
+using CSLib.Lib;
 using CSLib.Logging;
 using CSLib.Middleware;
 using CSLib.Notify;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using PrivateApi.Domain._Factory;
+using PrivateApi.Domain._GameSystem;
 using PrivateApi.Hubs;
 using Serilog;
 
@@ -113,7 +116,9 @@ public class Startup
         services.AddSignalR();
 
         // DI
-        //services.AddScoped<IRandoms, Randoms>();
+        services.AddScoped<IRandoms, Randoms>();
+        services.AddScoped<BattleSystem>();
+        services.AddScoped<MonsterFactory>();
     }
 
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ILogger<Startup> logger)

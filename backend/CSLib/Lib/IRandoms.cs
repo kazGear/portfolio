@@ -2,12 +2,12 @@
 {
     public interface IRandoms
     {
-        public int Int(int minValue, int maxValue);
+        public int RandomInt(int minValue, int maxValue);
 
-        public double Double(double minValue, double maxValue);
+        public double RandomDouble(double minValue, double maxValue);
 
-        public int ChangeInt(int target, double rate);
+        public int RandomChangeInt(int target, double rate);
 
-        public bool Bool();
+        public bool RandomBool();
     }
 }

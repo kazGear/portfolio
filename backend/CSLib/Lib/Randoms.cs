@@ -3,7 +3,7 @@
     /// <summary>
     /// 乱数ユーティリティ
     /// </summary>
-    public class Randoms
+    public class Randoms : IRandoms
     {
         private readonly System.Random _random;
 

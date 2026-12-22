@@ -20,12 +20,17 @@ namespace PrivateApi.Controller
         private readonly ILog<BattleMetaData> _logger;
         private readonly BattleService _service;
         private readonly MonsterFactory _monsterFactory;
+        private readonly BattleSystem _battleSystem;
 
-        public BattleController(IConfiguration configuration)
+        public BattleController(
+            IConfiguration configuration,
+            MonsterFactory monsterFactory,
+            BattleSystem battleSystem)
         {
             _logger = new BattleLogger();
             _service = new BattleService(configuration);
-            _monsterFactory = new MonsterFactory();
+            _monsterFactory = monsterFactory;
+            _battleSystem = battleSystem;
         }
 
         /// <summary>
@@ -57,7 +62,7 @@ namespace PrivateApi.Controller
 
             // 参加モンスター（ランダム）
             IEnumerable<MonsterDTO> battleMonsters =
-                BattleSystem.MonsterSelector(monstersDTO, int.Parse(req.selectMonstersCount));
+                _battleSystem.MonsterSelector(monstersDTO, int.Parse(req.selectMonstersCount));
 
             // 賭けレート算出
             BattleSystem.CalcBetRate(battleMonsters);
@@ -121,7 +126,7 @@ namespace PrivateApi.Controller
                 throw new Exception("チーム決めが完了していません。");
             }
             // 行動順決め
-            IEnumerable<IMonster> orderedMonsters = BattleSystem.ActionOrder(battleMonsters);
+            IEnumerable<IMonster> orderedMonsters = _battleSystem.ActionOrder(battleMonsters);
 
             // モンスターの行動
             foreach (IMonster me in orderedMonsters)

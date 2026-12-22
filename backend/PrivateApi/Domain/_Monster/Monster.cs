@@ -1,6 +1,7 @@
 ﻿using CSLib.Const;
 using CSLib.Lib;
 using PrivateApi.Common._Log;
+using PrivateApi.Domain._GameSystem;
 using PrivateApi.Domain._Monster._Skill;
 using PrivateApi.Domain._Monster._State;
 using PrivateApi.Domain.DTO;
@@ -17,8 +18,12 @@ namespace PrivateApi.Domain._Monster
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public Monster(MonsterDTO dto, IEnumerable<ISkill> skills, IEnumerable<IState> status)
-                : base(dto, skills, status) { }
+        public Monster(
+            MonsterDTO dto,
+            IEnumerable<ISkill> skills,
+            IEnumerable<IState> status,
+            BattleSystem battleSystem)
+                : base(dto, skills, status, battleSystem) { }
 
 
         public override ISkill SelectSkill()

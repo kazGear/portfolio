@@ -9,18 +9,23 @@ namespace PrivateApi.Domain._Monster._Skill
     /// </summary>
     public class RateDamageSkill : ISkill
     {
+        private readonly BattleSystem _battleSystem;
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public RateDamageSkill(SkillDTO dto)
-                        : base(dto) { }
+        public RateDamageSkill(SkillDTO dto, BattleSystem battleSystem)
+            : base(dto)
+        {
+            _battleSystem = battleSystem;
+        }
 
         public override void Use(
             IEnumerable<IMonster> monsters,
             IMonster me,
             ILog<BattleMetaData> logger)
         {
-            IMonster enemy = BattleSystem.SelectOneEnemy(monsters);
+            IMonster enemy = _battleSystem.SelectOneEnemy(monsters);
 
             // 現HPの割合ダメージ
             double damage = enemy.Hp * (Attack / 100.0);

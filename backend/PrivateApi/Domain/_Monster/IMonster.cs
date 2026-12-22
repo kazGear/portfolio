@@ -14,6 +14,7 @@ namespace PrivateApi.Domain._Monster
     {
         protected ISet<IState> _status = new HashSet<IState>();
         protected IList<ISkill> _skills = new List<ISkill>();
+        private readonly BattleSystem _battleSystem;
 
         public string MonsterId { get; protected set; }
         public string MonsterName { get; protected set; }
@@ -32,8 +33,14 @@ namespace PrivateApi.Domain._Monster
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public IMonster(MonsterDTO dto, IEnumerable<ISkill> skills, IEnumerable<IState> status)
+        public IMonster(
+            MonsterDTO dto,
+            IEnumerable<ISkill> skills,
+            IEnumerable<IState> status,
+            BattleSystem battleSystem)
         {
+            _battleSystem = battleSystem;
+
             MonsterId = dto.MonsterId;
             MonsterName = dto.MonsterName;
             MonsterType = dto.MonsterType;
@@ -177,7 +184,7 @@ namespace PrivateApi.Domain._Monster
 
             foreach (IState state in currentStatus)
             {
-                if (BattleSystem.StateIsDisabled(state) && state.Activate)
+                if (_battleSystem.StateIsDisabled(state) && state.Activate)
                 {
                     // ステータス解除
                     state.DisabledLogging(this, logger);

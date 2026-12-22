@@ -11,11 +11,16 @@ namespace PrivateApi.Domain._Monster._Skill
     /// </summary>
     public class DamageSkill : ISkill
     {
+        private readonly BattleSystem _battleSystem;
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public DamageSkill(SkillDTO dto)
-                    : base(dto) { }
+        public DamageSkill(SkillDTO dto, BattleSystem battleSystem)
+            : base(dto)
+        {
+            _battleSystem = battleSystem;
+        }
 
         public override void Use(IEnumerable<IMonster> monsters, IMonster me, ILog<BattleMetaData> logger)
         {
@@ -23,7 +28,7 @@ namespace PrivateApi.Domain._Monster._Skill
 
             if (target == CTarget.ENEMY_RANDOM.Value) // 単体攻撃
             {
-                IMonster enemy = BattleSystem.SelectOneEnemy(monsters);
+                IMonster enemy = _battleSystem.SelectOneEnemy(monsters);
                 AttackEnemy(enemy, me, logger);
             }
             else if (target == CTarget.ENEMY_ALL.Value) // 全体攻撃

@@ -35,8 +35,9 @@ BatchConfigDTO _batchConfig = await _batchLogger.InsertStartLog(batchName);
 // services
 IDatabase _posgre              = new PostgreSQL(ConnectionString.Get(configuration));
 BattleService _service         = new BattleService(configuration);
-MonsterFactory _monsterFactory = new MonsterFactory();
-Randoms _random                = new Randoms();
+IRandoms _random               = new Randoms();
+BattleSystem _battleSystem     = new BattleSystem(_random);
+MonsterFactory _monsterFactory = new MonsterFactory(_battleSystem);
 ILog<BattleMetaData> _logger   = new BattleLogger();
 
 int battleTimes = 10; // 戦闘回数
@@ -62,7 +63,7 @@ for (int i = 0; i < battleTimes; i++)
 
         // 参加モンスター（モンスター数はランダム）
         IEnumerable<MonsterDTO> battleMonstersDTO
-            = BattleSystem.MonsterSelector(monstersDTO, _random.RandomInt(2, 7));
+            = _battleSystem.MonsterSelector(monstersDTO, _random.RandomInt(2, 7));
 
         // 戦闘用モンスターを構築
         IEnumerable<CodeDTO> stateCodeFromDB = await _service.SelectStateCode();
@@ -85,7 +86,7 @@ for (int i = 0; i < battleTimes; i++)
         do
         {
             // 行動順決め
-            IEnumerable<IMonster> orderedMonsters = BattleSystem.ActionOrder(battleMonsters);
+            IEnumerable<IMonster> orderedMonsters = _battleSystem.ActionOrder(battleMonsters);
 
             // モンスタ達のーの行動
             foreach (IMonster me in orderedMonsters)
@@ -105,7 +106,7 @@ for (int i = 0; i < battleTimes; i++)
                 ISet<IState> changedStatus = new HashSet<IState>();
                 foreach (IState state in currentStatus)
                 {
-                    if (!BattleSystem.StateIsDisabled(state))
+                    if (!_battleSystem.StateIsDisabled(state))
                         changedStatus.Add(state);
                     else
                         state.DisabledLogging(me, _logger);

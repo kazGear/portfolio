@@ -238,3 +238,7 @@ claude
 /init 自動生成
 
 CLAUDE.md で Claude に記憶させる。一度書いておけば、以降は何も説明しなくていい。
+
+# 自動テスト
+
+dotnet test ./UnitTests.csproj

@@ -44,7 +44,8 @@
         /// </summary>
         public int RandomChangeInt(int target, double rate)
         {
-            if (rate >= 1.01) throw new ArgumentException("比率は1.0以下の数値で表現してください。");
+            if (rate < 0.0 || rate > 1.0 || rate is double.NaN)
+                throw new ArgumentException("比率は 0.0 以上 1.0 以下の数値で表現してください。");
 
             double impactFromRate = target * RandomDouble(0, rate);
             bool randBool = RandomBool();

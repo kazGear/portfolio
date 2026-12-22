@@ -149,8 +149,8 @@ for (int i = 0; i < battleTimes; i++)
         // 間隔を空け再選（最終回は待たない）
         if (i < battleTimes - 1)
         {
-            // 再戦待ち...(5秒)");
-            await Task.Delay(5000);
+            // 再戦待ち...");
+            await Task.Delay(1000);
         }
     }
     catch (Exception e)

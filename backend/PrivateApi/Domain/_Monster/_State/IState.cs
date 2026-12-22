@@ -1,4 +1,5 @@
-﻿using PrivateApi.Common._Log;
+﻿using CSLib.Lib;
+using PrivateApi.Common._Log;
 using PrivateApi.Domain.DTO;
 
 namespace PrivateApi.Domain._Monster._State
@@ -9,6 +10,7 @@ namespace PrivateApi.Domain._Monster._State
     public abstract class IState
     {
         protected readonly bool _disabledState = true;
+        protected IRandoms _randoms;
 
         public string Name { get; protected set; }
         public string ShortName { get; protected set; }
@@ -24,8 +26,11 @@ namespace PrivateApi.Domain._Monster._State
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public IState(string name, string shortName, int stateType, double cancelRate)
+        public IState(
+            string name, string shortName, int stateType, double cancelRate, IRandoms randoms)
         {
+            _randoms = randoms;
+
             Name = name;
             ShortName = shortName;
             StateType = stateType;
@@ -35,8 +40,10 @@ namespace PrivateApi.Domain._Monster._State
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public IState(StateDTO dto)
+        public IState(StateDTO dto, IRandoms randoms)
         {
+            _randoms = randoms;
+
             Name = dto.Name;
             ShortName = dto.ShortName;
             StateType = dto.StateType;

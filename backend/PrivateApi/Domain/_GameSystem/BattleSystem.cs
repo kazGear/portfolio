@@ -24,7 +24,7 @@ namespace PrivateApi.Domain._GameSystem
         {
             IEnumerable<IMonster> enemies = monsters.Where(e => e.Hp > 0);
 
-            int enemyIndex = _randoms.RandomInt(0, enemies.Count());
+            int enemyIndex = _randoms.Int(0, enemies.Count());
             return enemies.ElementAt(enemyIndex);
         }
 
@@ -41,12 +41,12 @@ namespace PrivateApi.Domain._GameSystem
             // 必要数のモンスタを用意
             for (int i = 0; i < needAmount; i++)
             {
-                int monsterId = _randoms.RandomInt(0, monsters.Count());
+                int monsterId = _randoms.Int(0, monsters.Count());
 
                 // 同じモンスターは選べない
                 while (usedMonsterId.Contains(monsterId))
                     // ランダムに選出
-                    monsterId = _randoms.RandomInt(0, monsters.Count());
+                    monsterId = _randoms.Int(0, monsters.Count());
 
                 usedMonsterId.Add(monsterId);
 
@@ -65,7 +65,7 @@ namespace PrivateApi.Domain._GameSystem
             IList<IMonster> result =
                 monsters.Where(e => e.Hp > 0)
                         .OrderByDescending(
-                            e => _randoms.RandomChangeInt(e.Speed, 0.4))
+                            e => _randoms.ChangeInt(e.Speed, 0.4))
                         .ToList();
 
             return result;
@@ -77,7 +77,7 @@ namespace PrivateApi.Domain._GameSystem
         public bool StateIsDisabled(IState state)
         {
             bool result = false;
-            double randomNumber = _randoms.RandomDouble(0.0, 1.0);
+            double randomNumber = _randoms.Double(0.0, 1.0);
 
             if (randomNumber < state.CancelRate) result = true;
             return result;

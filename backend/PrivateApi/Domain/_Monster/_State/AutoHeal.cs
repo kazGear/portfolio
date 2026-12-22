@@ -16,16 +16,18 @@ namespace PrivateApi.Domain._Monster._State
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public AutoHeal(StateDTO dto) : base(dto) { }
- 
+        public AutoHeal(StateDTO dto, IRandoms randoms) : base(dto, randoms) { }
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public AutoHeal(string name, string shortName, int stateType, double cancelRate)
-                 : base(name, shortName, stateType, cancelRate) { }
+        public AutoHeal(
+            string name, string shortName, int stateType, double cancelRate, IRandoms randoms)
+            : base(name, shortName, stateType, cancelRate, randoms) { }
 
         public override IState DeepCopy()
-            => new AutoHeal(base.Name, base.ShortName, base.StateType, base.CancelRate);
+            => new AutoHeal(
+                base.Name, base.ShortName, base.StateType, base.CancelRate, base._randoms);
 
         public override void DisabledLogging(IMonster me, ILog<BattleMetaData> logger)
         {
@@ -43,7 +45,7 @@ namespace PrivateApi.Domain._Monster._State
         public override void Impact(IMonster me, ILog<BattleMetaData> logger)
         {
             int healPoint1 = (int)(me.MaxHp * HEAL_RATE);
-            int healPoint2 = new Randoms().ChangeInt(healPoint1, ADJUST_RATE);
+            int healPoint2 = base._randoms.ChangeInt(healPoint1, ADJUST_RATE);
             int healLimit = me.MaxHp - me.Hp;
             int healPointFix = healPoint2 >= healLimit ? healLimit : healPoint2;
 

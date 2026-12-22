@@ -1,4 +1,5 @@
-﻿using PrivateApi.Common._Log;
+﻿using CSLib.Lib;
+using PrivateApi.Common._Log;
 using PrivateApi.Domain._GameSystem;
 using PrivateApi.Domain.DTO;
 
@@ -14,8 +15,8 @@ namespace PrivateApi.Domain._Monster._Skill
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public RateDamageSkill(SkillDTO dto, BattleSystem battleSystem)
-            : base(dto)
+        public RateDamageSkill(SkillDTO dto, BattleSystem battleSystem, IRandoms randoms)
+            : base(dto, randoms)
         {
             _battleSystem = battleSystem;
         }

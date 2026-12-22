@@ -37,7 +37,7 @@ IDatabase _posgre              = new PostgreSQL(ConnectionString.Get(configurati
 BattleService _service         = new BattleService(configuration);
 IRandoms _random               = new Randoms();
 BattleSystem _battleSystem     = new BattleSystem(_random);
-MonsterFactory _monsterFactory = new MonsterFactory(_battleSystem);
+MonsterFactory _monsterFactory = new MonsterFactory(_battleSystem, _random);
 ILog<BattleMetaData> _logger   = new BattleLogger();
 
 int battleTimes = 10; // 戦闘回数
@@ -63,7 +63,7 @@ for (int i = 0; i < battleTimes; i++)
 
         // 参加モンスター（モンスター数はランダム）
         IEnumerable<MonsterDTO> battleMonstersDTO
-            = _battleSystem.MonsterSelector(monstersDTO, _random.RandomInt(2, 7));
+            = _battleSystem.MonsterSelector(monstersDTO, _random.Int(2, 7));
 
         // 戦闘用モンスターを構築
         IEnumerable<CodeDTO> stateCodeFromDB = await _service.SelectStateCode();

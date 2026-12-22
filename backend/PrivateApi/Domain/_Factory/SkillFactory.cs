@@ -1,4 +1,5 @@
 ﻿using CSLib.Const;
+using CSLib.Lib;
 using PrivateApi.Domain._GameSystem;
 using PrivateApi.Domain._Monster._Skill;
 using PrivateApi.Domain.DTO;
@@ -13,15 +14,20 @@ namespace PrivateApi.Domain._Factory
         private IList<ISkill> _skills = [];
         private StateFactory _stateFactory;
         private readonly BattleSystem _battleSystem;
+        private readonly IRandoms _randoms;
     
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public SkillFactory(IEnumerable<CodeDTO> codeEntities, BattleSystem battleSystem)
+        public SkillFactory(
+            IEnumerable<CodeDTO> codeEntities,
+            BattleSystem battleSystem,
+            IRandoms randoms)
         {
             _skills = new List<ISkill>();
-            _stateFactory = new StateFactory(codeEntities);
+            _stateFactory = new StateFactory(codeEntities, randoms);
             _battleSystem = battleSystem;
+            _randoms = randoms;
         }
         /// <summary>
         /// スキルを生成
@@ -76,7 +82,7 @@ namespace PrivateApi.Domain._Factory
         /// </summary>
         private void CreateDamageSkill(SkillDTO skill)
         {
-            ISkill result = new DamageSkill(skill, _battleSystem); // TODO エフェクト画像のファイルパス
+            ISkill result = new DamageSkill(skill, _battleSystem, _randoms); // TODO エフェクト画像のファイルパス
             _skills.Add(result);
         }
         /// <summary>
@@ -85,7 +91,7 @@ namespace PrivateApi.Domain._Factory
         private void CreateStateSkill(SkillDTO skill)
         {
             ISkill result = new StateSkill(
-                skill, _stateFactory.Create(skill.StateType), _battleSystem);
+                skill, _stateFactory.Create(skill.StateType), _battleSystem, _randoms);
             // TODO エフェクト画像のファイルパス
             _skills.Add(result);
         }
@@ -94,7 +100,7 @@ namespace PrivateApi.Domain._Factory
         /// </summary>
         private void CreateHealSkill(SkillDTO skill)
         {
-            ISkill result = new HealSkill(skill); // TODO エフェクト画像のファイルパス
+            ISkill result = new HealSkill(skill, _randoms); // TODO エフェクト画像のファイルパス
             _skills.Add(result);
         }
         /// <summary>
@@ -102,7 +108,7 @@ namespace PrivateApi.Domain._Factory
         /// </summary>
         private void CreateNotMoveSkill(SkillDTO skill)
         {
-            ISkill result = new NoMoveSkill(skill); // TODO エフェクト画像のファイルパス
+            ISkill result = new NoMoveSkill(skill, _randoms); // TODO エフェクト画像のファイルパス
             _skills.Add(result);
         }
         /// <summary>
@@ -110,7 +116,7 @@ namespace PrivateApi.Domain._Factory
         /// </summary>
         private void CreateRateAttackSkill(SkillDTO skill)
         {
-            ISkill result = new RateDamageSkill(skill, _battleSystem); // TODO エフェクト画像のファイルパス
+            ISkill result = new RateDamageSkill(skill, _battleSystem, _randoms); // TODO エフェクト画像のファイルパス
             _skills.Add(result);
         }
         /// <summary>
@@ -118,7 +124,7 @@ namespace PrivateApi.Domain._Factory
         /// </summary>
         private void CreateDeadSkill(SkillDTO skill)
         {
-            ISkill result = new DeadSkill(skill, _battleSystem); // TODO エフェクト画像のファイルパス
+            ISkill result = new DeadSkill(skill, _battleSystem, _randoms); // TODO エフェクト画像のファイルパス
             _skills.Add(result);
         }
     }

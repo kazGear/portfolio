@@ -1,4 +1,5 @@
 ﻿using CSLib.Const;
+using CSLib.Lib;
 using PrivateApi.Common._Log;
 using PrivateApi.Domain._GameSystem;
 using PrivateApi.Domain._Monster._State;
@@ -20,8 +21,12 @@ namespace PrivateApi.Domain._Monster._Skill
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public StateSkill(SkillDTO dto, IState state, BattleSystem battleSystem)
-                   : base(dto)
+        public StateSkill(
+            SkillDTO dto,
+            IState state,
+            BattleSystem battleSystem,
+            IRandoms randoms)
+                   : base(dto, randoms)
         {
             _state = state;
             _battleSystem = battleSystem;

@@ -13,15 +13,15 @@ namespace PrivateApi.Domain._Monster._Skill
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public HealSkill(SkillDTO dto)
-                  : base(dto) { }
+        public HealSkill(SkillDTO dto, IRandoms randoms)
+                  : base(dto, randoms) { }
 
         public override void Use(
             IEnumerable<IMonster> monsters,
             IMonster me,
             ILog<BattleMetaData> logger)
         {
-            int healPoint = new Randoms().ChangeInt(
+            int healPoint = base._randoms.ChangeInt(
                 (Attack + me.Attack), CSysRate.MAGIC_SKILL_DAMAGE.Value
                 );
 

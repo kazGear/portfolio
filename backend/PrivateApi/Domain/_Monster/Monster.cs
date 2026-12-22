@@ -22,8 +22,12 @@ namespace PrivateApi.Domain._Monster
             MonsterDTO dto,
             IEnumerable<ISkill> skills,
             IEnumerable<IState> status,
-            BattleSystem battleSystem)
-                : base(dto, skills, status, battleSystem) { }
+            BattleSystem battleSystem,
+            IRandoms randoms)
+                : base(dto, skills, status, battleSystem, randoms)
+        {
+            base._randoms = randoms;
+        }
 
 
         public override ISkill SelectSkill()
@@ -31,7 +35,7 @@ namespace PrivateApi.Domain._Monster
             IList<ISkill> skills = new List<ISkill>(_skills);
 
             // ランダムにスキル選択
-            int randomSkillIndex = new Randoms().Int(0, skills.Count());
+            int randomSkillIndex = base._randoms.Int(0, skills.Count());
             ISkill skill = skills[randomSkillIndex];
             return skill;
         }

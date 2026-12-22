@@ -1,4 +1,5 @@
-﻿using PrivateApi.Common._Log;
+﻿using CSLib.Lib;
+using PrivateApi.Common._Log;
 using PrivateApi.Domain._Monster._Skill;
 using PrivateApi.Domain.DTO;
 
@@ -14,16 +15,18 @@ namespace PrivateApi.Domain._Monster._State
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public DodgeUp(StateDTO dto) : base(dto) { }
+        public DodgeUp(StateDTO dto, IRandoms randoms) : base(dto, randoms) { }
 
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public DodgeUp(string name, string shortName, int stateType, double cancelRate)
-                : base(name, shortName, stateType, cancelRate) { }
+        public DodgeUp(
+            string name, string shortName, int stateType, double cancelRate, IRandoms randoms)
+                : base(name, shortName, stateType, cancelRate, randoms) { }
 
         public override IState DeepCopy()
-            => new DodgeUp(base.Name, base.ShortName, base.StateType, base.CancelRate);
+            => new DodgeUp(
+                base.Name, base.ShortName, base.StateType, base.CancelRate, base._randoms);
 
         public override void DisabledLogging(IMonster me, ILog<BattleMetaData> logger)
         {

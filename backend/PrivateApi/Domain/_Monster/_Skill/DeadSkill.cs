@@ -17,8 +17,8 @@ namespace PrivateApi.Domain._Monster._Skill
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public DeadSkill(SkillDTO dto, BattleSystem battleSystem)
-            : base(dto)
+        public DeadSkill(SkillDTO dto, BattleSystem battleSystem, IRandoms randoms)
+            : base(dto, randoms)
         {
             _battleSystem = battleSystem;
         }
@@ -34,7 +34,7 @@ namespace PrivateApi.Domain._Monster._Skill
             double rate = 1.0 - enemy.Hp / (double)enemy.MaxHp;
             rate = rate < 0.05 ? 0.05 : rate; // 最低でも５％は効く
 
-            double randomVal = new Randoms().Double(0.0, 1.0);
+            double randomVal = base._randoms.Double(0.0, 1.0);
             int deadDamage = 9999;
 
             if (randomVal <= rate)

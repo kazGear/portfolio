@@ -16,8 +16,8 @@ namespace PrivateApi.Domain._Monster._Skill
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public DamageSkill(SkillDTO dto, BattleSystem battleSystem)
-            : base(dto)
+        public DamageSkill(SkillDTO dto, BattleSystem battleSystem, IRandoms randoms)
+            : base(dto, randoms)
         {
             _battleSystem = battleSystem;
         }
@@ -57,7 +57,8 @@ namespace PrivateApi.Domain._Monster._Skill
             }
 
             // ダメージ量が多少揺れる
-            int damage = new Randoms().ChangeInt(Attack + me.Attack, CSysRate.PHYSICAL_SKILL_DAMAGE.Value);
+            int damage = base._randoms.ChangeInt(
+                Attack + me.Attack, CSysRate.PHYSICAL_SKILL_DAMAGE.Value);
 
             // 弱点等のダメージ欲正
             damage = base.WeeknessDamage(this, enemy, damage, logger);
@@ -105,7 +106,7 @@ namespace PrivateApi.Domain._Monster._Skill
         {
             if (base.TargetType == CTarget.ENEMY_RANDOM_OR_ALL.Value)
             {
-                return new Randoms().Bool() ? CTarget.ENEMY_RANDOM.Value
+                return base._randoms.Bool() ? CTarget.ENEMY_RANDOM.Value
                                                   : CTarget.ENEMY_ALL.Value;
             }
             return base.TargetType;

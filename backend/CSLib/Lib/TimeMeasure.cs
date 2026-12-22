@@ -1,6 +1,6 @@
 ﻿using System.Diagnostics;
 
-namespace CSLib.Database
+namespace CSLib.Lib
 {
     /// <summary>
     /// タイマーユーティリティ

@@ -1,4 +1,4 @@
-using CSLib.Database;
+using CSLib.Lib;
 using Xunit;
 
 namespace UnitTests.Common

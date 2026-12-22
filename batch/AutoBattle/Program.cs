@@ -1,5 +1,6 @@
 using CSLib.Const;
 using CSLib.Database;
+using CSLib.Lib;
 using Microsoft.Extensions.Configuration;
 using PrivateApi.Common._Log;
 using PrivateApi.Domain._Factory;

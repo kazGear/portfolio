@@ -1,4 +1,4 @@
-﻿namespace CSLib.Database
+﻿namespace CSLib.Lib
 {
     /// <summary>
     /// 乱数ユーティリティ

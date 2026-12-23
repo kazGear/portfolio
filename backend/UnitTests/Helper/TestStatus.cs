@@ -1,10 +1,6 @@
 ﻿using CSLib.Const;
 using CSLib.Lib;
-using PrivateApi.Common._Log;
-using PrivateApi.Domain._Monster;
-using PrivateApi.Domain._Monster._Skill;
 using PrivateApi.Domain._Monster._State;
-using PrivateApi.Domain.DTO;
 
 namespace UnitTests.Helper
 {

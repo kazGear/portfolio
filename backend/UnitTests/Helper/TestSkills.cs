@@ -38,6 +38,16 @@ namespace UnitTests.Helper
 
             return new DamageSkill(dto, battleSystem, randoms);
         }
+
+        internal static TestSkill CreateTestSkill()
+        {
+            return new TestSkill();
+        }
+
+        internal static TestSkill CreatePositiveTestSkill()
+        {
+            return new PositiveTestSkill();
+        }
     }
 
 
@@ -50,11 +60,13 @@ namespace UnitTests.Helper
         public TestSkill()
             : base(new SkillDTO
             {
-                SkillId = "test_recording_skill",
-                SkillName = "記録用スキル",
+                SkillId = "test_skill",
+                SkillName = "テスト用スキル",
                 SkillType = CSkillType.BLOW.Value
             }, new FixedRandoms())
-        { }
+        { 
+        
+        }
 
         public override void Use(
             IEnumerable<IMonster> monsters,
@@ -67,7 +79,7 @@ namespace UnitTests.Helper
         }
     }
 
-    private class PositiveRecordingSkill : TestSkills, IPositiveSkill
+    internal class PositiveTestSkill : TestSkill, IPositiveSkill
     {
     }
 }

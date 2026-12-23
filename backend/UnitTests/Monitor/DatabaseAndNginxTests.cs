@@ -116,8 +116,8 @@ public class DatabaseAndNginxTests
         public Task<IEnumerable<T>> Select<T>(string query, object parameters) =>
             throw new NotSupportedException();
 
-        public Task Execute(string query) => throw new NotSupportedException();
+        public Task<int> Execute(string query) => throw new NotSupportedException();
 
-        public Task Execute(string query, object parameters) => throw new NotSupportedException();
+        public Task<int> Execute(string query, object parameters) => throw new NotSupportedException();
     }
 }

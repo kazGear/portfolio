@@ -34,6 +34,7 @@ namespace PrivateApi.Domain._GameSystem
         public IEnumerable<T> MonsterSelector<T>(IEnumerable<T> monsters, int needAmount)
         {
             if (monsters.Count() < 2) throw new Exception("バトルは２体以上必要です。");
+            if (monsters.Count() < needAmount) throw new Exception("要求数は、モンスター数以下にする必要があります。");
 
             IList<T> result = [];
             IList<int> usedMonsterId = [];

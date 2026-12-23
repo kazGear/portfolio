@@ -9,7 +9,7 @@ namespace UnitTests.Common
         private readonly Randoms _randoms = new Randoms();
 
         [Fact(DisplayName = "RandomInt：指定範囲内の整数が返り、上限値を含まないこと")]
-        public void UT0001()
+        public void Int01()
         {
             for (int i = 0; i < SampleCount; i++)
             {
@@ -20,7 +20,7 @@ namespace UnitTests.Common
         }
 
         [Fact(DisplayName = "RandomInt：負数のみの範囲を指定できること")]
-        public void UT0002()
+        public void Int02()
         {
             for (int i = 0; i < SampleCount; i++)
             {
@@ -31,7 +31,7 @@ namespace UnitTests.Common
         }
 
         [Fact(DisplayName = "RandomInt：0をまたぐ範囲を指定できること")]
-        public void UT0003()
+        public void Int03()
         {
             for (int i = 0; i < SampleCount; i++)
             {
@@ -42,7 +42,7 @@ namespace UnitTests.Common
         }
 
         [Fact(DisplayName = "RandomInt：上限と下限の差が1の場合、下限値が返ること")]
-        public void UT0004()
+        public void Int04()
         {
             int actual = _randoms.Int(5, 6);
 
@@ -50,7 +50,7 @@ namespace UnitTests.Common
         }
 
         [Fact(DisplayName = "RandomInt：上限と下限が同じ場合、指定値が返ること")]
-        public void UT0005()
+        public void Int05()
         {
             int actual = _randoms.Int(5, 5);
 
@@ -58,13 +58,13 @@ namespace UnitTests.Common
         }
 
         [Fact(DisplayName = "RandomInt：上限が下限を下回る場合、例外が発生すること")]
-        public void UT0006()
+        public void Int06()
         {
             Assert.Throws<ArgumentOutOfRangeException>(() => _randoms.Int(10, 1));
         }
 
         [Fact(DisplayName = "RandomDouble：指定範囲内の小数が返り、上限値を含まないこと")]
-        public void UT0007()
+        public void Double01()
         {
             for (int i = 0; i < SampleCount; i++)
             {
@@ -76,7 +76,7 @@ namespace UnitTests.Common
         }
 
         [Fact(DisplayName = "RandomDouble：負数のみの範囲を指定できること")]
-        public void UT0008()
+        public void Double02()
         {
             for (int i = 0; i < SampleCount; i++)
             {
@@ -88,7 +88,7 @@ namespace UnitTests.Common
         }
 
         [Fact(DisplayName = "RandomDouble：0をまたぐ範囲を指定できること")]
-        public void UT0009()
+        public void Double03()
         {
             for (int i = 0; i < SampleCount; i++)
             {
@@ -100,7 +100,7 @@ namespace UnitTests.Common
         }
 
         [Fact(DisplayName = "RandomDouble：上限と下限が同じ場合、指定値が返ること")]
-        public void UT0010()
+        public void Double04()
         {
             double actual = _randoms.Double(2.5, 2.5);
 
@@ -108,7 +108,7 @@ namespace UnitTests.Common
         }
 
         [Fact(DisplayName = "RandomChangeInt：指定した変動率の範囲内に収まること")]
-        public void UT0011()
+        public void ChangeInt01()
         {
             for (int i = 0; i < SampleCount; i++)
             {
@@ -119,7 +119,7 @@ namespace UnitTests.Common
         }
 
         [Fact(DisplayName = "RandomChangeInt：変動率が0の場合、対象値が変化しないこと")]
-        public void UT0012()
+        public void ChangeInt02()
         {
             int actual = _randoms.ChangeInt(100, 0.0);
 
@@ -127,7 +127,7 @@ namespace UnitTests.Common
         }
 
         [Fact(DisplayName = "RandomChangeInt：変動率が1の場合、100%の増減範囲内に収まること")]
-        public void UT0013()
+        public void ChangeInt03()
         {
             for (int i = 0; i < SampleCount; i++)
             {
@@ -138,7 +138,7 @@ namespace UnitTests.Common
         }
 
         [Fact(DisplayName = "RandomChangeInt：変動対象値が0の場合、0が返ること")]
-        public void UT0014()
+        public void ChangeInt04()
         {
             int actual = _randoms.ChangeInt(0, 0.2);
 
@@ -146,7 +146,7 @@ namespace UnitTests.Common
         }
 
         [Fact(DisplayName = "RandomChangeInt：負数の対象値も指定した変動率の範囲内に収まること")]
-        public void UT0015()
+        public void ChangeInt05()
         {
             for (int i = 0; i < SampleCount; i++)
             {
@@ -157,7 +157,7 @@ namespace UnitTests.Common
         }
 
         [Fact(DisplayName = "RandomChangeInt：変動量が1未満の場合、対象値が変化しないこと")]
-        public void UT0016()
+        public void ChangeInt06()
         {
             for (int i = 0; i < SampleCount; i++)
             {
@@ -168,31 +168,31 @@ namespace UnitTests.Common
         }
 
         [Fact(DisplayName = "RandomChangeInt：変動率が負数の場合、例外が発生すること")]
-        public void UT0017()
+        public void ChangeInt07()
         {
             Assert.ThrowsAny<ArgumentException>(() => _randoms.ChangeInt(100, -0.1));
         }
 
         [Fact(DisplayName = "RandomChangeInt：変動率が1をわずかに超える場合、例外が発生すること")]
-        public void UT0018()
+        public void ChangeInt08()
         {
             Assert.ThrowsAny<ArgumentException>(() => _randoms.ChangeInt(100, 1.005));
         }
 
         [Fact(DisplayName = "RandomChangeInt：変動率が1.01の場合、例外が発生すること")]
-        public void UT0019()
+        public void ChangeInt09()
         {
             Assert.ThrowsAny<ArgumentException>(() => _randoms.ChangeInt(100, 1.01));
         }
 
         [Fact(DisplayName = "RandomChangeInt：変動率がNaNの場合、例外が発生すること")]
-        public void UT0020()
+        public void ChangeInt10()
         {
             Assert.ThrowsAny<ArgumentException>(() => _randoms.ChangeInt(100, double.NaN));
         }
 
         [Fact(DisplayName = "RandomChangeInt：変動率が正の無限大の場合、例外が発生すること")]
-        public void UT0021()
+        public void ChangeInt11()
         {
             Assert.ThrowsAny<ArgumentException>(() =>
                 _randoms.ChangeInt(100, double.PositiveInfinity));

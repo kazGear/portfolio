@@ -16,7 +16,10 @@ namespace UnitTests.Helper
             string monsterId = "test_monster",
             IEnumerable<ISkill>? skills = null,
             IEnumerable<IState>? states = null,
-            IRandoms? randoms = null)
+            IRandoms? randoms = null,
+            int? maxHp = null,
+            double dodge = 0,
+            int? weakness = null)
         {
             randoms ??= new FixedRandoms();
             BattleSystem battleSystem = new BattleSystem(randoms);
@@ -27,14 +30,14 @@ namespace UnitTests.Helper
                 MonsterName = "テストモンスター",
                 MonsterType = 1,
                 Hp = hp,
-                MaxHp = hp,
+                MaxHp = maxHp ?? hp,
                 Attack = attack,
                 DefaultAttack = attack,
                 Speed = 10,
                 DefaultSpeed = 10,
-                Dodge = 0.0,
-                DefaultDodge = 0.0,
-                Week = CElement.NONE.Value
+                Dodge = dodge,
+                DefaultDodge = dodge,
+                Week = weakness ?? CElement.NONE.Value
             };
 
             skills ??= [TestSkills.CreateDamage(randoms: randoms)];

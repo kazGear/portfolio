@@ -13,7 +13,7 @@ namespace UnitTests.Domain
     public class IMonsterTest
     {
         [Fact(DisplayName = "Move：HPが0の場合、スキルを使用しないこと")]
-        public void UT0001()
+        public void Move01()
         {
             TestSkill skill = TestSkills.CreateTestSkill();
             IMonster monster = TestMonsters.Create(hp: 0, skills: [skill]);
@@ -26,7 +26,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "Move：攻撃対象が存在しない場合、行動しないこと")]
-        public void UT0002()
+        public void Move02()
         {
             TestSkill skill = TestSkills.CreateTestSkill();
             IMonster monster = TestMonsters.Create(skills: [skill]);
@@ -39,7 +39,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "Move：攻撃対象が全員戦闘不能の場合、行動しないこと")]
-        public void UT0003()
+        public void Move03()
         {
             TestSkill skill = TestSkills.CreateTestSkill();
             IMonster monster = TestMonsters.Create(skills: [skill]);
@@ -52,7 +52,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "Move：攻撃スキルの場合、敵を対象に行動すること")]
-        public void UT0004()
+        public void Move04()
         {
             TestSkill skill = TestSkills.CreateTestSkill();
             IMonster monster = TestMonsters.Create(skills: [skill]);
@@ -66,7 +66,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "Move：有利なスキルの場合、自身を対象に行動すること")]
-        public void UT0005()
+        public void Move05()
         {
             TestSkill skill = TestSkills.CreatePositiveTestSkill();
             IMonster monster = TestMonsters.Create(skills: [skill]);
@@ -81,7 +81,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "CurrentSkills：取得済みの一覧に後続の追加が反映されないこと")]
-        public void UT0006()
+        public void CurrentSkills01()
         {
             ISkill skill = TestSkills.CreateDamage();
             IList<ISkill> skills = new List<ISkill> { skill };
@@ -96,7 +96,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "CurrentStatus：取得済みの一覧に後続の状態付与が反映されないこと")]
-        public void UT0007()
+        public void CurrentStatus01()
         {
             IMonster monster = TestMonsters.Create();
             IEnumerable<IState> snapshot = monster.CurrentStatus();
@@ -108,7 +108,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "AcceptDamage：ダメージ分だけHPが減少すること")]
-        public void UT0008()
+        public void AcceptDamage01()
         {
             IMonster monster = TestMonsters.Create(hp: 100);
 
@@ -118,7 +118,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "AcceptDamage：残りHPと同じダメージでHPが0になること")]
-        public void UT0009()
+        public void AcceptDamage02()
         {
             IMonster monster = TestMonsters.Create(hp: 100);
 
@@ -128,7 +128,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "AcceptDamage：残りHPを超えるダメージでもHPが0を下回らないこと")]
-        public void UT0010()
+        public void AcceptDamage03()
         {
             IMonster monster = TestMonsters.Create(hp: 100);
 
@@ -138,7 +138,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "AcceptDamage：0ダメージの場合、HPが変化しないこと")]
-        public void UT0011()
+        public void AcceptDamage04()
         {
             IMonster monster = TestMonsters.Create(hp: 100);
 
@@ -148,7 +148,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "AcceptDamage：負のダメージでHPが回復すること")]
-        public void UT0012()
+        public void AcceptDamage05()
         {
             IMonster monster = TestMonsters.Create(hp: 100);
             monster.AcceptDamage(40);
@@ -159,7 +159,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "InitAttack：攻撃力が初期値に戻ること")]
-        public void UT0013()
+        public void InitAttack01()
         {
             IMonster monster = TestMonsters.Create(attack: 20);
             monster.SetAttack(35);
@@ -170,7 +170,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "InitSpeed：スピードが初期値に戻ること")]
-        public void UT0014()
+        public void InitSpeed01()
         {
             IMonster monster = TestMonsters.Create();
             int defaultSpeed = monster.Speed;
@@ -182,7 +182,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "InitDodge：回避率が初期値に戻ること")]
-        public void UT0015()
+        public void InitDodge01()
         {
             IMonster monster = TestMonsters.Create();
             double defaultDodge = monster.Dodge;
@@ -194,7 +194,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "AcceptState：新しい状態が付与されること")]
-        public void UT0016()
+        public void AcceptState01()
         {
             IMonster monster = TestMonsters.Create();
             IState state = TestStatus.CreatePoison();
@@ -207,7 +207,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "AcceptState：同種の状態を重複して付与しないこと")]
-        public void UT0017()
+        public void AcceptState02()
         {
             IState original = TestStatus.CreatePoison();
             IMonster monster = TestMonsters.Create(states: [original]);
@@ -220,7 +220,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "AcceptState：異なる種類の状態は共存できること")]
-        public void UT0018()
+        public void AcceptState03()
         {
             IState poison = TestStatus.CreatePoison();
             IState powerUp = TestStatus.CreatePowerUp();
@@ -234,7 +234,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "RefreshStatus：状態がない場合は何も解除しないこと")]
-        public void UT0019()
+        public void RefreshStatus01()
         {
             IMonster monster = TestMonsters.Create();
             BattleLogger logger = new BattleLogger();
@@ -246,7 +246,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "RefreshStatus：有効な状態が解除される条件なら解除すること")]
-        public void UT0020()
+        public void RefreshStatus02()
         {
             IState powerUp = TestStatus.CreatePowerUp(cancelRate: 1.0);
             powerUp.Activation();
@@ -262,7 +262,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "RefreshStatus：解除率が0の状態は継続すること")]
-        public void UT0021()
+        public void RefreshStatus03()
         {
             IState poison = TestStatus.CreatePoison(cancelRate: 0.0);
             IMonster monster = TestMonsters.Create(states: [poison]);
@@ -276,7 +276,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "RefreshStatus：未有効化の状態は解除せず有効化すること")]
-        public void UT0022()
+        public void RefreshStatus04()
         {
             IState powerUp = TestStatus.CreatePowerUp(cancelRate: 1.0);
             IMonster monster = TestMonsters.Create(states: [powerUp]);
@@ -290,7 +290,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "RefreshStatus：複数の状態から解除対象だけを取り除くこと")]
-        public void UT0023()
+        public void RefreshStatus05()
         {
             IState cancelled = TestStatus.CreatePoison(cancelRate: 1.0);
             IState retained = TestStatus.CreatePowerUp(cancelRate: 0.0);
@@ -303,7 +303,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "StateImpact：状態がない場合はHP・攻撃力が変化しないこと")]
-        public void UT0024()
+        public void StateImpact01()
         {
             IMonster monster = TestMonsters.Create(hp: 100, attack: 20);
             BattleLogger logger = new BattleLogger();
@@ -316,7 +316,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "StateImpact：付与されている複数の状態の効果を受けること")]
-        public void UT0025()
+        public void StateImpact02()
         {
             IMonster monster = TestMonsters.Create(
                 hp: 100,
@@ -330,7 +330,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "IsMoveAble：状態異常がない場合、行動可能であること")]
-        public void UT0026()
+        public void IsMoveAble01()
         {
             IMonster monster = TestMonsters.Create();
 
@@ -338,7 +338,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "IsMoveAble：行動を妨げない毒状態では行動可能であること")]
-        public void UT0027()
+        public void IsMoveAble02()
         {
             IMonster monster = TestMonsters.Create(states: [TestStatus.CreatePoison()]);
 
@@ -346,7 +346,7 @@ namespace UnitTests.Domain
         }
 
         [Fact(DisplayName = "IsMoveAble：睡眠状態が含まれる場合、行動不能であること")]
-        public void UT0028()
+        public void IsMoveAble03()
         {
             IState sleep = new Sleep("睡眠", "眠", CStateType.SLEEP.Value, 0.0, new FixedRandoms());
             IMonster monster = TestMonsters.Create(states: [TestStatus.CreatePoison(), sleep]);

@@ -20,23 +20,31 @@ namespace UnitTests.Helper
             randoms ??= new Randoms();
             BattleSystem battleSystem = new BattleSystem(randoms);
 
-            SkillDTO dto = new SkillDTO
+            SkillDTO dto = CreateDto();
+            dto.SkillId = skillId;
+            dto.Attack = attack;
+            dto.DefaultCritical = critical;
+            dto.Critical = critical;
+            dto.HitRate = hitRate;
+
+            return new DamageSkill(dto, battleSystem, randoms);
+        }
+
+        internal static SkillDTO CreateDto()
+        {
+            return new SkillDTO
             {
-                SkillId = skillId,
+                SkillId = "test_damage_skill",
                 SkillName = "テストダメージスキル",
                 SkillType = CSkillType.BLOW.Value,
                 ElementType = CElement.NONE.Value,
                 StateType = CStateType.NONE.Value,
                 TargetType = CTarget.ENEMY_RANDOM.Value,
-                Attack = attack,
+                Attack = 30,
                 Weight = 1,
-                DefaultCritical = critical,
-                Critical = critical,
-                HitRate = hitRate,
+                HitRate = 1,
                 EffectTime = 1000
             };
-
-            return new DamageSkill(dto, battleSystem, randoms);
         }
 
         internal static TestSkill CreateTestSkill()
@@ -58,14 +66,17 @@ namespace UnitTests.Helper
         public IEnumerable<IMonster> Targets { get; private set; } = [];
 
         public TestSkill()
-            : base(new SkillDTO
+            : this(new SkillDTO
             {
                 SkillId = "test_skill",
                 SkillName = "テスト用スキル",
                 SkillType = CSkillType.BLOW.Value
-            }, new FixedRandoms())
-        { 
-        
+            })
+        {
+        }
+
+        public TestSkill(SkillDTO dto) : base(dto, new FixedRandoms())
+        {
         }
 
         public override void Use(

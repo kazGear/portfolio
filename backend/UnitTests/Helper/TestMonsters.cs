@@ -8,7 +8,7 @@ using PrivateApi.Domain.DTO;
 
 namespace UnitTests.Helper
 {
-    internal static class TestMonster
+    internal static class TestMonsters
     {
         internal static IMonster Create(
             int hp = 100,
@@ -37,7 +37,7 @@ namespace UnitTests.Helper
                 Week = CElement.NONE.Value
             };
 
-            skills ??= [TestSkill.CreateDamage(randoms: randoms)];
+            skills ??= [TestSkills.CreateDamage(randoms: randoms)];
             states ??= [];
 
             return new Monster(dto, skills, states, battleSystem, randoms);

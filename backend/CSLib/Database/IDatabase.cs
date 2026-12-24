@@ -16,10 +16,10 @@ namespace CSLib.Database
         /// <summary>
         /// 更新操作
         /// </summary>
-        public Task Execute(string query);
+        public Task<int> Execute(string query);
         /// <summary>
         /// 更新操作（パラメータバインド）
         /// </summary>
-        public Task Execute(string query, object parameters);
+        public Task<int> Execute(string query, object parameters);
     }
 }

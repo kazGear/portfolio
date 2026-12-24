@@ -1,4 +1,5 @@
 ﻿using CSLib.Const;
+using CSLib.Lib;
 using PrivateApi.Common._Log;
 using PrivateApi.Domain._GameSystem;
 using PrivateApi.Domain._Monster._Skill;
@@ -14,6 +15,8 @@ namespace PrivateApi.Domain._Monster
     {
         protected ISet<IState> _status = new HashSet<IState>();
         protected IList<ISkill> _skills = new List<ISkill>();
+        protected IRandoms _randoms;
+        private readonly BattleSystem _battleSystem;
 
         public string MonsterId { get; protected set; }
         public string MonsterName { get; protected set; }
@@ -32,8 +35,15 @@ namespace PrivateApi.Domain._Monster
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public IMonster(MonsterDTO dto, IEnumerable<ISkill> skills, IEnumerable<IState> status)
+        public IMonster(
+            MonsterDTO dto,
+            IEnumerable<ISkill> skills,
+            IEnumerable<IState> status,
+            BattleSystem battleSystem,
+            IRandoms randoms)
         {
+            _battleSystem = battleSystem;
+
             MonsterId = dto.MonsterId;
             MonsterName = dto.MonsterName;
             MonsterType = dto.MonsterType;
@@ -50,6 +60,8 @@ namespace PrivateApi.Domain._Monster
             foreach (ISkill skill in skills) _skills.Add(skill);
             Team = CTeam.UNKNOWN.Value;
             Week = dto.Week;
+
+            _randoms = randoms;
         }
         /// <summary>
         /// 行動する
@@ -177,7 +189,7 @@ namespace PrivateApi.Domain._Monster
 
             foreach (IState state in currentStatus)
             {
-                if (BattleSystem.StateIsDisabled(state) && state.Activate)
+                if (_battleSystem.StateIsDisabled(state) && state.Activate)
                 {
                     // ステータス解除
                     state.DisabledLogging(this, logger);

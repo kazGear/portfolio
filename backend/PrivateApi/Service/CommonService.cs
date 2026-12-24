@@ -1,6 +1,5 @@
 using CSLib.Database;
 using PrivateApi.Domain.DTO;
-using CSLib.Database;
 using PrivateApi.Sql;
 
 namespace PrivateApi.Service

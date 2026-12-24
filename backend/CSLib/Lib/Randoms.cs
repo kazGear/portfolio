@@ -1,9 +1,9 @@
-﻿namespace CSLib.Database
+﻿namespace CSLib.Lib
 {
     /// <summary>
     /// 乱数ユーティリティ
     /// </summary>
-    public class Randoms
+    public class Randoms : IRandoms
     {
         private readonly System.Random _random;
 
@@ -23,7 +23,7 @@
         /// minValue: 下限を含む
         /// maxValue: 上限値 + 1（この数値は範囲に含まない）
         /// </summary>
-        public int RandomInt(int minValue, int maxValue)
+        public int Int(int minValue, int maxValue)
         {
             return _random.Next(minValue, maxValue);
         }
@@ -33,7 +33,7 @@
         /// minValue: 下限を含む
         /// maxValue: 上限値 + 1（この数値は範囲に含まない）
         /// </summary>
-        public double RandomDouble(double minValue, double maxValue)
+        public double Double(double minValue, double maxValue)
         {
             return _random.NextDouble() * (maxValue - minValue) + minValue;
         }
@@ -42,12 +42,13 @@
         /// 対象の数値を rate(%) に応じて増減させる
         /// rateは小数点で表現すること（0.0 <= rate <= 1.0）
         /// </summary>
-        public int RandomChangeInt(int target, double rate)
+        public int ChangeInt(int target, double rate)
         {
-            if (rate >= 1.01) throw new ArgumentException("比率は1.0以下の数値で表現してください。");
+            if (rate < 0.0 || rate > 1.0 || rate is double.NaN)
+                throw new ArgumentException("比率は 0.0 以上 1.0 以下の数値で表現してください。");
 
-            double impactFromRate = target * RandomDouble(0, rate);
-            bool randBool = RandomBool();
+            double impactFromRate = target * Double(0, rate);
+            bool randBool = Bool();
 
             // 負数に変換
             if (!randBool) impactFromRate *= -1;
@@ -58,7 +59,7 @@
         /// <summary>
         /// true / false のいずれかを生成 
         /// </summary>
-        public bool RandomBool()
+        public bool Bool()
         {
             return _random.Next(2) == 1 ? true : false;
         }

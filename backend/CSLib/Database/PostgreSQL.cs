@@ -96,14 +96,14 @@ namespace CSLib.Database
             return await Connection.QueryAsync<T>(query);
         }
 
-        public async Task Execute(string query)
+        public async Task<int> Execute(string query)
         {
-            await Connection.ExecuteAsync(query);
+            return await Connection.ExecuteAsync(query);
         }
 
-        public async Task Execute(string query, object parameters)
+        public async Task<int> Execute(string query, object parameters)
         {
-            await Connection.ExecuteAsync(query, parameters);
+            return await Connection.ExecuteAsync(query, parameters);
         }
     }
 }

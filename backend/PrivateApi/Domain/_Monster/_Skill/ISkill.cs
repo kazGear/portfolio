@@ -1,5 +1,5 @@
 ﻿using CSLib.Const;
-using CSLib.Database;
+using CSLib.Lib;
 using PrivateApi.Common._Log;
 using PrivateApi.Domain.DTO;
 
@@ -10,6 +10,8 @@ namespace PrivateApi.Domain._Monster._Skill
     /// </summary>
     public abstract class ISkill
     {
+        protected readonly IRandoms _randoms;
+
         protected int _initialAttack;
 
         public string SkillId { get; protected set; }
@@ -28,8 +30,10 @@ namespace PrivateApi.Domain._Monster._Skill
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public ISkill(SkillDTO dto)
+        public ISkill(SkillDTO dto, IRandoms randoms)
         {
+            _randoms = randoms;
+
             SkillId = dto.SkillId;
             SkillName = dto.SkillName;
             SkillType = dto.SkillType;
@@ -55,7 +59,7 @@ namespace PrivateApi.Domain._Monster._Skill
         /// </summary>
         public void PowerDown()
         {
-            double allAttackDamage = Attack * new Randoms().RandomDouble(
+            double allAttackDamage = Attack * _randoms.Double(
                 CSysRate.ALL_ATTACK_ADJUST_MIN.Value,
                 CSysRate.ALL_ATTACK_ADJUST_MAX.Value
                 );
@@ -101,7 +105,7 @@ namespace PrivateApi.Domain._Monster._Skill
         /// </summary>
         public int CriticalDamage(ISkill skill, int damage, ILog<BattleMetaData> logger)
         {
-            double randomVal = new Randoms().RandomDouble(0.0, 1.0);
+            double randomVal = _randoms.Double(0.0, 1.0);
             bool isCritical = randomVal <= skill.Critical;
 
             if (isCritical)
@@ -119,7 +123,7 @@ namespace PrivateApi.Domain._Monster._Skill
         public bool IsHitSkill(ISkill skill, IMonster enemy)
         {
             bool result = false;
-            double randVal = new Randoms().RandomDouble(0.0, 1.0);
+            double randVal = _randoms.Double(0.0, 1.0);
 
             if (randVal <= (skill.HitRate - enemy.Dodge)) result = true;
 

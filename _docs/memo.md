@@ -1,7 +1,7 @@
 # docker 起動
-# 開発（ローカル）
+## 開発（ローカル）
 
-docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml up --build --detach
+docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml up -d
 
 docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml --profile batch up --build -d(バッチ起動)
 
@@ -9,7 +9,20 @@ docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml ps(�
 
 docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml down
 
-# 本番（VPS）
+開発用の .NET コンテナは、Visual Studio が Debug 構成でビルドした `bin/Debug/net8.0` の DLL を起動する。
+初回や成果物を削除した後は、Visual Studio で `backend/KazApi.sln` を開き、`Ctrl+Shift+B` を押してから
+`up -d` を実行する。
+
+C# を修正したときは、同じショートカットでビルドし、成功後に起動中のコンテナを再起動する。
+
+```powershell
+docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml restart
+```
+
+停止済みのコンテナは `start`、`down` で削除済みなら `up -d` で起動する。
+React は Vite のホットリロードで反映する。初回やロックファイル変更後の起動時に `npm ci` を実行する。
+
+## 本番（VPS）
 
 docker compose --env-file .env.prod -f compose.base.yaml -f compose.prod.yaml up --build --detach
 
@@ -226,29 +239,6 @@ docker compose \
   -f compose.prod.yaml \
   exec batch-guitar-crawler ./guitar
 
-# docker 基本操作
-
-docker compose up -d
-docker compose down
-docker compose ps
-docker compose logs ... (> xxx.log でコンテナ外部にファイル出力可能)
-docker compose exec
-docker compose build
-docker images
-docker volume ls
-docker volume prune
-
-# linux 基本操作
-
-ls
-cd
-pwd
-cat
-grep
-find
-tail
-less
-
 # ClaudeCode
 
 cd C:\repository\portfolio
@@ -262,27 +252,6 @@ claude
 
 CLAUDE.md で Claude に記憶させる。一度書いておけば、以降は何も説明しなくていい。
 
-# todos
+# 自動テスト
 
-- EC・商品系サービスの検討(トレンド、価格遷移、在庫等様々な分析)
-- 技術分析サービスの検討（実現可能かどうかから検討）
-- 監視ダッシュボードサービスの検討(各サービスが生きてるか、実行されてるか確認するもの)
-- モンスター画像 差し替え（約80件、背景透過png）
-- ギターカラー分類バッチ（スタッシュに逃がしている）
-- Webゲーム制作（猫剣劇）
-- ソリューション内PJのドメインによる再分割、整理
-Monster：モンスター、スキル、状態異常、戦闘処理、関連DTO・サービス。PrivateApiとAutoBattleの両方から利用。
-User：ユーザー、ログイン、認証、ユーザー関連DTO・サービス。
-Guitar：PublicApiにあるギター関連Controllerは入口側に残し、検索サービスを切り出す。DBアクセスはRepositoryを利用。
-Job：PrivateApiのJobControllerとJobServiceに対応する求人検索機能。MonsterやUserとは独立したドメインとして扱うのが自然です。
-Batch：実行可能プロジェクトとして残し、Monsterなど必要なドメインライブラリを参照。バッチの実行処理と、再利用する業務ルールを分ける。
-SystemMonitor：機能の責任範囲を独立させ、実装時に専用プロジェクトとして追加。
-
-この構成では、PrivateApiはMonster／User／Job、PublicApiはGuitar、BatchはMonsterなどのライブラリを参照します。CSLibとRepositoryは共通プロジェクトとして現状維持できます。
-
-注意点
-
-今のPrivateApiでは、ServiceとDTOが PrivateApi 名前空間にまとまり、Controllerや共通ログ処理もそこを参照しています。
- 移すときに、DTOを各ドメインへ振り分け、API共通のログ・認証・フィルターと業務機能を分ける必要があります。Repositoryは残せますが、そのSQL群をドメインごとのプロジェクトへ分けない限り、DB処理のプロジェクト境界は引き続きRepository内に残ります。
-また、Batchは現在PrivateApiを参照しているため、MonsterやBattleの処理を切り出した後は、Batchからそのライブラリを直接参照する形に変えるのがよさそうです。
-なお、CommonService、BattleReportService、ShopService、EditServiceなどは、名前だけで無理に共通プロジェクトへまとめず、実際に扱う業務データに応じて所属を決めるのがよいです。現時点の構成からは、求人機能を含めた上記の分割が第一案です。
+dotnet test ./UnitTests.csproj

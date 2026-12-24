@@ -1,4 +1,5 @@
 ﻿using CSLib.Const;
+using CSLib.Lib;
 using PrivateApi.Common._Log;
 using PrivateApi.Domain._GameSystem;
 using PrivateApi.Domain._Monster._State;
@@ -15,14 +16,20 @@ namespace PrivateApi.Domain._Monster._Skill
             CStateType.AUTOHEAL, CStateType.POWERUP, CStateType.DODGEUP, CStateType.CRITICALUP
             ];
         private IState _state;
+        private readonly BattleSystem _battleSystem;
 
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public StateSkill(SkillDTO dto, IState state)
-                   : base(dto)
+        public StateSkill(
+            SkillDTO dto,
+            IState state,
+            BattleSystem battleSystem,
+            IRandoms randoms)
+                   : base(dto, randoms)
         {
             _state = state;
+            _battleSystem = battleSystem;
         }
 
         public override void Use(
@@ -62,7 +69,7 @@ namespace PrivateApi.Domain._Monster._Skill
             if (TargetType == CTarget.ENEMY_RANDOM.Value)
             {
                 // 単体付与
-                IMonster enemy = BattleSystem.SelectOneEnemy(monsters.ToList());
+                IMonster enemy = _battleSystem.SelectOneEnemy(monsters.ToList());
 
                 if (!IsHitSkill(this, enemy)) // 効かないことがある
                 {

@@ -1,5 +1,5 @@
 ﻿using CSLib.Const;
-using CSLib.Database;
+using CSLib.Lib;
 using PrivateApi.Common._Log;
 using PrivateApi.Domain._GameSystem;
 using PrivateApi.Domain.DTO;
@@ -11,11 +11,16 @@ namespace PrivateApi.Domain._Monster._Skill
     /// </summary>
     public class DamageSkill : ISkill
     {
+        private readonly BattleSystem _battleSystem;
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public DamageSkill(SkillDTO dto)
-                    : base(dto) { }
+        public DamageSkill(SkillDTO dto, BattleSystem battleSystem, IRandoms randoms)
+            : base(dto, randoms)
+        {
+            _battleSystem = battleSystem;
+        }
 
         public override void Use(IEnumerable<IMonster> monsters, IMonster me, ILog<BattleMetaData> logger)
         {
@@ -23,7 +28,7 @@ namespace PrivateApi.Domain._Monster._Skill
 
             if (target == CTarget.ENEMY_RANDOM.Value) // 単体攻撃
             {
-                IMonster enemy = BattleSystem.SelectOneEnemy(monsters);
+                IMonster enemy = _battleSystem.SelectOneEnemy(monsters);
                 AttackEnemy(enemy, me, logger);
             }
             else if (target == CTarget.ENEMY_ALL.Value) // 全体攻撃
@@ -52,7 +57,8 @@ namespace PrivateApi.Domain._Monster._Skill
             }
 
             // ダメージ量が多少揺れる
-            int damage = new Randoms().RandomChangeInt(Attack + me.Attack, CSysRate.PHYSICAL_SKILL_DAMAGE.Value);
+            int damage = base._randoms.ChangeInt(
+                Attack + me.Attack, CSysRate.PHYSICAL_SKILL_DAMAGE.Value);
 
             // 弱点等のダメージ欲正
             damage = base.WeeknessDamage(this, enemy, damage, logger);
@@ -100,7 +106,7 @@ namespace PrivateApi.Domain._Monster._Skill
         {
             if (base.TargetType == CTarget.ENEMY_RANDOM_OR_ALL.Value)
             {
-                return new Randoms().RandomBool() ? CTarget.ENEMY_RANDOM.Value
+                return base._randoms.Bool() ? CTarget.ENEMY_RANDOM.Value
                                                   : CTarget.ENEMY_ALL.Value;
             }
             return base.TargetType;

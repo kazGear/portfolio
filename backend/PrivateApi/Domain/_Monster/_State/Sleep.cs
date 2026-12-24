@@ -1,4 +1,5 @@
 ﻿using CSLib.Const;
+using CSLib.Lib;
 using PrivateApi.Common._Log;
 using PrivateApi.Domain.DTO;
 
@@ -14,7 +15,7 @@ namespace PrivateApi.Domain._Monster._State
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public Sleep(StateDTO dto) : base(dto) 
+        public Sleep(StateDTO dto, IRandoms randoms) : base(dto, randoms)
         {
             base.Activate = true;
         }
@@ -22,15 +23,17 @@ namespace PrivateApi.Domain._Monster._State
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public Sleep(string name, string shortName, int stateType, double cancelRate)
-              : base(name, shortName, stateType, cancelRate)
+        public Sleep(
+            string name, string shortName, int stateType, double cancelRate, IRandoms randoms)
+              : base(name, shortName, stateType, cancelRate, randoms)
         {
             StateType = CStateType.SLEEP.Value;
             base.Activate = true;
         }
 
         public override IState DeepCopy()
-            => new Sleep(base.Name, base.ShortName, base.StateType, base.CancelRate);
+            => new Sleep(
+                base.Name, base.ShortName, base.StateType, base.CancelRate, base._randoms);
 
         public override void DisabledLogging(IMonster monster, ILog<BattleMetaData> logger)
         {

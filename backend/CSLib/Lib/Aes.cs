@@ -1,7 +1,7 @@
 ﻿using System.Security.Cryptography;
 using System.Text;
 
-namespace CSLib.Database
+namespace CSLib.Lib
 {
     /// <summary>
     /// 暗号ユーティリティ

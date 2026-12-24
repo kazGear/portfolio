@@ -1,4 +1,5 @@
 ﻿using CSLib.Const;
+using CSLib.Lib;
 using PrivateApi.Common._Log;
 using PrivateApi.Domain._Monster._Skill;
 using PrivateApi.Domain.DTO;
@@ -13,7 +14,7 @@ namespace PrivateApi.Domain._Monster._State
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public Charm(StateDTO dto) : base(dto) 
+        public Charm(StateDTO dto, IRandoms randoms) : base(dto, randoms)
         {
             base.Activate = true;
         }
@@ -21,14 +22,16 @@ namespace PrivateApi.Domain._Monster._State
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public Charm(string name, string shortName, int stateType, double cancelRate)
-              : base(name, shortName, stateType, cancelRate)
+        public Charm(
+            string name, string shortName, int stateType, double cancelRate, IRandoms randoms)
+              : base(name, shortName, stateType, cancelRate, randoms)
         {
             base.Activate = true;
         }
 
         public override IState DeepCopy()
-            => new Charm(base.Name, base.ShortName, base.StateType, base.CancelRate);
+            => new Charm(
+                base.Name, base.ShortName, base.StateType, base.CancelRate, base._randoms);
 
         public override void DisabledLogging(IMonster monster, ILog<BattleMetaData> logger)
         {

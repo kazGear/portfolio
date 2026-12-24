@@ -1,7 +1,6 @@
 using CSLib.Database;
 using PublicApi.RequestDtos;
 using PublicApi.ResponseDtos;
-using CSLib.Database;
 using PublicApi.Sql;
 
 namespace PublicApi.Services

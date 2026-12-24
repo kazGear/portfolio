@@ -1,4 +1,4 @@
-﻿using CSLib.Database;
+﻿using CSLib.Lib;
 using PrivateApi.Domain._Monster;
 using PrivateApi.Domain._Monster._State;
 using PrivateApi.Domain.DTO;
@@ -10,23 +10,31 @@ namespace PrivateApi.Domain._GameSystem
     /// </summary>
     public class BattleSystem
     {
+        private readonly IRandoms _randoms;
+
+        public BattleSystem(IRandoms randoms)
+        {
+            _randoms = randoms;
+        }
+
         /// <summary>
         /// 敵を選択する
         /// </summary>
-        public static IMonster SelectOneEnemy(IEnumerable<IMonster> monsters)
+        public IMonster SelectOneEnemy(IEnumerable<IMonster> monsters)
         {
             IEnumerable<IMonster> enemies = monsters.Where(e => e.Hp > 0);
 
-            int enemyIndex = new Randoms().RandomInt(0, enemies.Count());
+            int enemyIndex = _randoms.Int(0, enemies.Count());
             return enemies.ElementAt(enemyIndex);
         }
 
         /// <summary>
         /// 戦闘モンスターをランダムに選出する
         /// </summary>
-        public static IEnumerable<T> MonsterSelector<T>(IEnumerable<T> monsters, int needAmount)
+        public IEnumerable<T> MonsterSelector<T>(IEnumerable<T> monsters, int needAmount)
         {
             if (monsters.Count() < 2) throw new Exception("バトルは２体以上必要です。");
+            if (monsters.Count() < needAmount) throw new Exception("要求数は、モンスター数以下にする必要があります。");
 
             IList<T> result = [];
             IList<int> usedMonsterId = [];
@@ -34,12 +42,12 @@ namespace PrivateApi.Domain._GameSystem
             // 必要数のモンスタを用意
             for (int i = 0; i < needAmount; i++)
             {
-                int monsterId = new Randoms().RandomInt(0, monsters.Count());
+                int monsterId = _randoms.Int(0, monsters.Count());
 
                 // 同じモンスターは選べない
                 while (usedMonsterId.Contains(monsterId))
                     // ランダムに選出
-                    monsterId = new Randoms().RandomInt(0, monsters.Count());
+                    monsterId = _randoms.Int(0, monsters.Count());
 
                 usedMonsterId.Add(monsterId);
 
@@ -52,13 +60,13 @@ namespace PrivateApi.Domain._GameSystem
         /// <summary>
         /// 行動順を決定する
         /// </summary>
-        public static IEnumerable<IMonster> ActionOrder(IEnumerable<IMonster> monsters)
+        public IEnumerable<IMonster> ActionOrder(IEnumerable<IMonster> monsters)
         {
             // スピードを乱数調整した上で順番決め
             IList<IMonster> result =
                 monsters.Where(e => e.Hp > 0)
                         .OrderByDescending(
-                            e => new Randoms().RandomChangeInt(e.Speed, 0.4))
+                            e => _randoms.ChangeInt(e.Speed, 0.4))
                         .ToList();
 
             return result;
@@ -67,10 +75,10 @@ namespace PrivateApi.Domain._GameSystem
         /// 状態異常が解除されたか判定する
         /// true: 解除・無効, false: 続行・有効
         /// </summary>
-        public static bool StateIsDisabled(IState state)
+        public bool StateIsDisabled(IState state)
         {
             bool result = false;
-            double randomNumber = new Randoms().RandomDouble(0.0, 1.0);
+            double randomNumber = _randoms.Double(0.0, 1.0);
 
             if (randomNumber < state.CancelRate) result = true;
             return result;

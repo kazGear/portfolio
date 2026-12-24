@@ -1,6 +1,5 @@
 using CSLib.Database;
 using PrivateApi.Domain._User;
-using CSLib.Database;
 
 namespace PrivateApi.Service
 {

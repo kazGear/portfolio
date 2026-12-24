@@ -1,13 +1,26 @@
 # docker 起動
 ## 開発（ローカル）
 
-docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml up --build --detach
+docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml up -d
 
 docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml --profile batch up --build -d(バッチ起動)
 
 docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml ps(生存確認用)
 
 docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml down
+
+開発用の .NET コンテナは、Visual Studio が Debug 構成でビルドした `bin/Debug/net8.0` の DLL を起動する。
+初回や成果物を削除した後は、Visual Studio で `backend/KazApi.sln` を開き、`Ctrl+Shift+B` を押してから
+`up -d` を実行する。
+
+C# を修正したときは、同じショートカットでビルドし、成功後に起動中のコンテナを再起動する。
+
+```powershell
+docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml restart
+```
+
+停止済みのコンテナは `start`、`down` で削除済みなら `up -d` で起動する。
+React は Vite のホットリロードで反映する。初回やロックファイル変更後の起動時に `npm ci` を実行する。
 
 ## 本番（VPS）
 

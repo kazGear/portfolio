@@ -3,8 +3,15 @@ name: portfolio-dev
 services:
   frontend:
     image: node:22.15.1
+    init: true
     working_dir: /app
-    command: sh -c "npm ci && npm run dev -- --host"
+    command:
+      - sh
+      - -ec
+      - >
+        cmp -s package-lock.json node_modules/.portfolio-lock.json
+        || (npm ci && cp package-lock.json node_modules/.portfolio-lock.json);
+        exec npm run dev -- --host
     volumes:
       - ./frontend:/app
       - frontend_node_modules:/app/node_modules
@@ -17,18 +24,20 @@ services:
       - private-api
     environment:
       TZ: Asia/Tokyo
+      TINI_KILL_PROCESS_GROUP: "1"
       VITE_PUBLIC_API_BASE_URL: ${VITE_PUBLIC_API_BASE_URL:-}
       VITE_PRIVATE_API_BASE_URL: ${VITE_PRIVATE_API_BASE_URL:-}
 
   public-api:
     image: mcr.microsoft.com/dotnet/sdk:8.0
+    init: true
+    stop_signal: SIGINT
     working_dir: /src/backend/PublicApi
+    command: ["dotnet", "bin/Debug/net8.0/PublicApi.dll"]
     volumes:
       - ./backend:/src/backend
-      - nuget_packages:/root/.nuget/packages
     expose:
       - "5000"
-    command: ["sh", "-c", "dotnet restore && dotnet watch --non-interactive run --urls http://0.0.0.0:5000"]
     environment:
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
@@ -37,27 +46,25 @@ services:
       DB_PORT: ${DB_PORT}
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
       ASPNETCORE_URLS: http://0.0.0.0:5000
-      ArtifactsPath: /tmp/dotnet-artifacts/public-api
-      UseArtifactsOutput: "true"
-      DOTNET_USE_POLLING_FILE_WATCHER: "true"
-      NUGET_PACKAGES: /root/.nuget/packages
       TZ: Asia/Tokyo
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:5000/health"]
       interval: 5s
+      start_interval: 1s
       timeout: 3s
       retries: 3
       start_period: 5m
 
   private-api:
     image: mcr.microsoft.com/dotnet/sdk:8.0
+    init: true
+    stop_signal: SIGINT
     working_dir: /src/backend/PrivateApi
+    command: ["dotnet", "bin/Debug/net8.0/PrivateApi.dll"]
     volumes:
       - ./backend:/src/backend
-      - nuget_packages:/root/.nuget/packages
     expose:
       - "5000"
-    command: ["sh", "-c", "dotnet restore && dotnet watch --non-interactive run --urls http://0.0.0.0:5000"]
     environment:
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
@@ -66,10 +73,6 @@ services:
       DB_PORT: ${DB_PORT}
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
       ASPNETCORE_URLS: http://0.0.0.0:5000
-      ArtifactsPath: /tmp/dotnet-artifacts/private-api
-      UseArtifactsOutput: "true"
-      DOTNET_USE_POLLING_FILE_WATCHER: "true"
-      NUGET_PACKAGES: /root/.nuget/packages
       TZ: Asia/Tokyo
       # Keep exception notifications inside this container during security testing.
       Discord__WebhookUrl: http://127.0.0.1:1/disabled
@@ -78,17 +81,19 @@ services:
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:5000/health"]
       interval: 5s
+      start_interval: 1s
       timeout: 3s
       retries: 3
       start_period: 5m
 
   monitor:
     image: mcr.microsoft.com/dotnet/sdk:8.0
+    init: true
+    stop_signal: SIGINT
     working_dir: /src/backend/Monitor
-    command: sh -c "dotnet restore && dotnet watch run --urls http://0.0.0.0:5000"
+    command: ["dotnet", "bin/Debug/net8.0/Monitor.dll"]
     volumes:
       - ./backend:/src/backend
-      - nuget_packages:/root/.nuget/packages
       - /var/run/docker.sock:/var/run/docker.sock
       - /proc:/host/proc:ro
     networks:
@@ -104,10 +109,7 @@ services:
       DB_NAME: ${DB_NAME}
       DB_HOST: ${DB_HOST}
       DB_PORT: ${DB_PORT}
-      DOTNET_USE_POLLING_FILE_WATCHER: "true"
-      NUGET_PACKAGES: /root/.nuget/packages
-      ArtifactsPath: /tmp/dotnet-artifacts/monitor
-      UseArtifactsOutput: "true"
+      DOTNET_ENVIRONMENT: Development
       ApiSettings__BaseUrl: http://private-api:5000
       Monitor__Host__Enabled: "true"
       Monitor__Docker__Enabled: "true"
@@ -141,6 +143,7 @@ services:
 
   nginx:
     image: nginx:1.25-alpine
+    stop_signal: SIGTERM
     depends_on:
       frontend:
         condition: service_started
@@ -244,7 +247,6 @@ services:
 
 volumes:
   frontend_node_modules:
-  nuget_packages:
 
 networks:
   portfolio-net:

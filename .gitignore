@@ -85,5 +85,4 @@ infrastructure/db/init/init.sql
 # ============================
 # Document
 # ============================
-_docs/todo.md
-_docs/todo.security.md
+_docs/

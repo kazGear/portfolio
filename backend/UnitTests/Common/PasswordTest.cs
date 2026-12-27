@@ -5,6 +5,20 @@ namespace UnitTests.Common
 {
     public class PasswordTest
     {
+        [Theory(DisplayName = "パスワードハッシュ化")]
+        [InlineData("1234")]
+        [InlineData("AaBbCc-_")]
+        [InlineData("ぱすわーど")]
+        [InlineData("パスワード")]
+        [InlineData("暗号")]
+        public void GetHash(string password)
+        {
+            string hash = Password.GetHash(password);
+
+            Assert.NotEqual(password, hash);
+            Assert.True(hash.Length > 20);
+        }
+
         [Theory(DisplayName = "パスワードハッシュ突合：入力一致")]
         [InlineData("1234", "1234")]
         [InlineData("AaBbCc-_", "AaBbCc-_")]

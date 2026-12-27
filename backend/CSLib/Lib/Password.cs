@@ -8,6 +8,11 @@ namespace CSLib.Lib
 
         private static readonly object _userPlaceholder = new(); // hasher が User オブジェクトを要求するが、実装内で使用しない。
 
+        private Password()
+        {
+
+        }
+
         public static string GetHash(string password)
         {
             return _hasher.HashPassword(_userPlaceholder, password);

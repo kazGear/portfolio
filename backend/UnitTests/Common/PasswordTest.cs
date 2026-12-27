@@ -1,0 +1,35 @@
+﻿using CSLib.Lib;
+using Xunit;
+
+namespace UnitTests.Common
+{
+    public class PasswordTest
+    {
+        [Theory(DisplayName = "パスワードハッシュ突合：入力一致")]
+        [InlineData("1234", "1234")]
+        [InlineData("AaBbCc-_", "AaBbCc-_")]
+        [InlineData("ぱすわーど", "ぱすわーど")]
+        [InlineData("パスワード", "パスワード")]
+        [InlineData("暗号", "暗号")]
+        public void ButtPassword01(string storedPassword, string inputPassword)
+        {
+            bool isValid = Password.IsValidPassword(storedPassword, inputPassword);
+
+            Assert.True(isValid);
+        }
+
+        [Theory(DisplayName = "パスワードハッシュ突合：入力不一致")]
+        [InlineData("1234", "1235")]
+        [InlineData("AaBbCc-_", "aaBbCc-_")]
+        [InlineData("ぱすわーど", "ぱすわー")]
+        [InlineData("パスワード", "バズワード")]
+        [InlineData("暗号", "暗合")]
+        public void ButtPassword02(string storedPassword, string inputPassword)
+        {
+            bool isValid = Password.IsValidPassword(storedPassword, inputPassword);
+
+            Assert.False(isValid);
+        }
+
+    }
+}

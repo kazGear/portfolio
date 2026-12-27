@@ -11,7 +11,7 @@ namespace UnitTests.Common
         [InlineData("ぱすわーど", "ぱすわーど")]
         [InlineData("パスワード", "パスワード")]
         [InlineData("暗号", "暗号")]
-        public void ButtPassword01(string storedPassword, string inputPassword)
+        public void IsValidPassword01(string storedPassword, string inputPassword)
         {
             bool isValid = Password.IsValidPassword(storedPassword, inputPassword);
 
@@ -24,7 +24,7 @@ namespace UnitTests.Common
         [InlineData("ぱすわーど", "ぱすわー")]
         [InlineData("パスワード", "バズワード")]
         [InlineData("暗号", "暗合")]
-        public void ButtPassword02(string storedPassword, string inputPassword)
+        public void IsValidPassword02(string storedPassword, string inputPassword)
         {
             bool isValid = Password.IsValidPassword(storedPassword, inputPassword);
 

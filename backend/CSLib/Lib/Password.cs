@@ -18,11 +18,12 @@ namespace CSLib.Lib
             return _hasher.HashPassword(_userPlaceholder, password);
         }
 
-        public static bool IsValidPassword(string storedPassword, string inputPassword)
+        public static bool IsValid(string storedPassword, string inputPassword)
         {
-            var inputPasswordHash = GetHash(inputPassword);
-
-            var result = _hasher.VerifyHashedPassword(_userPlaceholder, inputPasswordHash, storedPassword);
+            var result = _hasher.VerifyHashedPassword(
+                _userPlaceholder,
+                storedPassword,
+                inputPassword);
 
             return result is PasswordVerificationResult.Success
                 or PasswordVerificationResult.SuccessRehashNeeded;

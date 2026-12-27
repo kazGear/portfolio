@@ -27,7 +27,8 @@ namespace UnitTests.Common
         [InlineData("暗号", "暗号")]
         public void IsValidPassword01(string storedPassword, string inputPassword)
         {
-            bool isValid = Password.IsValidPassword(storedPassword, inputPassword);
+            storedPassword = Password.GetHash(storedPassword);
+            bool isValid = Password.IsValid(storedPassword, inputPassword);
 
             Assert.True(isValid);
         }
@@ -40,7 +41,8 @@ namespace UnitTests.Common
         [InlineData("暗号", "暗合")]
         public void IsValidPassword02(string storedPassword, string inputPassword)
         {
-            bool isValid = Password.IsValidPassword(storedPassword, inputPassword);
+            storedPassword = Password.GetHash(storedPassword);
+            bool isValid = Password.IsValid(storedPassword, inputPassword);
 
             Assert.False(isValid);
         }

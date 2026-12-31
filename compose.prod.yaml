@@ -57,6 +57,8 @@ services:
       ASPNETCORE_URLS: http://+:5000
     working_dir: /app/publish
     command: ["dotnet", "PublicApi.dll"]
+    volumes:
+      - ./logs/public-api:/app/publish/logs
     restart: always
     expose:
       - "5000"
@@ -78,6 +80,8 @@ services:
       ASPNETCORE_URLS: http://+:5000
     working_dir: /app/publish
     command: ["dotnet", "PrivateApi.dll"]
+    volumes:
+      - ./logs/private-api:/app/publish/logs
     restart: always
     expose:
       - "5000"

@@ -1,8 +1,10 @@
+using PrivateApi.Battle;
 using CSLib.Const;
 using PrivateApi.Common._Log;
-using PrivateApi.Domain._GameSystem;
-using PrivateApi.Domain._Monster._Skill;
-using PrivateApi.Domain._Monster._State;
+using PrivateApi.Domain.DTO;
+using Domain.Battle;
+using Domain.Battle.Skill;
+using Domain.Battle.Status;
 using UnitTests.Helper;
 using Xunit;
 
@@ -87,7 +89,7 @@ public class SkillTests
         dto.HitRate = 0.75;
         dto.EffectTime = 300;
 
-        var result = Assert.Single(ISkill.ModelToDTO([new TestSkill(dto)]));
+        var result = new SkillDTO(new TestSkill(dto));
 
         Assert.Equal(dto.SkillId, result.SkillId);
         Assert.Equal(dto.Attack, result.Attack);
@@ -110,7 +112,7 @@ public class SkillTests
         dto.TargetType = TargetCode(target);
         var randoms = new ScenarioRandoms(rolls: [0], rates: [0.5, 0.5, 0.5, 0.5, 0.5],
             choice: choice);
-        var skill = new DamageSkill(dto, new BattleSystem(randoms), randoms);
+        var skill = new DamageSkill(dto.ToDefinition(), new BattleSystem(randoms), randoms);
         var first = TestMonsters.Create(monsterId: "first");
         var second = TestMonsters.Create(monsterId: "second");
         var defeated = TestMonsters.Create(hp: 0, monsterId: "defeated");
@@ -130,7 +132,7 @@ public class SkillTests
         var dto = TestSkills.CreateDto();
         dto.HitRate = 0.25;
         var randoms = new ScenarioRandoms(rolls: [0], rates: [0.5]);
-        var skill = new DamageSkill(dto, new BattleSystem(randoms), randoms);
+        var skill = new DamageSkill(dto.ToDefinition(), new BattleSystem(randoms), randoms);
         var enemy = TestMonsters.Create();
         var logger = new BattleLogger();
 
@@ -146,7 +148,7 @@ public class SkillTests
         var dto = TestSkills.CreateDto();
         dto.TargetType = -1;
         var randoms = new ScenarioRandoms();
-        var skill = new DamageSkill(dto, new BattleSystem(randoms), randoms);
+        var skill = new DamageSkill(dto.ToDefinition(), new BattleSystem(randoms), randoms);
 
         Assert.Throws<Exception>(() => skill.Use([], TestMonsters.Create(), new BattleLogger()));
     }
@@ -159,7 +161,7 @@ public class SkillTests
     {
         var actor = TestMonsters.Create(hp: hp, maxHp: 100, monsterId: "actor");
         var enemy = TestMonsters.Create(hp: 50, maxHp: 100, monsterId: "enemy");
-        var skill = new HealSkill(TestSkills.CreateDto(), new FixedRandoms());
+        var skill = new HealSkill(TestSkills.CreateDto().ToDefinition(), new FixedRandoms());
         var logger = new BattleLogger();
 
         skill.Use([enemy], actor, logger);
@@ -173,7 +175,7 @@ public class SkillTests
     public void Use05()
     {
         var randoms = new ScenarioRandoms(rolls: [0]);
-        var skill = new RateDamageSkill(TestSkills.CreateDto(), new BattleSystem(randoms), randoms);
+        var skill = new RateDamageSkill(TestSkills.CreateDto().ToDefinition(), new BattleSystem(randoms), randoms);
         var enemy = TestMonsters.Create(hp: 67, maxHp: 100);
         var logger = new BattleLogger();
 
@@ -191,7 +193,7 @@ public class SkillTests
     public void Use06(int hp, double roll, bool succeeds)
     {
         var randoms = new ScenarioRandoms(rolls: [1], rates: [roll]);
-        var skill = new DeadSkill(TestSkills.CreateDto(), new BattleSystem(randoms), randoms);
+        var skill = new DeadSkill(TestSkills.CreateDto().ToDefinition(), new BattleSystem(randoms), randoms);
         var other = TestMonsters.Create(monsterId: "other");
         var enemy = TestMonsters.Create(hp: hp, maxHp: 100, monsterId: "selected");
         var logger = new BattleLogger();
@@ -218,7 +220,7 @@ public class SkillTests
         dto.TargetType = all ? CTarget.ENEMY_ALL.Value : CTarget.ENEMY_RANDOM.Value;
         var randoms = new ScenarioRandoms(rolls: [0], rates: [firstRoll, 0.25]);
         var template = TestStatus.CreatePoison();
-        var skill = new StateSkill(dto, template, new BattleSystem(randoms), randoms);
+        var skill = new StateSkill(dto.ToDefinition(), template, new BattleSystem(randoms), randoms);
         var first = TestMonsters.Create(monsterId: "first");
         var second = TestMonsters.Create(monsterId: "second");
         var logger = new BattleLogger();
@@ -235,7 +237,7 @@ public class SkillTests
     public void Use08()
     {
         var randoms = new ScenarioRandoms();
-        var skill = new StateSkill(TestSkills.CreateDto(), TestStatus.CreatePowerUp(),
+        var skill = new StateSkill(TestSkills.CreateDto().ToDefinition(), TestStatus.CreatePowerUp(),
             new BattleSystem(randoms), randoms);
         var actor = TestMonsters.Create();
         var enemy = TestMonsters.Create();
@@ -253,7 +255,7 @@ public class SkillTests
         var actor = TestMonsters.Create(hp: 50, states: [poison]);
         var enemy = TestMonsters.Create();
         var logger = new BattleLogger();
-        var skill = new NoMoveSkill(TestSkills.CreateDto(), new ScenarioRandoms());
+        var skill = new NoMoveSkill(TestSkills.CreateDto().ToDefinition(), new ScenarioRandoms());
 
         skill.Use([enemy], actor, logger);
 

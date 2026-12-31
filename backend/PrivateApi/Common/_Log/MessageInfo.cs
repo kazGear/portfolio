@@ -1,4 +1,5 @@
-﻿using PrivateApi.Domain._Monster;
+﻿using Domain.Battle.Log;
+using Domain.Battle.Monster;
 
 namespace PrivateApi.Common._Log
 {

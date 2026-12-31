@@ -1,9 +1,11 @@
+using PrivateApi.Battle;
+using Domain.Battle.Factory;
 using CSLib.Const;
 using PrivateApi.Domain._Factory;
-using PrivateApi.Domain._GameSystem;
+using Domain.Battle;
 using PrivateApi.Domain._Monster;
-using PrivateApi.Domain._Monster._Skill;
-using PrivateApi.Domain._Monster._State;
+using Domain.Battle.Skill;
+using Domain.Battle.Status;
 using PrivateApi.Domain.DTO;
 using UnitTests.Helper;
 using Xunit;
@@ -32,9 +34,9 @@ public class FactoryTests
         var dto = TestSkills.CreateDto();
         dto.SkillType = skillType;
         dto.StateType = state;
-        var factory = new SkillFactory([PoisonCode()], new BattleSystem(_randoms), _randoms);
+        var factory = new SkillFactory([PoisonCode().ToStatusCode()], new BattleSystem(_randoms), _randoms);
 
-        Assert.IsType(expected, Assert.Single(factory.Create([dto])));
+        Assert.IsType(expected, Assert.Single(factory.Create([dto.ToDefinition()])));
     }
 
     [Fact(DisplayName = "対応しないスキルの組み合わせは例外になること")]
@@ -44,7 +46,7 @@ public class FactoryTests
         dto.TargetType = -1;
         var factory = new SkillFactory([], new BattleSystem(_randoms), _randoms);
 
-        Assert.Throws<Exception>(() => factory.Create([dto]));
+        Assert.Throws<Exception>(() => factory.Create([dto.ToDefinition()]));
     }
 
     [Fact(DisplayName = "モンスターIDに対応するスキルだけを紐付けること")]
@@ -60,7 +62,7 @@ public class FactoryTests
             new() { MonsterId = "first", SkillId = "strike" }
         ];
 
-        var mapped = CreateMonsterFactory()
+        var mapped = BattleModelMapper
             .MappingToMonsterDTO([first, second], [skillA, skillB], links).ToArray();
 
         Assert.Same(skillA, Assert.Single(mapped[0].Skills));
@@ -79,8 +81,9 @@ public class FactoryTests
         };
         var factory = CreateMonsterFactory();
 
-        var monster = Assert.Single(factory.CreateBattleMonsters([dto], [PoisonCode()]));
-        var roundTrip = Assert.Single(factory.ConvertToDTO([monster]));
+        var monster = Assert.Single(factory.CreateBattleMonsters(
+            [dto.ToDefinition()], [PoisonCode().ToStatusCode()]));
+        var roundTrip = Assert.Single(BattleModelMapper.ConvertToDTO([monster]));
 
         Assert.Equal(dto.MonsterId, roundTrip.MonsterId);
         Assert.Equal((45, 100), (roundTrip.Hp, roundTrip.MaxHp));

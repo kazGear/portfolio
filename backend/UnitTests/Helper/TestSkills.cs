@@ -1,9 +1,11 @@
+using PrivateApi.Battle;
+using Domain.Battle.Log;
 using CSLib.Const;
 using CSLib.Lib;
 using PrivateApi.Common._Log;
-using PrivateApi.Domain._GameSystem;
-using PrivateApi.Domain._Monster;
-using PrivateApi.Domain._Monster._Skill;
+using Domain.Battle;
+using Domain.Battle.Monster;
+using Domain.Battle.Skill;
 using PrivateApi.Domain.DTO;
 
 namespace UnitTests.Helper
@@ -27,7 +29,7 @@ namespace UnitTests.Helper
             dto.Critical = critical;
             dto.HitRate = hitRate;
 
-            return new DamageSkill(dto, battleSystem, randoms);
+            return new DamageSkill(dto.ToDefinition(), battleSystem, randoms);
         }
 
         internal static SkillDTO CreateDto()
@@ -75,7 +77,7 @@ namespace UnitTests.Helper
         {
         }
 
-        public TestSkill(SkillDTO dto) : base(dto, new FixedRandoms())
+        public TestSkill(SkillDTO dto) : base(dto.ToDefinition(), new FixedRandoms())
         {
         }
 

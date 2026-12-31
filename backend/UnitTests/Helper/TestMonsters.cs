@@ -1,9 +1,10 @@
+using PrivateApi.Battle;
 using CSLib.Const;
 using CSLib.Lib;
-using PrivateApi.Domain._GameSystem;
-using PrivateApi.Domain._Monster;
-using PrivateApi.Domain._Monster._Skill;
-using PrivateApi.Domain._Monster._State;
+using Domain.Battle;
+using Domain.Battle.Monster;
+using Domain.Battle.Skill;
+using Domain.Battle.Status;
 using PrivateApi.Domain.DTO;
 
 namespace UnitTests.Helper
@@ -43,7 +44,7 @@ namespace UnitTests.Helper
             skills ??= [TestSkills.CreateDamage(randoms: randoms)];
             states ??= [];
 
-            return new Monster(dto, skills, states, battleSystem, randoms);
+            return new Monster(dto.ToDefinition(), skills, states, battleSystem, randoms);
         }
     }
 }

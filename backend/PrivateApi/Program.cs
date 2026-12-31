@@ -4,8 +4,8 @@ using CSLib.Middleware;
 using CSLib.Notify;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
-using PrivateApi.Domain._Factory;
-using PrivateApi.Domain._GameSystem;
+using Domain.Battle.Factory;
+using Domain.Battle;
 using PrivateApi.Hubs;
 using Serilog;
 

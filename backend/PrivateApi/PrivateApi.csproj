@@ -38,6 +38,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\CSLib\CSLib.csproj" />
+    <ProjectReference Include="..\Domain\Domain.csproj" />
     <ProjectReference Include="..\Monitor\Monitor.csproj" />
   </ItemGroup>
 

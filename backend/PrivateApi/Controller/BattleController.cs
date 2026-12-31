@@ -1,8 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using PrivateApi.Battle;
+using Domain.Battle.Log;
+using Microsoft.AspNetCore.Mvc;
 using PrivateApi.Common._Log;
 using PrivateApi.Domain._ViewModel;
-using PrivateApi.Domain._Factory;
-using PrivateApi.Domain._GameSystem;
+using Domain.Battle.Factory;
+using Domain.Battle;
+using Domain.Battle.Monster;
 using PrivateApi.Domain._Monster;
 using PrivateApi.Domain.DTO;
 using Microsoft.CodeAnalysis;
@@ -58,14 +61,14 @@ namespace PrivateApi.Controller
 
             // モンスターDTO構築
             IEnumerable<MonsterDTO> monstersDTO =
-                _monsterFactory.MappingToMonsterDTO(monstersFromDB, skillsFromDB, monsterSkillFromDB);
+                BattleModelMapper.MappingToMonsterDTO(monstersFromDB, skillsFromDB, monsterSkillFromDB);
 
             // 参加モンスター（ランダム）
             IEnumerable<MonsterDTO> battleMonsters =
                 _battleSystem.MonsterSelector(monstersDTO, int.Parse(req.selectMonstersCount));
 
             // 賭けレート算出
-            BattleSystem.CalcBetRate(battleMonsters);
+            BattleModelMapper.SetBetRates(battleMonsters);
 
             // テスト用モンスターで対戦
             //battleMonsters = UseTestMonsters(monstersDTO);
@@ -117,7 +120,9 @@ namespace PrivateApi.Controller
 
             // 戦闘用モンスターを構築
             IEnumerable<CodeDTO> codes = await _service.SelectStateCode();
-            IEnumerable<IMonster> battleMonsters = _monsterFactory.CreateBattleMonsters(monsters, codes);
+            IEnumerable<IMonster> battleMonsters = _monsterFactory.CreateBattleMonsters(
+                monsters.Select(BattleModelMapper.ToDefinition),
+                codes.Select(BattleModelMapper.ToStatusCode));
 
             // TODO 未実装 チーム決め
             ((List<IMonster>)battleMonsters).ForEach(e => e.DefineTeam(CTeam.A.Value));
@@ -154,11 +159,11 @@ namespace PrivateApi.Controller
             MessageInfo.BattleResult(battleMonsters, _logger);
 
             // DTOへ変換
-            IEnumerable<MonsterDTO> monstersDTO = _monsterFactory.ConvertToDTO(battleMonsters);
+            IEnumerable<MonsterDTO> monstersDTO = BattleModelMapper.ConvertToDTO(battleMonsters);
 
             BattleViewModel model = new BattleViewModel();
             model.Monsters = monstersDTO;
-            model.BattleLog = _logger.DumpMemory();
+            model.BattleLog = _logger.DumpMemory().Select(entry => new BattleLogDTO(entry)).ToList();
 
             return StatusCode(HttpStatus.OK, model);
         }

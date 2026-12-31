@@ -1,7 +1,8 @@
+using PrivateApi.Battle;
 using CSLib.Const;
 using PrivateApi.Common._Log;
-using PrivateApi.Domain._Factory;
-using PrivateApi.Domain._Monster._State;
+using Domain.Battle.Factory;
+using Domain.Battle.Status;
 using PrivateApi.Domain.DTO;
 using UnitTests.Helper;
 using Xunit;
@@ -29,7 +30,7 @@ public class StateTests
     public void Create01(int code, Type type)
     {
         var master = new CodeDTO { Value = code, Name = "状態", ShortName = "状", Param3 = 0.25 };
-        var factory = new StateFactory([master], new FixedRandoms());
+        var factory = new StateFactory([master.ToStatusCode()], new FixedRandoms());
         var state = factory.Create(code);
         var startsActive = type == typeof(Poison) || type == typeof(DeadlyPoison)
             || type == typeof(Sleep) || type == typeof(Charm) || type == typeof(Slow);
@@ -37,8 +38,8 @@ public class StateTests
         Assert.Equal(startsActive, state.Activate);
         state.Activation();
 
-        var dto = Assert.Single(IState.ModelToDTO([state]));
-        var restored = factory.Create(code, dto);
+        var dto = new StateDTO(state);
+        var restored = factory.Create(code, dto.ToDefinition());
         var copy = state.DeepCopy();
         dto.Activate = false;
 
@@ -46,7 +47,7 @@ public class StateTests
         Assert.IsType(type, restored);
         AssertState(restored, code, master.Name, master.ShortName, master.Param3);
         Assert.True(restored.Activate);
-        Assert.Equal(startsActive, factory.Create(code, dto).Activate);
+        Assert.Equal(startsActive, factory.Create(code, dto.ToDefinition()).Activate);
         Assert.IsType(type, copy);
         Assert.NotSame(state, copy);
         AssertState(copy, code, master.Name, master.ShortName, master.Param3);
@@ -205,7 +206,7 @@ public class StateTests
     private static IState CreateState(int code)
     {
         var master = new CodeDTO { Value = code, Name = "状態", ShortName = "状", Param3 = 0.25 };
-        return new StateFactory([master], new FixedRandoms()).Create(code);
+        return new StateFactory([master.ToStatusCode()], new FixedRandoms()).Create(code);
     }
 
     private static void AssertState(

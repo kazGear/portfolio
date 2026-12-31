@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 using PrivateApi.Common._Filter;
-using PrivateApi.Domain._Monster._Skill;
+using Domain.Battle.Skill;
 
 namespace PrivateApi.Domain.DTO
 {

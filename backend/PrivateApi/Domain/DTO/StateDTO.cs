@@ -1,6 +1,6 @@
 ﻿using CSLib.Const;
 using PrivateApi.Common._Filter;
-using PrivateApi.Domain._Monster._State;
+using Domain.Battle.Status;
 using System.Text.Json.Serialization;
 
 namespace PrivateApi.Domain.DTO

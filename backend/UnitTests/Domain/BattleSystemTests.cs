@@ -1,4 +1,5 @@
-using PrivateApi.Domain._GameSystem;
+using PrivateApi.Battle;
+using Domain.Battle;
 using PrivateApi.Domain.DTO;
 using UnitTests.Helper;
 using Xunit;
@@ -67,7 +68,7 @@ public class BattleSystemTests
         var middle = new MonsterDTO { BetScore = 7 };
         var last = new MonsterDTO { BetScore = 3 };
 
-        BattleSystem.CalcBetRate([top, middle, last]);
+        BattleModelMapper.SetBetRates([top, middle, last]);
 
         Assert.Equal(2.3, top.BetRate);
         Assert.Equal(2.86, middle.BetRate);

@@ -1,12 +1,15 @@
+using PrivateApi.Battle;
+using Domain.Battle.Log;
 using CSLib.Const;
 using CSLib.Database;
 using CSLib.Lib;
 using Microsoft.Extensions.Configuration;
 using PrivateApi.Common._Log;
-using PrivateApi.Domain._Factory;
-using PrivateApi.Domain._GameSystem;
+using Domain.Battle.Factory;
+using Domain.Battle;
+using Domain.Battle.Monster;
 using PrivateApi.Domain._Monster;
-using PrivateApi.Domain._Monster._State;
+using Domain.Battle.Status;
 using PrivateApi.Domain.DTO;
 using PrivateApi.Service;
 using System.Text;
@@ -59,7 +62,7 @@ for (int i = 0; i < battleTimes; i++)
 
         // モンスターDTO構築
         IEnumerable<MonsterDTO> monstersDTO =
-            _monsterFactory.MappingToMonsterDTO(monstersFromDB, skillsFromDB, monsterSkillFromDB);
+            BattleModelMapper.MappingToMonsterDTO(monstersFromDB, skillsFromDB, monsterSkillFromDB);
 
         // 参加モンスター（モンスター数はランダム）
         IEnumerable<MonsterDTO> battleMonstersDTO
@@ -68,7 +71,9 @@ for (int i = 0; i < battleTimes; i++)
         // 戦闘用モンスターを構築
         IEnumerable<CodeDTO> stateCodeFromDB = await _service.SelectStateCode();
         IEnumerable<IMonster> battleMonsters 
-            = _monsterFactory.CreateBattleMonsters(battleMonstersDTO, stateCodeFromDB);
+            = _monsterFactory.CreateBattleMonsters(
+                battleMonstersDTO.Select(BattleModelMapper.ToDefinition),
+                stateCodeFromDB.Select(BattleModelMapper.ToStatusCode));
 
         // TODO 未実装 チーム決め
         ((List<IMonster>)battleMonsters).ForEach(e => e.DefineTeam(CTeam.A.Value));

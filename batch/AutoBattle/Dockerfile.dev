@@ -6,6 +6,7 @@ WORKDIR /src
 
 # --- backend の csproj を先にコピー ---
 COPY backend/CSLib/CSLib.csproj backend/CSLib/
+COPY backend/Domain/Domain.csproj backend/Domain/
 COPY backend/PrivateApi/PrivateApi.csproj backend/PrivateApi/
 COPY backend/Monitor/Monitor.csproj backend/Monitor/
 

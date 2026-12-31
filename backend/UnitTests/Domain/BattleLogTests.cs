@@ -1,4 +1,7 @@
+using Domain.Battle.Log;
 using PrivateApi.Common._Log;
+using PrivateApi.Domain.DTO;
+using System.Text.Json;
 using UnitTests.Helper;
 using Xunit;
 
@@ -6,6 +9,29 @@ namespace UnitTests.Domain;
 
 public class BattleLogTests
 {
+    [Fact(DisplayName = "戦闘ログを従来のJSON項目名と値で返すこと")]
+    public void Serialize01()
+    {
+        var entry = new BattleMetaData("target", 50, -10, "skill", 500, true, "回避");
+        var response = new BattleLogDTO(entry);
+
+        using JsonDocument json = JsonSerializer.SerializeToDocument(response);
+        JsonElement log = json.RootElement;
+
+        Assert.Equal(
+            ["TargetMonsterId", "BeforeHp", "ImpactPoint", "StateName", "EnableState",
+             "DisableState", "SkillId", "EffectTime", "Message", "IsStop", "IsDodge",
+             "AllLoser", "ExistWinner", "WinnerMonsterId", "WinnerMonsterName"],
+            log.EnumerateObject().Select(property => property.Name).ToArray());
+        Assert.Equal("target", log.GetProperty("TargetMonsterId").GetString());
+        Assert.Equal("skill", log.GetProperty("SkillId").GetString());
+        Assert.Equal(50, log.GetProperty("BeforeHp").GetInt32());
+        Assert.Equal(-10, log.GetProperty("ImpactPoint").GetInt32());
+        Assert.Equal(500, log.GetProperty("EffectTime").GetInt32());
+        Assert.Equal("回避", log.GetProperty("Message").GetString());
+        Assert.True(log.GetProperty("IsDodge").GetBoolean());
+    }
+
     [Fact(DisplayName = "前回取得後の差分を返しつつ全履歴を保持すること")]
     public void DumpMemory01()
     {

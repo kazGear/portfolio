@@ -1,4 +1,5 @@
-﻿namespace PrivateApi.Common._Log
+﻿using Domain.Battle.Log;
+namespace PrivateApi.Common._Log
 {
     /// <summary>
     /// 戦闘料用ログクラス

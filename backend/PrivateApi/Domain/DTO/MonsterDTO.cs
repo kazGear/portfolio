@@ -1,5 +1,5 @@
 ﻿using PrivateApi.Common._Filter;
-using PrivateApi.Domain._Monster;
+using Domain.Battle.Monster;
 using System.Text.Json.Serialization;
 
 namespace PrivateApi.Domain.DTO

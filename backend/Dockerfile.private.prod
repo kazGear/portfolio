@@ -8,6 +8,7 @@ COPY CSLib/CSLib.csproj ./CSLib/
 COPY Domain/Domain.csproj ./Domain/
 COPY Monitor/Monitor.csproj ./Monitor/
 COPY PrivateApi/PrivateApi.csproj ./PrivateApi/
+COPY Repository/Repository.csproj ./Repository/
 
 
 RUN dotnet restore ./PrivateApi/PrivateApi.csproj

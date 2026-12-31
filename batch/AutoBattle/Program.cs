@@ -12,6 +12,7 @@ using PrivateApi.Domain._Monster;
 using Domain.Battle.Status;
 using PrivateApi.Domain.DTO;
 using PrivateApi.Service;
+using Repository.Battle;
 using System.Text;
 
 Console.WriteLine("Auto battle start...");
@@ -36,8 +37,9 @@ BatchLogger _batchLogger    = new BatchLogger(configuration);
 BatchConfigDTO _batchConfig = await _batchLogger.InsertStartLog(batchName);
 
 // services
-IDatabase _posgre              = new PostgreSQL(ConnectionString.Get(configuration));
-BattleService _service         = new BattleService(configuration);
+using var database = new PostgreSQL(ConnectionString.Get(configuration));
+IBattleMonsterRepository battleMonstersRepository = new PostgresBattleMonsterRepository(database);
+BattleService _service         = new BattleService(configuration, battleMonstersRepository);
 IRandoms _random               = new Randoms();
 BattleSystem _battleSystem     = new BattleSystem(_random);
 MonsterFactory _monsterFactory = new MonsterFactory(_battleSystem, _random);

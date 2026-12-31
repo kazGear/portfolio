@@ -8,6 +8,7 @@ WORKDIR /src
 COPY backend/CSLib/CSLib.csproj backend/CSLib/
 COPY backend/Domain/Domain.csproj backend/Domain/
 COPY backend/PrivateApi/PrivateApi.csproj backend/PrivateApi/
+COPY backend/Repository/Repository.csproj backend/Repository/
 COPY backend/Monitor/Monitor.csproj backend/Monitor/
 
 # --- batch の csproj もコピー ---

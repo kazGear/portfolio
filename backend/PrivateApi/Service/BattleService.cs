@@ -1,5 +1,7 @@
 using CSLib.Const;
 using CSLib.Database;
+using Domain.Battle.Monster;
+using PrivateApi.Battle;
 using PrivateApi.Domain._Monster;
 using PrivateApi.Domain.DTO;
 using PrivateApi.Sql;
@@ -11,13 +13,15 @@ namespace PrivateApi.Service
     public class BattleService
     {
         private readonly IDatabase _posgre;
+        private readonly IBattleMonsterRepository _battleMonsters;
 
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public BattleService(IConfiguration configuration)
+        public BattleService(IConfiguration configuration, IBattleMonsterRepository battleMonsters)
         {
             _posgre = new PostgreSQL(ConnectionString.Get(configuration));
+            _battleMonsters = battleMonsters;
         }
 
         /// <summary>
@@ -25,8 +29,10 @@ namespace PrivateApi.Service
         /// </summary>
         public async Task<IEnumerable<MonsterDTO>> SelectMonsters(string? loginId = null)
         {
-            var param = new { login_id = loginId };
-            return await _posgre.Select<MonsterDTO>(MonsterSQL.SelectMonsters(), param);
+            IReadOnlyList<BattleMonsterCandidate> monsters =
+                await _battleMonsters.SelectForPlayer(loginId);
+
+            return monsters.Select(BattleModelMapper.ToDTO).ToArray();
         }
 
         /// <summary>

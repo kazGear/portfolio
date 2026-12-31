@@ -26,12 +26,12 @@ namespace PrivateApi.Controller
         private readonly BattleSystem _battleSystem;
 
         public BattleController(
-            IConfiguration configuration,
+            BattleService service,
             MonsterFactory monsterFactory,
             BattleSystem battleSystem)
         {
             _logger = new BattleLogger();
-            _service = new BattleService(configuration);
+            _service = service;
             _monsterFactory = monsterFactory;
             _battleSystem = battleSystem;
         }

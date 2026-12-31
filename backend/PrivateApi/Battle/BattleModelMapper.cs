@@ -43,6 +43,28 @@ public static class BattleModelMapper
         return result;
     }
 
+    public static MonsterDTO ToDTO(BattleMonsterCandidate candidate)
+    {
+        MonsterDefinition monster = candidate.Monster;
+
+        return new MonsterDTO
+        {
+            MonsterId = monster.MonsterId,
+            MonsterName = monster.MonsterName,
+            MonsterType = monster.MonsterType,
+            Hp = monster.Hp,
+            MaxHp = monster.MaxHp,
+            Attack = monster.Attack,
+            DefaultAttack = monster.DefaultAttack,
+            Speed = monster.Speed,
+            DefaultSpeed = monster.Speed,
+            Dodge = monster.Dodge,
+            DefaultDodge = monster.DefaultDodge,
+            Week = monster.Week,
+            BetScore = candidate.BetScore
+        };
+    }
+
     public static MonsterDefinition ToDefinition(this MonsterDTO monster) => new(
         monster.MonsterId, monster.MonsterName, monster.MonsterType, monster.Hp, monster.MaxHp,
         monster.Attack, monster.DefaultAttack, monster.Speed, monster.Dodge, monster.DefaultDodge,

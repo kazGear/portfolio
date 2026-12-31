@@ -1,3 +1,4 @@
+using CSLib.Database;
 using CSLib.Lib;
 using CSLib.Logging;
 using CSLib.Middleware;
@@ -6,7 +7,10 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Domain.Battle.Factory;
 using Domain.Battle;
+using Domain.Battle.Monster;
 using PrivateApi.Hubs;
+using PrivateApi.Service;
+using Repository.Battle;
 using Serilog;
 
 using System.Text;
@@ -119,6 +123,9 @@ public class Startup
         services.AddScoped<IRandoms, Randoms>();
         services.AddScoped<BattleSystem>();
         services.AddScoped<MonsterFactory>();
+        services.AddScoped<BattleService>();
+        services.AddScoped<IDatabase>(_ => new PostgreSQL(ConnectionString.Get(Configuration)));
+        services.AddScoped<IBattleMonsterRepository, PostgresBattleMonsterRepository>();
     }
 
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ILogger<Startup> logger)

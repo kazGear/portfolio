@@ -1,6 +1,6 @@
+using CSLib.Database;
 using System.Net;
 using System.Text.Json;
-using Npgsql;
 using Xunit;
 
 namespace IntegrationTests;
@@ -11,17 +11,15 @@ public sealed class Sample(IntegrationTestFixture fixture)
     public async Task FetchElementCode01()
     {
         var cancellationToken = TestContext.Current.CancellationToken;
-        await using (var db = fixture.CreateDatabaseConnection())
+        using (var connection = fixture.CreateDatabase())
         {
-            await db.OpenAsync(cancellationToken);
-
+            IDatabase db = connection;
             const string sql = """
                 INSERT INTO public.m_code (code_id, value, name)
                 VALUES ('battle_elements', 99, '結合テスト用属性'),
                        ('test_other', 99, '対象外のコード');
                 """;
-            await using var command = new NpgsqlCommand(sql, db);
-            await command.ExecuteNonQueryAsync(cancellationToken);
+            await db.Execute(sql);
         }
 
         using var client = fixture.CreateApiClient();

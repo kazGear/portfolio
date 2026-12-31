@@ -1,6 +1,7 @@
 ﻿using CSLib.Lib;
 using Xunit;
 
+[assembly: CaptureConsole]
 namespace UnitTests.Common
 {
     public class PasswordTest
@@ -14,7 +15,7 @@ namespace UnitTests.Common
         public void GetHash(string password)
         {
             string hash = Password.GetHash(password);
-
+Console.WriteLine($"pass: {password}, hash: {hash}");
             Assert.NotEqual(password, hash);
             Assert.True(hash.Length > 20);
         }

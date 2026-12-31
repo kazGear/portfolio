@@ -10,13 +10,12 @@ namespace PrivateApi.Sql
             string SQL = @"
                 SELECT 
                        login_id          AS LoginId
-                     , login_pass        AS LoginPass
+                     , password          AS Password
                      , role              AS Role
                   FROM 
                        m_user
                  WHERE 
                        login_id          = @login_id
-                   AND login_pass        = @login_pass
                    AND is_login_disabled = FALSE ;
             ";
             return SQL;

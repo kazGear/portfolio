@@ -40,20 +40,20 @@ namespace PrivateApi.Service
         /// ユーザ登録
         /// </summary>
 
-        public async Task InsertUser(string LoginId,
-                                     string Password,
-                                     string DispName,
-                                     string DispShortName)
+        public async Task InsertUser(string loginId,
+                                     string password,
+                                     string dispName,
+                                     string dispShortName)
         {
             // 暗号化
-            string encryptPass = Aes.AesEncrypt(Password);
+            string encryptPass = Password.GetHash(password);
 
             var param = new
             {
-                login_id = LoginId,
-                login_pass = encryptPass,
-                disp_name = DispName,
-                disp_short_name = DispShortName
+                login_id = loginId,
+                disp_name = dispName,
+                disp_short_name = dispShortName,
+                password = encryptPass,
             };
 
             await _posgre.Execute(UserSQL.InsertUser(), param);

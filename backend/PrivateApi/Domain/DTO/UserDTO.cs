@@ -5,7 +5,7 @@ namespace PrivateApi.Domain.DTO
     public class UserDTO
     {
         private string _loginId;
-        private string _loginPass;
+        private string _password;
         private int _failedLoginCnt;
         private string _dispName;
         private string _dispShortName;
@@ -24,10 +24,10 @@ namespace PrivateApi.Domain.DTO
             set { _loginId = Validation.LoginId(value); }
         }
 
-        public string LoginPass 
+        public string Password
         {
-            get { return _loginPass; }
-            set { _loginPass = Validation.LoginPass(value); } 
+            get { return _password; }
+            set { _password = Validation.Password(value); }
         }
 
         public int FailedLoginCnt 

@@ -54,7 +54,7 @@ namespace PrivateApi.Controller
             using (var transaction = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
             {
                 Validation.LoginId(req.loginId);
-                Validation.LoginPass(req.password);
+                Validation.Password(req.password);
                 Validation.DispName(req.dispName);
                 Validation.DispName(req.dispShortName);
 

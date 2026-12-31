@@ -24,8 +24,4 @@
     <ProjectReference Include="..\PrivateApi\PrivateApi.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Test\" />
-  </ItemGroup>
-
 </Project>

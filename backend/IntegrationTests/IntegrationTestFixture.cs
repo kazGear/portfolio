@@ -1,3 +1,4 @@
+using CSLib.Database;
 using CSLib.Notify;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -9,6 +10,7 @@ using Npgsql;
 using Xunit;
 
 [assembly: AssemblyFixture(typeof(IntegrationTests.IntegrationTestFixture))]
+[assembly: CaptureConsole]
 
 namespace IntegrationTests;
 
@@ -17,8 +19,11 @@ public sealed class IntegrationTestFixture : IAsyncLifetime
     private const string DatabaseName = "kaz_app_test";
 
     private string? _databaseConnectionString;
-    private NpgsqlConnection? _executionLockConnection;
+    private PostgreSQL? _executionLockConnection;
     private WebApplicationFactory<Program>? _application;
+
+    private string DatabaseConnectionString => _databaseConnectionString
+        ?? throw new InvalidOperationException("結合テスト用DBの初期化が必要です。");
 
     public async ValueTask InitializeAsync()
     {
@@ -58,9 +63,7 @@ public sealed class IntegrationTestFixture : IAsyncLifetime
         => (_application ?? throw new InvalidOperationException("apiの初期化が必要です。"))
             .Server.CreateClient();
 
-    public NpgsqlConnection CreateDatabaseConnection()
-        => new(_databaseConnectionString
-            ?? throw new InvalidOperationException("結合テスト用DBの初期化が必要です。"));
+    public PostgreSQL CreateDatabase() => new(DatabaseConnectionString);
 
     public async ValueTask DisposeAsync()
     {
@@ -74,36 +77,37 @@ public sealed class IntegrationTestFixture : IAsyncLifetime
         }
         finally
         {
-            if (_executionLockConnection is not null)
-            {
-                await _executionLockConnection.DisposeAsync();
-                _executionLockConnection = null;
-            }
+            _executionLockConnection?.Dispose();
+            _executionLockConnection = null;
         }
     }
 
     private async Task ResetTestData()
     {
         // 別のテスト実行からの初期化を防ぎ、接続を閉じるとロックを解放する。
-        var connection = new NpgsqlConnectionStringBuilder(_databaseConnectionString)
+        var connection = new NpgsqlConnectionStringBuilder(DatabaseConnectionString)
         {
             Pooling = false
         };
-        var db = new NpgsqlConnection(connection.ConnectionString);
-        _executionLockConnection = db;
-        await db.OpenAsync();
+        _executionLockConnection = new PostgreSQL(connection.ConnectionString);
+        _executionLockConnection.ConnectionOpen();
 
+        IDatabase db = _executionLockConnection;
         const string lockSql = "SELECT pg_try_advisory_lock(541287001, 1);";
-        await using var lockCommand = new NpgsqlCommand(lockSql, db);
-        if (await lockCommand.ExecuteScalarAsync() is not true)
+        var locks = await db.Select<bool>(lockSql);
+        if (!locks.Single())
         {
             throw new InvalidOperationException("同じ専用DBで別の結合テストが実行中です。");
         }
 
         // 結合テストが書き込むテーブルだけを実行開始時に初期化する。
-        const string truncateSql = "TRUNCATE TABLE public.m_code;";
-        await using var truncateCommand = new NpgsqlCommand(truncateSql, db);
-        await truncateCommand.ExecuteNonQueryAsync();
+        const string truncateSql = """
+            TRUNCATE TABLE public.m_code;
+            TRUNCATE TABLE public.m_user;
+            TRUNCATE TABLE public.t_my_item;
+            TRUNCATE TABLE public.m_available_stores;
+            """;
+        await db.Execute(truncateSql);
     }
 
     private sealed class ApiFactory(string connectionString)

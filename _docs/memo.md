@@ -303,7 +303,8 @@ dotnet test backend/IntegrationTests/IntegrationTests.csproj
 ```
 
 Dockerや画面の起動は不要。実行開始時に、テストが書き込むテーブルを1回だけ `TRUNCATE` する。
-現時点の対象は `m_code`。テストが書き込むテーブルを増やす場合は初期化対象にも追加する。
+対象は `m_code`、`m_user`、`t_my_item`、`m_available_stores`。
+テストが書き込むテーブルを増やす場合は初期化対象にも追加する。
 各ケースは必要なテストデータを用意する。クラスは同じDB上で並列実行できるため、
 データが競合するテストは同じコレクションにまとめる。
 同じ専用DBを使う別のテスト実行は、実行中のテストが終了してから開始する。

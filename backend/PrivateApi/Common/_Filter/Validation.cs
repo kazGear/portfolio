@@ -131,7 +131,7 @@ namespace PrivateApi.Common._Filter
             return loginId;
         }
 
-        public static string LoginPass(string loginPass)
+        public static string Password(string loginPass)
         {
             int minLength = 4;
 

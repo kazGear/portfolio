@@ -57,10 +57,24 @@ namespace PrivateApi.Sql
             string SQL = @"
                 INSERT INTO
                             m_user
-                     VALUES 
+                          (
+                            login_id
+                            , failed_login_cnt
+                            , is_login_disabled
+                            , disp_name
+                            , disp_short_name
+                            , role
+                            , cash
+                            , bankruptcy_cnt
+                            , wins
+                            , wins_get_cash
+                            , losses
+                            , losses_lost_cash
+                            , password
+                          )
+                     VALUES
                           (
                             @login_id
-                            , @login_pass
                             , 0                   -- failed_login_cnt
                             , false              -- is_login_disabled
                             , @disp_name
@@ -72,6 +86,7 @@ namespace PrivateApi.Sql
                             , 0                   -- wins_get_cash
                             , 0                   -- losses
                             , 0                   -- losses_lost_cash
+                            , @password           -- password
                           ) ;
             ";
             return SQL;

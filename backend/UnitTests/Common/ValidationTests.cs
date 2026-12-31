@@ -97,8 +97,8 @@ public class ValidationTests
         Assert.Throws<ValidationException>(() => Validation.ShortName("abcdef"));
         Assert.Equal("名", Validation.DispName("名"));
         Assert.Throws<ValidationException>(() => Validation.DispName(""));
-        Assert.Equal("abcd", Validation.LoginPass("abcd"));
-        Assert.Throws<ValidationException>(() => Validation.LoginPass("abc"));
+        Assert.Equal("abcd", Validation.Password("abcd"));
+        Assert.Throws<ValidationException>(() => Validation.Password("abc"));
     }
 
     [Theory(DisplayName = "定義済みコードと暫定値のマイナス1を受け付けること")]

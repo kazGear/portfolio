@@ -23,19 +23,26 @@ namespace PrivateApi.Service
 
         internal async Task<UserDTO?> AuthenticateUser(string loginId, string password)
         {
-            string encryptPass = Aes.AesEncrypt(password);
-
             var param = new
             {
                 login_id = loginId,
-                login_pass = encryptPass
             };
 
             // ユーザー検索
             IEnumerable<UserDTO?> users = 
                 await _posgre.Select<UserDTO>(AuthSQL.SelectLoginUser(), param);
 
-            return users.SingleOrDefault();
+            var user = users.SingleOrDefault();
+
+            if (user == null) return null;
+
+            var isValid = Password.IsValid(user.Password, password);
+            if (isValid)
+            {
+                user.Password = "**********"; // フロントには分からないようにする
+                return user;
+            }
+            return null;
         }
     }
 }

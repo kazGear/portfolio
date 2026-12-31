@@ -255,3 +255,56 @@ CLAUDE.md で Claude に記憶させる。一度書いておけば、以降は�
 # 自動テスト
 
 dotnet test ./UnitTests.csproj
+
+## APIの結合テスト
+
+ローカルのPostgreSQL 17を使用する。初回だけ、DB管理ユーザーで以下を実行する。
+
+```sql
+CREATE ROLE kaz_app_test LOGIN;
+```
+
+psqlで `\password kaz_app_test` を実行し、専用ユーザーのパスワードを設定する。
+
+```sql
+CREATE DATABASE kaz_app_test OWNER kaz_app_test;
+REVOKE CONNECT ON DATABASE kaz_app_test FROM PUBLIC;
+```
+
+開発DBからテーブルなどの定義を取り出し、空の専用DBに反映する。
+
+```powershell
+$devDbUser = '開発DBユーザー名'
+$testSchemaDump = Join-Path $env:TEMP "kaz-app-test-schema-$([Guid]::NewGuid()).sql"
+
+pg_dump --schema-only --no-owner --no-privileges `
+    -h 127.0.0.1 -p 5432 -U $devDbUser -d kaz_app -f $testSchemaDump
+psql -X -v ON_ERROR_STOP=1 --single-transaction `
+    -h 127.0.0.1 -p 5432 -U kaz_app_test -d kaz_app_test -f $testSchemaDump
+```
+
+以降、開発DBの定義を変えた場合は同じDDL変更を専用DBにも適用する。
+
+Visual Studioで `IntegrationTests` プロジェクトのユーザーシークレットを開き、接続情報を設定する。
+
+```json
+{
+  "ConnectionStrings": {
+    "IntegrationTests": "Host=127.0.0.1;Port=5432;Database=kaz_app_test;Username=kaz_app_test;Password=<専用ユーザーのパスワード>"
+  }
+}
+```
+
+設定後は、Visual Studioのテストエクスプローラーで `IntegrationTests` を実行する。
+コマンドで実行する場合はリポジトリのルートから実行する。
+
+```powershell
+dotnet test backend/IntegrationTests/IntegrationTests.csproj
+```
+
+Dockerや画面の起動は不要。実行開始時に、テストが書き込むテーブルを1回だけ `TRUNCATE` する。
+対象は `m_code`、`m_user`、`t_my_item`、`m_available_stores`。
+テストが書き込むテーブルを増やす場合は初期化対象にも追加する。
+各ケースは必要なテストデータを用意する。クラスは同じDB上で並列実行できるため、
+データが競合するテストは同じコレクションにまとめる。
+同じ専用DBを使う別のテスト実行は、実行中のテストが終了してから開始する。

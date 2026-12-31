@@ -38,18 +38,18 @@ namespace PrivateApi.Service
         /// <summary>
         /// スキルーデータの読込み
         /// </summary>
-        public async Task<IEnumerable<SkillDTO>> SelectSkills()
-            => await _posgre.Select<SkillDTO>(SkillSQL.SelectSkill());
+        public async Task<IEnumerable<SkillRow>> SelectSkills()
+            => await _posgre.Select<SkillRow>(SkillSQL.SelectSkill());
 
         /// <summary>
         /// スキルマップデータの読込み
         /// </summary>
-        public async Task<IEnumerable<MonsterSkillDTO>> SelectMonsterSkills()
-            => await _posgre.Select<MonsterSkillDTO>(MonsterSQL.SelectMonsterSkill());
+        public async Task<IEnumerable<MonsterSkillRow>> SelectMonsterSkills()
+            => await _posgre.Select<MonsterSkillRow>(MonsterSQL.SelectMonsterSkill());
 
-        public async Task<IEnumerable<CodeDTO>> SelectStateCode()
+        public async Task<IEnumerable<CodeRow>> SelectStateCode()
         {
-            IEnumerable<CodeDTO> codes = await _posgre.Select<CodeDTO>(CodeSQL.SelectCode());
+            IEnumerable<CodeRow> codes = await _posgre.Select<CodeRow>(CodeSQL.SelectCode());
             
             return codes.Where(e => e.CodeId == CCodeType.STATE.Value);
 

@@ -14,7 +14,7 @@ namespace PrivateApi.Service
             _posgre = new PostgreSQL(ConnectionString.Get(Configuration));
         }
 
-        public async Task<BatchConfigDTO> InsertStartLog(string batchName)
+        public async Task<BatchConfigRow> InsertStartLog(string batchName)
         {
             var param = new DynamicParameters();
             param.Add("batch_name", batchName);
@@ -23,13 +23,13 @@ namespace PrivateApi.Service
             await _posgre.Execute(BatchLogSQL.InsertStartLog(), param);
 
             // 自動採番されたid, configdata取得
-            IEnumerable<BatchConfigDTO> configs =
-                await _posgre.Select<BatchConfigDTO>(BatchLogSQL.GetConfig(), param);
+            IEnumerable<BatchConfigRow> configs =
+                await _posgre.Select<BatchConfigRow>(BatchLogSQL.GetConfig(), param);
 
             return configs.Single();
         }
 
-        public async Task UpdateError(Exception ex, BatchConfigDTO config)
+        public async Task UpdateError(Exception ex, BatchConfigRow config)
         {
             var param = new DynamicParameters();
             param.Add("status", "ERROR");
@@ -39,7 +39,7 @@ namespace PrivateApi.Service
             await _posgre.Execute(BatchLogSQL.UpdateStatus(), param);
         }
 
-        public async Task UpdateStatus(BatchConfigDTO config, TimeSpan timeSpan)
+        public async Task UpdateStatus(BatchConfigRow config, TimeSpan timeSpan)
         {
             var param = new DynamicParameters();
 

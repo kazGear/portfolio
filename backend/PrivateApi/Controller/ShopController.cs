@@ -24,7 +24,7 @@ namespace PrivateApi.Controller
         {
             if (string.IsNullOrEmpty(itemId)) return StatusCode(HttpStatus.BadRequest);
 
-            ItemDTO item = await _service.SelectItemOne(itemId);
+            ItemRow item = await _service.SelectItemOne(itemId);
             return StatusCode(HttpStatus.OK, item);
         }
 
@@ -37,7 +37,7 @@ namespace PrivateApi.Controller
             if (string.IsNullOrEmpty(loginId)) return StatusCode(HttpStatus.BadRequest);
   
             // ショップリストを取得
-            IEnumerable<ShopDTO> shops = await _service.SelectShops(loginId);
+            IEnumerable<ShopRow> shops = await _service.SelectShops(loginId);
             return StatusCode(HttpStatus.OK, shops);
         }
 
@@ -52,7 +52,7 @@ namespace PrivateApi.Controller
                 return StatusCode(HttpStatus.OK, new List<string>());
 
             // アイテムリストを取得
-            IEnumerable<ItemDTO> shops = await _service.SelectShopItems(req.loginId, req.selectedShop);
+            IEnumerable<ItemRow> shops = await _service.SelectShopItems(req.loginId, req.selectedShop);
             return StatusCode(HttpStatus.OK, shops);
         }
 
@@ -66,11 +66,11 @@ namespace PrivateApi.Controller
                 string itemId  = req.itemId.Trim();
 
                 // 残金取得
-                UserDTO? user = await _userService.SelectUserOne(loginId);
+                UserRow? user = await _userService.SelectUserOne(loginId);
                 int cash      = user.Cash;
 
                 // 購入品取得
-                ItemDTO item = await _service.SelectItemOne(itemId);
+                ItemRow item = await _service.SelectItemOne(itemId);
 
                 if (cash < item.ItemPrice)
                 {

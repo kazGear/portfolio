@@ -29,8 +29,8 @@ namespace PrivateApi.Service
         /// <summary>
         /// コード値を取得
         /// </summary>
-        public async Task<IEnumerable<CodeDTO>> FetchElementCode()
-            => await _posgre.Select<CodeDTO>(CommonSQL.FetchElementCode());
+        public async Task<IEnumerable<CodeRow>> FetchElementCode()
+            => await _posgre.Select<CodeRow>(CommonSQL.FetchElementCode());
 
     }
 }

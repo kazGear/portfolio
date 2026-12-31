@@ -24,7 +24,7 @@ namespace PrivateApi.Controller
         public async Task<IActionResult> Init()
         {
             // ドロップダウンの選択肢を取得
-            IEnumerable<CodeDTO> dropDown = await _service.FetchDropDown();
+            IEnumerable<CodeRow> dropDown = await _service.FetchDropDown();
             return StatusCode(HttpStatus.OK, dropDown);
         }
 
@@ -33,7 +33,7 @@ namespace PrivateApi.Controller
         {
             if (string.IsNullOrEmpty(loginId)) return StatusCode(HttpStatus.BadRequest);
 
-            IEnumerable<EditMonsterDTO> monsters = await _service.FetchEditMonsters(loginId);
+            IEnumerable<EditMonsterRow> monsters = await _service.FetchEditMonsters(loginId);
             return StatusCode(HttpStatus.OK, monsters);
         }
 
@@ -41,17 +41,17 @@ namespace PrivateApi.Controller
         /// モンスターのステータスを設定する
         /// </summary>
         [HttpPut("api/edit/updateMonsterStatus")]
-        public async Task<IActionResult> UpdateMonsterStatus([FromBody] IEnumerable<EditMonsterDTO>? monsters)
+        public async Task<IActionResult> UpdateMonsterStatus([FromBody] IEnumerable<EditMonsterRow>? monsters)
         {
             if (monsters == null || monsters.Count() == 0) return StatusCode(HttpStatus.BadRequest);
 
             using (var transaction = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
             {
-                IEnumerable<EditMonsterDTO> changeMonsters
+                IEnumerable<EditMonsterRow> changeMonsters
                     = monsters.Where(e => e.IsChanged == true);
 
                 // 未設定値はデフォルト値とする
-                foreach (EditMonsterDTO monster in changeMonsters)
+                foreach (EditMonsterRow monster in changeMonsters)
                 {
                     if (monster.AfterName   == null) monster.AfterName = monster.MonsterName;
                     if (monster.AfterHp     == null) monster.AfterHp = monster.Hp;
@@ -102,7 +102,7 @@ namespace PrivateApi.Controller
         {
             if (string.IsNullOrEmpty(loginId)) return StatusCode(HttpStatus.BadRequest);
 
-            IEnumerable<EditSkillsDTO> result = await _service.FecthEditSkills(loginId);
+            IEnumerable<EditSkillsRow> result = await _service.FecthEditSkills(loginId);
             result = new EditFactory().CreateMonstersWithSkills(result);
 
             return StatusCode(HttpStatus.OK, result);
@@ -114,7 +114,7 @@ namespace PrivateApi.Controller
         [HttpGet("api/edit/fecthAllSkills")]
         public async Task<IActionResult> FecthAllSkills()
         {
-            IEnumerable<AllSkillDTO> result = await _service.FetchAllSkills();
+            IEnumerable<AllSkillRow> result = await _service.FetchAllSkills();
             return StatusCode(HttpStatus.OK, result);
         }
 
@@ -122,7 +122,7 @@ namespace PrivateApi.Controller
         /// モンスターのスキルを変更する
         /// </summary>
         [HttpPut("api/edit/UpdateMonsterSkills")]
-        public async Task<IActionResult> UpdateMonsterSkills([FromBody] IEnumerable<EditSkillsDTO>? skills)
+        public async Task<IActionResult> UpdateMonsterSkills([FromBody] IEnumerable<EditSkillsRow>? skills)
         {
             if (skills == null || skills.Count() == 0) return StatusCode(HttpStatus.BadRequest);
 

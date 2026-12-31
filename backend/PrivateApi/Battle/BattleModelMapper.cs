@@ -14,23 +14,23 @@ public static class BattleModelMapper
     /// </summary>
     public static IEnumerable<MonsterDTO> MappingToMonsterDTO(
         IEnumerable<MonsterDTO> monstersDTO,
-        IEnumerable<SkillDTO> skillsDTO,
-        IEnumerable<MonsterSkillDTO> monsterSkillsDTO)
+        IEnumerable<SkillRow> skillsDTO,
+        IEnumerable<MonsterSkillRow> monsterSkillsDTO)
     {
         IList<MonsterDTO> result = [];
 
         foreach (MonsterDTO monster in monstersDTO)
         {
             // モンスターのスキル対応表を取得
-            IEnumerable<MonsterSkillDTO> skillMap =
+            IEnumerable<MonsterSkillRow> skillMap =
                 monsterSkillsDTO.Where(e => e.MonsterId == monster.MonsterId);
 
-            IList<SkillDTO> bindSkills = [];
+            IList<SkillRow> bindSkills = [];
 
-            foreach (MonsterSkillDTO ms in skillMap)
+            foreach (MonsterSkillRow ms in skillMap)
             {
                 // 対応表を元にスキルを設定
-                SkillDTO skill = skillsDTO.Where(e => e.SkillId == ms.SkillId).Single();
+                SkillRow skill = skillsDTO.Where(e => e.SkillId == ms.SkillId).Single();
                 bindSkills.Add(skill);
             }
 
@@ -70,7 +70,7 @@ public static class BattleModelMapper
         monster.Attack, monster.DefaultAttack, monster.Speed, monster.Dodge, monster.DefaultDodge,
         monster.Week, monster.Skills.Select(ToDefinition), monster.Status.Select(ToDefinition));
 
-    public static SkillDefinition ToDefinition(this SkillDTO skill) => new(
+    public static SkillDefinition ToDefinition(this SkillRow skill) => new(
         skill.SkillId, skill.SkillName, skill.SkillType, skill.Attack, skill.ElementType,
         skill.StateType, skill.TargetType, skill.Weight, skill.DefaultCritical, skill.Critical,
         skill.HitRate, skill.EffectTime);
@@ -78,7 +78,7 @@ public static class BattleModelMapper
     public static StatusDefinition ToDefinition(this StateDTO status) => new(
         status.Name, status.ShortName, status.StateType, status.CancelRate, status.Activate);
 
-    public static StatusCodeDefinition ToStatusCode(this CodeDTO code) => new(
+    public static StatusCodeDefinition ToStatusCode(this CodeRow code) => new(
         code.Value, code.Name, code.ShortName, code.Param3);
 
     public static IEnumerable<MonsterDTO> ConvertToDTO(IEnumerable<IMonster> monsters)
@@ -87,8 +87,8 @@ public static class BattleModelMapper
 
         foreach (IMonster monster in monsters)
         {
-            List<SkillDTO> skills = monster.CurrentSkills()
-                .Select(skill => new SkillDTO(skill)).ToList();
+            List<SkillRow> skills = monster.CurrentSkills()
+                .Select(skill => new SkillRow(skill)).ToList();
             List<StateDTO> status = monster.CurrentStatus()
                 .Select(state => new StateDTO(state)).ToList();
 

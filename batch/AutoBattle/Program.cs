@@ -34,7 +34,7 @@ var configuration = new ConfigurationBuilder()
 // batch log
 string batchName            = "AutoBattle";
 BatchLogger _batchLogger    = new BatchLogger(configuration);
-BatchConfigDTO _batchConfig = await _batchLogger.InsertStartLog(batchName);
+BatchConfigRow _batchConfig = await _batchLogger.InsertStartLog(batchName);
 
 // services
 using var database = new PostgreSQL(ConnectionString.Get(configuration));
@@ -59,8 +59,8 @@ for (int i = 0; i < battleTimes; i++)
 
         // モンスターデータ等の読込み
         IEnumerable<MonsterDTO> monstersFromDB          = await _service.SelectMonsters("admin");
-        IEnumerable<SkillDTO> skillsFromDB              = await _service.SelectSkills();
-        IEnumerable<MonsterSkillDTO> monsterSkillFromDB = await _service.SelectMonsterSkills();
+        IEnumerable<SkillRow> skillsFromDB              = await _service.SelectSkills();
+        IEnumerable<MonsterSkillRow> monsterSkillFromDB = await _service.SelectMonsterSkills();
 
         // モンスターDTO構築
         IEnumerable<MonsterDTO> monstersDTO =
@@ -71,7 +71,7 @@ for (int i = 0; i < battleTimes; i++)
             = _battleSystem.MonsterSelector(monstersDTO, _random.Int(2, 7));
 
         // 戦闘用モンスターを構築
-        IEnumerable<CodeDTO> stateCodeFromDB = await _service.SelectStateCode();
+        IEnumerable<CodeRow> stateCodeFromDB = await _service.SelectStateCode();
         IEnumerable<IMonster> battleMonsters 
             = _monsterFactory.CreateBattleMonsters(
                 battleMonstersDTO.Select(BattleModelMapper.ToDefinition),

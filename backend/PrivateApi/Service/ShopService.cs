@@ -16,49 +16,49 @@ namespace PrivateApi.Service
             _posgre = new PostgreSQL(ConnectionString.Get(configuration));
         }
 
-        public async Task<ItemDTO> SelectItemOne(string itemId)
+        public async Task<ItemRow> SelectItemOne(string itemId)
         {
             var param = new { item_id = itemId };
-            var items = await _posgre.Select<ItemDTO>(ShopSQL.SelectItemOne(), param);
+            var items = await _posgre.Select<ItemRow>(ShopSQL.SelectItemOne(), param);
             return items.Single();                                   
         }
         /// <summary>
         /// 店舗リスト取得
         /// </summary>
-        public async Task<IEnumerable<ShopDTO>> SelectShops(string loginId)
+        public async Task<IEnumerable<ShopRow>> SelectShops(string loginId)
         {
             var param = new { login_id = loginId };
-            return await _posgre.Select<ShopDTO>(ShopSQL.SelectShops(), param);
+            return await _posgre.Select<ShopRow>(ShopSQL.SelectShops(), param);
         }
 
         /// <summary>
         /// 店舗リスト取得
         /// </summary>
-        public async Task<IEnumerable<ItemDTO>> SelectShopItems(string loginId, string shopId)
+        public async Task<IEnumerable<ItemRow>> SelectShopItems(string loginId, string shopId)
         {
             var param = new
             {
                 login_id = loginId,
                 shop_id = shopId
             };
-            return await _posgre.Select<ItemDTO>(ShopSQL.SelectItems(), param);
+            return await _posgre.Select<ItemRow>(ShopSQL.SelectItems(), param);
         }
 
         /// <summary>
         /// 開放可能な店舗一覧を取得
         /// </summary>
-        public async Task<IEnumerable<ShopDTO>> ExistsUsableShop(string loginId)
+        public async Task<IEnumerable<ShopRow>> ExistsUsableShop(string loginId)
         {
             var param = new { login_id = loginId };
-            return await _posgre.Select<ShopDTO>(ShopSQL.ExistsUsableShop(), param);
+            return await _posgre.Select<ShopRow>(ShopSQL.ExistsUsableShop(), param);
         }
 
         /// <summary>
         /// 開放可能な店舗一覧を登録
         /// </summary>
-        public async Task InsertUsableShop(string loginId, IEnumerable<ShopDTO> shops)
+        public async Task InsertUsableShop(string loginId, IEnumerable<ShopRow> shops)
         {
-            foreach (ShopDTO shop in shops)
+            foreach (ShopRow shop in shops)
             {
                 var param = new
                 {

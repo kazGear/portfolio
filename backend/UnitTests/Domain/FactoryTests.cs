@@ -54,9 +54,9 @@ public class FactoryTests
     {
         var first = new MonsterDTO { MonsterId = "first" };
         var second = new MonsterDTO { MonsterId = "second" };
-        var skillA = new SkillDTO { SkillId = "strike" };
-        var skillB = new SkillDTO { SkillId = "heal" };
-        MonsterSkillDTO[] links =
+        var skillA = new SkillRow { SkillId = "strike" };
+        var skillB = new SkillRow { SkillId = "heal" };
+        MonsterSkillRow[] links =
         [
             new() { MonsterId = "second", SkillId = "heal" },
             new() { MonsterId = "first", SkillId = "strike" }
@@ -102,7 +102,7 @@ public class FactoryTests
     [Fact(DisplayName = "同じモンスターの連続行をまとめ、最後のグループも返すこと")]
     public void CreateMonstersWithSkills01()
     {
-        EditSkillsDTO[] rows =
+        EditSkillsRow[] rows =
         [
             EditRow("first", "strike", 10),
             EditRow("first", "kick", 20),
@@ -120,7 +120,7 @@ public class FactoryTests
 
     private MonsterFactory CreateMonsterFactory() => new(new BattleSystem(_randoms), _randoms);
 
-    private static EditSkillsDTO EditRow(string monster, string skill, int attack) => new()
+    private static EditSkillsRow EditRow(string monster, string skill, int attack) => new()
     {
         ItemId = "item_" + monster,
         MonsterId = monster,
@@ -130,6 +130,6 @@ public class FactoryTests
         SkillAttack = attack
     };
 
-    private static CodeDTO PoisonCode() =>
+    private static CodeRow PoisonCode() =>
         new() { Value = CStateType.POISON.Value, Name = "毒", ShortName = "毒", Param3 = 0.25 };
 }

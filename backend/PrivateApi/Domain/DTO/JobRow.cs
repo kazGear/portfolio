@@ -2,7 +2,7 @@
 
 namespace PrivateApi.Domain.DTO
 {
-    public record JobDTO
+    public record JobRow
     {
         public long Id { get; init; }
 
@@ -35,7 +35,7 @@ namespace PrivateApi.Domain.DTO
         public IEnumerable<string> Options { get; set; } = [];
     }
 
-    public record ProjectUsageByFeatureDTO
+    public record ProjectUsageByFeatureRow
     {
         public string FeatureName { get; init; } = string.Empty;
 
@@ -44,7 +44,7 @@ namespace PrivateApi.Domain.DTO
         public double Ratio { get; init; }
     }
 
-    public record WorkPlaceByPrefectureDTO
+    public record WorkPlaceByPrefectureRow
     {
         public string Location { get; set; } = string.Empty;
 
@@ -55,7 +55,7 @@ namespace PrivateApi.Domain.DTO
         public int OnSite { get; init; }
     }
 
-    public record SalaryRangeByFeatureDTO
+    public record SalaryRangeByFeatureRow
     {
         public string FeatureName { get; init; } = string.Empty;
 
@@ -66,7 +66,7 @@ namespace PrivateApi.Domain.DTO
         public double SalaryHigher { get; set; }
     }
 
-    public record SavedJobDataStatusDTO
+    public record SavedJobDataStatusRow
     {
         public string SourceSite { get; init; } = string.Empty;
 

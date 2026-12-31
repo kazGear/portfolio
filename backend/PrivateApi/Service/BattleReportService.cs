@@ -21,7 +21,7 @@ namespace PrivateApi.Service
         /// モンスター種族を取得
         /// </summary>
         /// <returns></returns>
-        public async Task<IEnumerable<MonsterTypeDTO>> SelectMonsterTypes()
+        public async Task<IEnumerable<MonsterTypeRow>> SelectMonsterTypes()
         {
             object parameter = new
             {
@@ -29,14 +29,14 @@ namespace PrivateApi.Service
             };
             string sql = ReportSQL.SelectMonsterTypes();
 
-            return await _posgre.Select<MonsterTypeDTO>(sql, parameter); ;
+            return await _posgre.Select<MonsterTypeRow>(sql, parameter); ;
         }
 
         /// <summary>
         /// モンスター毎のレポートを取得
         /// </summary>
         /// <returns></returns>
-        public async Task<IEnumerable<MonsterReportDTO>> SelectMonsterReport(int monsterTypeId,
+        public async Task<IEnumerable<MonsterReportRow>> SelectMonsterReport(int monsterTypeId,
                                                                              int sortType,
                                                                              bool isAscOrder)
         {
@@ -47,13 +47,13 @@ namespace PrivateApi.Service
 
             string SQL = ReportSQL.SelectMonsterReport(monsterTypeId, sortType, isAscOrder);
 
-            IEnumerable<MonsterReportDTO> report =
-                await _posgre.Select<MonsterReportDTO>(SQL, param);
+            IEnumerable<MonsterReportRow> report =
+                await _posgre.Select<MonsterReportRow>(SQL, param);
 
             return report;
         }
 
-        public async Task<IEnumerable<BattleReportDTO>> SelectBattleReport(int battleScale,
+        public async Task<IEnumerable<BattleReportRow>> SelectBattleReport(int battleScale,
                                                                            DateTime? dateFrom,
                                                                            DateTime? dateTo)
         {
@@ -64,8 +64,8 @@ namespace PrivateApi.Service
 
             string SQL = ReportSQL.SelectBattleReport(battleScale, dateFrom, dateTo);
 
-            IEnumerable <BattleReportDTO> report
-                = await _posgre.Select<BattleReportDTO>(SQL, param);
+            IEnumerable <BattleReportRow> report
+                = await _posgre.Select<BattleReportRow>(SQL, param);
 
             return report;
         }

@@ -6,7 +6,7 @@ namespace PrivateApi.Domain.DTO
     /// <summary>
     /// モンスターパラメータクラス
     /// </summary>
-    public class EditMonsterDTO
+    public class EditMonsterRow
     {
         private string _monsterId;
         private string _monsterName;

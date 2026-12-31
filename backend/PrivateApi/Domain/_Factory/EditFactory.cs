@@ -19,11 +19,11 @@ namespace PrivateApi.Domain._Factory
         /// <summary>
         /// 編集用モンスターデータ（スキル付き）を構築
         /// </summary>
-        public IEnumerable<EditSkillsDTO> CreateMonstersWithSkills(
-            IEnumerable<EditSkillsDTO> monsters)
+        public IEnumerable<EditSkillsRow> CreateMonstersWithSkills(
+            IEnumerable<EditSkillsRow> monsters)
         {
-            IList<EditSkillsDTO> result = [];
-            EditSkillsDTO dto = new();
+            IList<EditSkillsRow> result = [];
+            EditSkillsRow dto = new();
 
             for (int i = 0; i < monsters.Count(); i++)
             {

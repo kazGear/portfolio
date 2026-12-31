@@ -24,7 +24,7 @@ namespace PrivateApi.Controller
         [HttpGet("api/battleReport/init")]
         public async Task<IActionResult> Init()
         {
-            IEnumerable<MonsterTypeDTO> monsterTypes = await _service.SelectMonsterTypes();
+            IEnumerable<MonsterTypeRow> monsterTypes = await _service.SelectMonsterTypes();
             return StatusCode(HttpStatus.OK, monsterTypes);
         }
 
@@ -34,11 +34,11 @@ namespace PrivateApi.Controller
         [HttpPost("api/battleReport/monsterReport")]
         public async Task<IActionResult> SelectMonsterReport([FromBody] ReqMonsterReport req)
         {
-            IEnumerable<MonsterReportDTO> report 
+            IEnumerable<MonsterReportRow> report
                 = await _service.SelectMonsterReport(req.monsterTypeId, req.sortType, req.isAscOrder);
 
             // 勝率を算出
-            IEnumerable<MonsterReportDTO> editedReport = report.Select(e => new MonsterReportDTO
+            IEnumerable<MonsterReportRow> editedReport = report.Select(e => new MonsterReportRow
             {
                 MonsterId   = e.MonsterId,
                 MonsterName = e.MonsterName,
@@ -59,10 +59,10 @@ namespace PrivateApi.Controller
             DateTime? dateFrom = string.IsNullOrEmpty(req.from) ? null : DateTime.Parse(req.from);
             DateTime? dateTo   = string.IsNullOrEmpty(req.to) ? null : DateTime.Parse(req.to);
 
-            IEnumerable<BattleReportDTO> battleReports
+            IEnumerable<BattleReportRow> battleReports
                 = await _service.SelectBattleReport(req.battleScale, dateFrom, dateTo);
                 
-            IEnumerable<BattleReportDTO> editedReport = battleReports.Select(e => new BattleReportDTO
+            IEnumerable<BattleReportRow> editedReport = battleReports.Select(e => new BattleReportRow
             {
                 BattleId         = e.BattleId,
                 BattleEndDateStr = e.BattleEndDate.ToString().Substring(0, 10),

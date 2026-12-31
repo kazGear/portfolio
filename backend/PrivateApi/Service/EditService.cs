@@ -16,24 +16,24 @@ namespace PrivateApi.Service
             _posgre = new PostgreSQL(ConnectionString.Get(configuration));
         }
 
-        internal async Task<IEnumerable<CodeDTO>> FetchDropDown()
-            => await _posgre.Select<CodeDTO>(EditSQL.FetchDropDown());
+        internal async Task<IEnumerable<CodeRow>> FetchDropDown()
+            => await _posgre.Select<CodeRow>(EditSQL.FetchDropDown());
 
         /// <summary>
         /// 編集用モンスターデータ
         /// </summary>
-        internal async Task<IEnumerable<EditMonsterDTO>> FetchEditMonsters(string loginId)
+        internal async Task<IEnumerable<EditMonsterRow>> FetchEditMonsters(string loginId)
         {
             var param = new { login_id = loginId };
-            return await _posgre.Select<EditMonsterDTO>(EditSQL.FetchEditMonsters(), param);
+            return await _posgre.Select<EditMonsterRow>(EditSQL.FetchEditMonsters(), param);
         }
 
         /// <summary>
         /// モンスターのステータスを設定する
         /// </summary>
-        internal async Task UpdateMonsterStatus(IEnumerable<EditMonsterDTO> changeMonsters)
+        internal async Task UpdateMonsterStatus(IEnumerable<EditMonsterRow> changeMonsters)
         {
-            foreach (EditMonsterDTO monster in changeMonsters)
+            foreach (EditMonsterRow monster in changeMonsters)
             {
                 var param = new
                 {
@@ -63,21 +63,21 @@ namespace PrivateApi.Service
         /// <summary>
         /// 編集用モンスターデータ（スキル付き）を取得
         /// </summary>
-        internal async Task<IEnumerable<EditSkillsDTO>> FecthEditSkills(string loginId)
+        internal async Task<IEnumerable<EditSkillsRow>> FecthEditSkills(string loginId)
         {
             var param = new { login_id = loginId };
-            return await _posgre.Select<EditSkillsDTO>(EditSQL.FecthEditSkills(), param);
+            return await _posgre.Select<EditSkillsRow>(EditSQL.FecthEditSkills(), param);
         }
 
-        internal async Task<IEnumerable<AllSkillDTO>> FetchAllSkills()
-            => await _posgre.Select<AllSkillDTO>(EditSQL.FetchAllSkills());
+        internal async Task<IEnumerable<AllSkillRow>> FetchAllSkills()
+            => await _posgre.Select<AllSkillRow>(EditSQL.FetchAllSkills());
 
         /// <summary>
         /// モンスターのスキルを変更する
         /// </summary>
-        internal async Task UpdateMonsterSkills(IEnumerable<EditSkillsDTO> skills)
+        internal async Task UpdateMonsterSkills(IEnumerable<EditSkillsRow> skills)
         {
-            foreach (EditSkillsDTO skill in skills)
+            foreach (EditSkillsRow skill in skills)
             {
                 for (int i = 0; i < skill.MySkillIds.Count(); i++)
                 {

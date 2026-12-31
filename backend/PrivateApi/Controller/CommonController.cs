@@ -45,7 +45,7 @@ namespace PrivateApi.Controller
         [HttpGet("api/common/FetchElementCode")]
         public async Task<IActionResult> FetchElementCode()
         {
-            IEnumerable<CodeDTO> result = await _serviceCommon.FetchElementCode();
+            IEnumerable<CodeRow> result = await _serviceCommon.FetchElementCode();
             return StatusCode(HttpStatus.OK, result);
         }
     }

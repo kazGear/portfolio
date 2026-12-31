@@ -2,7 +2,7 @@
 
 namespace PrivateApi.Domain.DTO
 {
-    public class MonsterTypeDTO
+    public class MonsterTypeRow
     {
         private string _monsterTypeName;
 

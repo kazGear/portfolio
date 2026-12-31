@@ -1,6 +1,6 @@
 ﻿namespace PrivateApi.Domain._Monster
 {
-    public class MonsterSkillDTO
+    public class MonsterSkillRow
     {
         public string MonsterId;
         public string SkillId;

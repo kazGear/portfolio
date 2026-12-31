@@ -2,7 +2,7 @@
 
 namespace PrivateApi.Domain.DTO
 {
-    public class UserDTO
+    public class UserRow
     {
         private string _loginId;
         private string _password;

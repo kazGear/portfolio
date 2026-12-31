@@ -14,6 +14,6 @@
 
         public bool HasNext { get; init; }
 
-        public IEnumerable<JobDTO> Jobs { get; init; } = [];
+        public IEnumerable<JobRow> Jobs { get; init; } = [];
     }
 }

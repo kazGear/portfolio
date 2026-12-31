@@ -1,6 +1,6 @@
 ﻿namespace PrivateApi.Domain.DTO
 {
-    public class LittleDTO<T>
+    public class LittleRow<T>
     {
         public T Param1 { get; set; }
         public T Param2 { get; set; }

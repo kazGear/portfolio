@@ -2,7 +2,7 @@
 
 namespace PrivateApi.Domain.DTO
 {
-    public class BatchConfigDTO
+    public class BatchConfigRow
     {
         private long _logId;
         private DateTime _startAt;

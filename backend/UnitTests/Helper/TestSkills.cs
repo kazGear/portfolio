@@ -22,7 +22,7 @@ namespace UnitTests.Helper
             randoms ??= new Randoms();
             BattleSystem battleSystem = new BattleSystem(randoms);
 
-            SkillDTO dto = CreateDto();
+            SkillRow dto = CreateDto();
             dto.SkillId = skillId;
             dto.Attack = attack;
             dto.DefaultCritical = critical;
@@ -32,9 +32,9 @@ namespace UnitTests.Helper
             return new DamageSkill(dto.ToDefinition(), battleSystem, randoms);
         }
 
-        internal static SkillDTO CreateDto()
+        internal static SkillRow CreateDto()
         {
-            return new SkillDTO
+            return new SkillRow
             {
                 SkillId = "test_damage_skill",
                 SkillName = "テストダメージスキル",
@@ -68,7 +68,7 @@ namespace UnitTests.Helper
         public IEnumerable<IMonster> Targets { get; private set; } = [];
 
         public TestSkill()
-            : this(new SkillDTO
+            : this(new SkillRow
             {
                 SkillId = "test_skill",
                 SkillName = "テスト用スキル",
@@ -77,7 +77,7 @@ namespace UnitTests.Helper
         {
         }
 
-        public TestSkill(SkillDTO dto) : base(dto.ToDefinition(), new FixedRandoms())
+        public TestSkill(SkillRow dto) : base(dto.ToDefinition(), new FixedRandoms())
         {
         }
 

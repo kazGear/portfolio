@@ -5,7 +5,7 @@ namespace PrivateApi.Domain.DTO
     /// <summary>
     /// コードパラメータ for DB
     /// </summary>
-    public class ShopDTO
+    public class ShopRow
     {
         private string _shopId;
         private string _shopName;

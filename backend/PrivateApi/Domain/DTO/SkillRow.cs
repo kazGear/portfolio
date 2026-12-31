@@ -7,7 +7,7 @@ namespace PrivateApi.Domain.DTO
     /// <summary>
     /// スキルパラメータクラス
     /// </summary>
-    public class SkillDTO
+    public class SkillRow
     {
         private string _skillId;
         private string _skillName;
@@ -104,12 +104,12 @@ namespace PrivateApi.Domain.DTO
         /// コンストラクタ
         /// デシリアライズのため必須
         /// </summary>
-        public SkillDTO() { }
+        public SkillRow() { }
 
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public SkillDTO(ISkill model)
+        public SkillRow(ISkill model)
         {
             SkillId = model.SkillId;
             SkillName = model.SkillName;

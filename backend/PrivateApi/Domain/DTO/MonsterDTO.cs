@@ -107,7 +107,7 @@ namespace PrivateApi.Domain.DTO
         }
 
         [JsonPropertyName("Skills")]
-        public IEnumerable<SkillDTO> Skills { get; set; } = [];
+        public IEnumerable<SkillRow> Skills { get; set; } = [];
 
         [JsonPropertyName("Status")]
         public IEnumerable<StateDTO> Status { get; set; } = [];

@@ -29,7 +29,7 @@ public class StateTests
     [MemberData(nameof(StateTypes))]
     public void Create01(int code, Type type)
     {
-        var master = new CodeDTO { Value = code, Name = "状態", ShortName = "状", Param3 = 0.25 };
+        var master = new CodeRow { Value = code, Name = "状態", ShortName = "状", Param3 = 0.25 };
         var factory = new StateFactory([master.ToStatusCode()], new FixedRandoms());
         var state = factory.Create(code);
         var startsActive = type == typeof(Poison) || type == typeof(DeadlyPoison)
@@ -205,7 +205,7 @@ public class StateTests
 
     private static IState CreateState(int code)
     {
-        var master = new CodeDTO { Value = code, Name = "状態", ShortName = "状", Param3 = 0.25 };
+        var master = new CodeRow { Value = code, Name = "状態", ShortName = "状", Param3 = 0.25 };
         return new StateFactory([master.ToStatusCode()], new FixedRandoms()).Create(code);
     }
 

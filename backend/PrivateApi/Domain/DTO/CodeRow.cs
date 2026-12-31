@@ -5,7 +5,7 @@ namespace PrivateApi.Domain.DTO
     /// <summary>
     /// コードパラメータ for DB
     /// </summary>
-    public class CodeDTO
+    public class CodeRow
     {
         private string _codeId;
         private int _value;

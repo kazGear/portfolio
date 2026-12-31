@@ -25,8 +25,8 @@ namespace PrivateApi.Service
             DynamicParameters param = CreateParams(req);
 
             // 案件情報取得
-            IEnumerable<JobDTO> jobs =
-                await _posgre.Select<JobDTO>(
+            IEnumerable<JobRow> jobs =
+                await _posgre.Select<JobRow>(
                     JobSQL.SelectJobs(conditions, featureConditions), param);
 
             // 検索総件数
@@ -51,18 +51,18 @@ namespace PrivateApi.Service
             return res;
         }
 
-        private void SplitFeatures(IEnumerable<JobDTO> jobs)
+        private void SplitFeatures(IEnumerable<JobRow> jobs)
         {
-            foreach (JobDTO job in jobs)
+            foreach (JobRow job in jobs)
             {
                 IEnumerable<string> featuresNames = job.FeatureNamesCSV.Split(",");
                 job.FeatureNames = featuresNames;
             }
         }
 
-        private void SplitOptions(IEnumerable<JobDTO> jobs)
+        private void SplitOptions(IEnumerable<JobRow> jobs)
         {
-            foreach (JobDTO job in jobs)
+            foreach (JobRow job in jobs)
             {
                 IEnumerable<string> options = job.OptionsCSV.Split(",");
                 job.Options = options;
@@ -172,23 +172,23 @@ namespace PrivateApi.Service
             return features;
         }
 
-        public async Task<IEnumerable<ProjectUsageByFeatureDTO>> GetProjectUsageByFeature(string category)
+        public async Task<IEnumerable<ProjectUsageByFeatureRow>> GetProjectUsageByFeature(string category)
         {
             var param = new DynamicParameters();
             param.Add("category", category);
 
-            IEnumerable<ProjectUsageByFeatureDTO> features =
-                await _posgre.Select<ProjectUsageByFeatureDTO>(JobSQL.SelectProjectUsageByFeature(), param);
+            IEnumerable<ProjectUsageByFeatureRow> features =
+                await _posgre.Select<ProjectUsageByFeatureRow>(JobSQL.SelectProjectUsageByFeature(), param);
 
             return features;
         }
 
-        public async Task<IEnumerable<WorkPlaceByPrefectureDTO>> GetWorkPlaceByPrefecture()
+        public async Task<IEnumerable<WorkPlaceByPrefectureRow>> GetWorkPlaceByPrefecture()
         {
-            IEnumerable<WorkPlaceByPrefectureDTO> workPlaces =
-                await _posgre.Select<WorkPlaceByPrefectureDTO>(JobSQL.SelectWorkPlaceByPrefecture());
+            IEnumerable<WorkPlaceByPrefectureRow> workPlaces =
+                await _posgre.Select<WorkPlaceByPrefectureRow>(JobSQL.SelectWorkPlaceByPrefecture());
 
-            foreach (WorkPlaceByPrefectureDTO dto in workPlaces)
+            foreach (WorkPlaceByPrefectureRow dto in workPlaces)
             {   
                 // 所在地不明に対してラベル付け
                 if (string.IsNullOrWhiteSpace(dto.Location)) dto.Location = "？？？";
@@ -196,15 +196,15 @@ namespace PrivateApi.Service
             return workPlaces;
         }
 
-        public async Task<IEnumerable<SalaryRangeByFeatureDTO>> GetSalaryRangeByFeature(string category)
+        public async Task<IEnumerable<SalaryRangeByFeatureRow>> GetSalaryRangeByFeature(string category)
         {
             var param = new DynamicParameters();
             param.Add("category", category);
 
-            IEnumerable<SalaryRangeByFeatureDTO> salaries =
-                await _posgre.Select<SalaryRangeByFeatureDTO>(JobSQL.SelectSalaryRangeByFeature(), param);
+            IEnumerable<SalaryRangeByFeatureRow> salaries =
+                await _posgre.Select<SalaryRangeByFeatureRow>(JobSQL.SelectSalaryRangeByFeature(), param);
 
-            foreach (SalaryRangeByFeatureDTO dto in salaries)
+            foreach (SalaryRangeByFeatureRow dto in salaries)
             {
                 // 小数点以下切り捨て
                 dto.SalaryLower  = Math.Truncate(dto.SalaryLower);
@@ -214,10 +214,10 @@ namespace PrivateApi.Service
             return salaries;
         }
 
-        public async Task<IEnumerable<SavedJobDataStatusDTO>> GetSavedJobDataStatus()
+        public async Task<IEnumerable<SavedJobDataStatusRow>> GetSavedJobDataStatus()
         {
-            IEnumerable<SavedJobDataStatusDTO> status =
-                await _posgre.Select<SavedJobDataStatusDTO>(JobSQL.SelectSavedJobDataStatus());
+            IEnumerable<SavedJobDataStatusRow> status =
+                await _posgre.Select<SavedJobDataStatusRow>(JobSQL.SelectSavedJobDataStatus());
 
             return status;
         }

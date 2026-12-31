@@ -56,8 +56,8 @@ namespace PrivateApi.Controller
         {
             // モンスターデータ等の読込み
             IEnumerable<MonsterDTO> monstersFromDB          = await _service.SelectMonsters(req.loginId);
-            IEnumerable<SkillDTO> skillsFromDB              = await _service.SelectSkills();
-            IEnumerable<MonsterSkillDTO> monsterSkillFromDB = await _service.SelectMonsterSkills();
+            IEnumerable<SkillRow> skillsFromDB              = await _service.SelectSkills();
+            IEnumerable<MonsterSkillRow> monsterSkillFromDB = await _service.SelectMonsterSkills();
 
             // モンスターDTO構築
             IEnumerable<MonsterDTO> monstersDTO =
@@ -119,7 +119,7 @@ namespace PrivateApi.Controller
             if (monsters == null || monsters.Count() == 0) return StatusCode(HttpStatus.BadRequest); 
 
             // 戦闘用モンスターを構築
-            IEnumerable<CodeDTO> codes = await _service.SelectStateCode();
+            IEnumerable<CodeRow> codes = await _service.SelectStateCode();
             IEnumerable<IMonster> battleMonsters = _monsterFactory.CreateBattleMonsters(
                 monsters.Select(BattleModelMapper.ToDefinition),
                 codes.Select(BattleModelMapper.ToStatusCode));

@@ -89,7 +89,7 @@ public class SkillTests
         dto.HitRate = 0.75;
         dto.EffectTime = 300;
 
-        var result = new SkillDTO(new TestSkill(dto));
+        var result = new SkillRow(new TestSkill(dto));
 
         Assert.Equal(dto.SkillId, result.SkillId);
         Assert.Equal(dto.Attack, result.Attack);

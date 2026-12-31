@@ -2,7 +2,7 @@
 
 namespace PrivateApi.Domain.DTO
 {
-    public class AllSkillDTO
+    public class AllSkillRow
     {
         private string _skillId;
         private string _skillName;

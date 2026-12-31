@@ -21,11 +21,11 @@ namespace PrivateApi.Service
         /// <summary>
         /// ユーザ情報取得
         /// </summary>
-        public async Task<UserDTO?> SelectUserOne(string loginId)
+        public async Task<UserRow?> SelectUserOne(string loginId)
         {
             var param = new { login_id = loginId };
 
-            var users = await _posgre.Select<UserDTO>(UserSQL.SelecUserInfo(loginId), param);
+            var users = await _posgre.Select<UserRow>(UserSQL.SelecUserInfo(loginId), param);
             return users.SingleOrDefault();
         }
 
@@ -33,8 +33,8 @@ namespace PrivateApi.Service
         /// 登録済ユーザーを取得
         /// </summary>
         /// <returns></returns>
-        public async Task<IEnumerable<UserDTO>> RegistedSelectUsers()
-            => await _posgre.Select<UserDTO>(UserSQL.SelecUserInfo());
+        public async Task<IEnumerable<UserRow>> RegistedSelectUsers()
+            => await _posgre.Select<UserRow>(UserSQL.SelecUserInfo());
 
         /// <summary>
         /// ユーザ登録
@@ -91,12 +91,12 @@ namespace PrivateApi.Service
         /// <summary>
         /// 使用可能なモンスター数を取得
         /// </summary>
-        public async Task<LittleDTO<int>> SelectMonsterCount(string loginId)
+        public async Task<LittleRow<int>> SelectMonsterCount(string loginId)
         {
             var param = new { login_id = loginId };
 
-            IEnumerable<LittleDTO<int>> result =
-                await _posgre.Select<LittleDTO<int>>(UserSQL.SelectMonsterCount(), param);
+            IEnumerable<LittleRow<int>> result =
+                await _posgre.Select<LittleRow<int>>(UserSQL.SelectMonsterCount(), param);
 
             return result.First();
         }

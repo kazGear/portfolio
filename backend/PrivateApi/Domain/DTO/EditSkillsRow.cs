@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace PrivateApi.Domain.DTO
 {
-    public class EditSkillsDTO
+    public class EditSkillsRow
     {
         // モンスターステータス
 

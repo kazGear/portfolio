@@ -31,7 +31,7 @@ namespace PrivateApi.Controller
         public async Task<IActionResult> Init()
         {
             // 検証用に登録済みユーザを取得
-            IEnumerable<UserDTO> users = await _service.RegistedSelectUsers();
+            IEnumerable<UserRow> users = await _service.RegistedSelectUsers();
             return StatusCode(HttpStatus.OK, users);
         }
 
@@ -41,7 +41,7 @@ namespace PrivateApi.Controller
         [HttpPost("api/user/userInfo")]
         public async Task<IActionResult> SelectUserOne([FromBody] string loginId)
         {
-            UserDTO? user = await _service.SelectUserOne(loginId);
+            UserRow? user = await _service.SelectUserOne(loginId);
             return StatusCode(HttpStatus.OK, user);
         }
 
@@ -85,8 +85,8 @@ namespace PrivateApi.Controller
 
             var param = new { login_id = loginId };
 
-            IEnumerable<UserDTO?> users =
-                await _posgre.Select<UserDTO>(UserSQL.SelectLoginUser(), param);
+            IEnumerable<UserRow?> users =
+                await _posgre.Select<UserRow>(UserSQL.SelectLoginUser(), param);
                                        
             return StatusCode(HttpStatus.OK, users.SingleOrDefault());
         }
@@ -101,7 +101,7 @@ namespace PrivateApi.Controller
 
             await _service.RestartAsPlayer(loginId);
 
-            UserDTO? user = await _service.SelectUserOne(loginId);
+            UserRow? user = await _service.SelectUserOne(loginId);
             return StatusCode(HttpStatus.OK, user);
         }
 
@@ -113,7 +113,7 @@ namespace PrivateApi.Controller
         {
             if (string.IsNullOrEmpty(loginId)) return StatusCode(HttpStatus.BadRequest);
 
-            LittleDTO<int> result = await _service.SelectMonsterCount(loginId);
+            LittleRow<int> result = await _service.SelectMonsterCount(loginId);
             return StatusCode(HttpStatus.OK, $"{result.Param1} / {result.Param2}");
         }
 
@@ -138,7 +138,7 @@ namespace PrivateApi.Controller
                 // 各種登録
                 await _service.UpdateUserResults(hit, req.betGil, req.betRate, loginId);
 
-                IEnumerable<ShopDTO> InsertUsableShop = await _shopService.ExistsUsableShop(loginId);
+                IEnumerable<ShopRow> InsertUsableShop = await _shopService.ExistsUsableShop(loginId);
                 if (InsertUsableShop.Count() > 0)
                 {
                     await _shopService.InsertUsableShop(loginId, InsertUsableShop);

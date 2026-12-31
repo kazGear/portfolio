@@ -21,7 +21,7 @@ namespace PrivateApi.Service
         /// 認証実行 ユーザー検索・パスワード検証
         /// </summary>
 
-        internal async Task<UserDTO?> AuthenticateUser(string loginId, string password)
+        internal async Task<UserRow?> AuthenticateUser(string loginId, string password)
         {
             var param = new
             {
@@ -29,8 +29,8 @@ namespace PrivateApi.Service
             };
 
             // ユーザー検索
-            IEnumerable<UserDTO?> users = 
-                await _posgre.Select<UserDTO>(AuthSQL.SelectLoginUser(), param);
+            IEnumerable<UserRow?> users =
+                await _posgre.Select<UserRow>(AuthSQL.SelectLoginUser(), param);
 
             var user = users.SingleOrDefault();
 

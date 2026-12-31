@@ -2,7 +2,7 @@
 
 namespace PrivateApi.Domain.DTO
 {
-    public class BattleReportDTO
+    public class BattleReportRow
     {
         private int _serial;
         private string _monsterId;

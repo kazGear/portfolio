@@ -30,7 +30,7 @@ namespace PrivateApi.Controller
             string password = req.password.Trim();
 
             // ユーザの認証
-            UserDTO? user = await _service.AuthenticateUser(loginId, password);
+            UserRow? user = await _service.AuthenticateUser(loginId, password);
 
             // 認証失敗
             if (user == null) return StatusCode(HttpStatus.Unauthorized);

@@ -1,6 +1,6 @@
 namespace Monitor.Collector.Database
 {
-    internal class PostgresDto
+    internal class PostgresRow
     {
         public long XactCommit { get; set; }
         public long XactRollback { get; set; }

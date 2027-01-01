@@ -28,7 +28,7 @@ namespace Domain.Battle.Factory
         /// 戦闘用モンスターオブジェクトを構築
         /// </summary>
         public IEnumerable<IMonster> CreateBattleMonsters(
-            IEnumerable<MonsterDefinition> monsters,
+            IEnumerable<MonsterSetup> monsters,
             IEnumerable<StatusCodeDefinition> codes)
         {
             SkillFactory skillFactory = new SkillFactory(codes, _battleSystem, _randoms);
@@ -36,7 +36,7 @@ namespace Domain.Battle.Factory
 
             // バトルモンスター構築
             List<IMonster> battleMonsters = [];
-            foreach (MonsterDefinition m in monsters)
+            foreach (MonsterSetup m in monsters)
             {
                 IEnumerable<ISkill> skills = skillFactory.Create(m.Skills);
 

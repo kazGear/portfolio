@@ -1,8 +1,8 @@
-﻿using CSLib.Lib;
+﻿using Repository.User;
+using CSLib.Lib;
 using CSLib.Middleware;
 using Microsoft.AspNetCore.Mvc;
 using PrivateApi.Domain._User;
-using PrivateApi.Service;
 
 namespace PrivateApi.Controller
 {
@@ -10,11 +10,11 @@ namespace PrivateApi.Controller
     [ApiController]
     public class LoginController : ControllerBase
     {
-        private readonly LoginService _service;
+        private readonly LoginRepository _service;
 
-        public LoginController(IConfiguration configuration)
+        public LoginController(LoginRepository service)
         {
-            _service = new LoginService(configuration);
+            _service = service;
         }
 
         // ユーザ一覧を取得する

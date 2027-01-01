@@ -1,9 +1,11 @@
+using Repository.Edit;
+using Repository.Common;
+using Repository.Battle;
 using PrivateApi.Battle;
 using Domain.Battle.Factory;
 using CSLib.Const;
 using PrivateApi.Domain._Factory;
 using Domain.Battle;
-using PrivateApi.Domain._Monster;
 using Domain.Battle.Skill;
 using Domain.Battle.Status;
 using PrivateApi.Domain.DTO;
@@ -82,7 +84,7 @@ public class FactoryTests
         var factory = CreateMonsterFactory();
 
         var monster = Assert.Single(factory.CreateBattleMonsters(
-            [dto.ToDefinition()], [PoisonCode().ToStatusCode()]));
+            [dto.ToSetup()], [PoisonCode().ToStatusCode()]));
         var roundTrip = Assert.Single(BattleModelMapper.ConvertToDTO([monster]));
 
         Assert.Equal(dto.MonsterId, roundTrip.MonsterId);

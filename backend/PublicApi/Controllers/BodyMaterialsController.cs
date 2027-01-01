@@ -11,10 +11,10 @@ namespace PublicApi.Controllers
         private readonly ILogger<BodyMaterialsController> _logger;
         private readonly BodyMaterialsService _service;
 
-        public BodyMaterialsController(IConfiguration configuration, ILogger<BodyMaterialsController> logger)
+        public BodyMaterialsController(BodyMaterialsService service, ILogger<BodyMaterialsController> logger)
         {
             _logger = logger;
-            _service = new BodyMaterialsService(configuration);
+            _service = service;
         }
 
         [HttpGet("/public/v1/bodyMaterials")]

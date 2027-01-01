@@ -1,143 +1,56 @@
+using Repository.User;
 using CSLib.Const;
-using CSLib.Database;
 using CSLib.Lib;
-using PrivateApi.Domain.DTO;
-using PrivateApi.Sql;
 
 namespace PrivateApi.Service
 {
-    public class UserService
+    public class UserService(UserRepository repository)
     {
-        private readonly IDatabase _posgre;
+        public Task<UserRow?> SelectUserOne(string loginId)
+            => repository.SelectUserOne(loginId);
 
-        /// <summary>
-        /// コンストラクタ
-        /// </summary>
-        public UserService(IConfiguration configuration)
+        public Task<IEnumerable<UserRow>> RegistedSelectUsers()
+            => repository.SelectRegisteredUsers();
+
+        public Task<UserRow?> SelectLoginUser(string loginId)
+            => repository.SelectLoginUser(loginId);
+
+        public Task InsertUser(string loginId, string password, string dispName, string dispShortName)
         {
-            _posgre = new PostgreSQL(ConnectionString.Get(configuration));
+            string passwordHash = Password.GetHash(password);
+
+            return repository.InsertUser(loginId, passwordHash, dispName, dispShortName);
         }
 
-        /// <summary>
-        /// ユーザ情報取得
-        /// </summary>
-        public async Task<UserRow?> SelectUserOne(string loginId)
-        {
-            var param = new { login_id = loginId };
-
-            var users = await _posgre.Select<UserRow>(UserSQL.SelecUserInfo(loginId), param);
-            return users.SingleOrDefault();
-        }
-
-        /// <summary>
-        /// 登録済ユーザーを取得
-        /// </summary>
-        /// <returns></returns>
-        public async Task<IEnumerable<UserRow>> RegistedSelectUsers()
-            => await _posgre.Select<UserRow>(UserSQL.SelecUserInfo());
-
-        /// <summary>
-        /// ユーザ登録
-        /// </summary>
-
-        public async Task InsertUser(string loginId,
-                                     string password,
-                                     string dispName,
-                                     string dispShortName)
-        {
-            // 暗号化
-            string encryptPass = Password.GetHash(password);
-
-            var param = new
-            {
-                login_id = loginId,
-                disp_name = dispName,
-                disp_short_name = dispShortName,
-                password = encryptPass,
-            };
-
-            await _posgre.Execute(UserSQL.InsertUser(), param);
-        }
-
-        /// <summary>
-        /// ユーザが初期か使えるモンスタを設定する
-        /// </summary>
         public async Task InsertStartUpMonsters(string loginId)
         {
-            DateTime now = DateTime.Now;
-
             foreach (CMonsterType monsterType in CMonsterType.START_UP)
             {
-                var param = new
-                {
-                    user_id = loginId,
-                    item_id = monsterType.Value,
-                    not_use_this = false
-                };
-                await _posgre.Execute(UserSQL.InsertStartUpMonsters(), param);
+                await repository.InsertStartUpMonster(loginId, monsterType.Value);
             }
         }
 
-        /// <summary>
-        /// 自己破産（所持金初期化）
-        /// </summary>
-        /// <returns></returns>
-        public async Task RestartAsPlayer(string loginId)
+        public Task RestartAsPlayer(string loginId)
+            => repository.RestartAsPlayer(loginId);
+
+        public Task<LittleRow<int>> SelectMonsterCount(string loginId)
+            => repository.SelectMonsterCount(loginId);
+
+        public Task InsertUsableStore(string loginId)
+            => repository.InsertUsableStore(loginId);
+
+        public Task Purchase(string loginId, int cashAfterPurchase)
+            => repository.Purchase(loginId, cashAfterPurchase);
+
+        public Task UpdateUserResults(bool hit, int betGil, decimal betRate, string loginId)
         {
-            var param = new { login_id = loginId };
-            await _posgre.Execute(UserSQL.RestartAsPlayer(), param);
-        }
+            int wins = hit ? 1 : 0;
+            int losses = hit ? 0 : 1;
+            decimal cash = hit ? Math.Floor(betGil * betRate) : -1 * betGil;
+            decimal winsGetCash = hit ? Math.Floor(betGil * betRate) : 0;
+            int lossesLostCash = hit ? 0 : betGil;
 
-        /// <summary>
-        /// 使用可能なモンスター数を取得
-        /// </summary>
-        public async Task<LittleRow<int>> SelectMonsterCount(string loginId)
-        {
-            var param = new { login_id = loginId };
-
-            IEnumerable<LittleRow<int>> result =
-                await _posgre.Select<LittleRow<int>>(UserSQL.SelectMonsterCount(), param);
-
-            return result.First();
-        }
-
-        /// <summary>
-        /// 使用可能ショップを登録
-        /// </summary>
-        public async Task InsertUsableStore(string loginId)
-        {
-            var param = new { login_id = loginId };
-            await _posgre.Execute(UserSQL.InsertUsableStore(), param);
-        }
-
-        /// <summary>
-        /// アイテム購入に伴う所持金の更新
-        /// </summary>
-        public async Task Purchase(string loginId, int cashAfterPurchase)
-        {
-            var param = new
-            {
-                login_id = loginId,
-                cash     = cashAfterPurchase
-            };
-            await _posgre.Execute(UserSQL.Purchase(), param);
-        }
-
-        /// <summary>
-        /// 勝敗結果を記録（ユーザー）
-        /// </summary>
-        public async Task UpdateUserResults(bool hit, int betGil, decimal betRate, string loginId)
-        {
-            var param = new
-            {
-                login_id = loginId,
-                wins = hit ? 1 : 0,
-                losses = hit ? 0 : 1,
-                cash = hit ? Math.Floor(betGil * betRate) : -1 * betGil,
-                wins_get_cash = hit ? Math.Floor(betGil * betRate) : 0,
-                losses_lost_cash = hit ? 0 : betGil,
-            };
-            await _posgre.Execute(UserSQL.InsertUserResult(), param);
+            return repository.UpdateUserResults(loginId, wins, losses, cash, winsGetCash, lossesLostCash);
         }
     }
 }

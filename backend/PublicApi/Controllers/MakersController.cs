@@ -11,10 +11,10 @@ namespace PublicApi.Controllers
         private readonly ILogger<MakersController> _logger;
         private readonly MakersService _service;
 
-        public MakersController(IConfiguration configuration, ILogger<MakersController> logger)
+        public MakersController(MakersService service, ILogger<MakersController> logger)
         {
             _logger = logger;
-            _service = new MakersService(configuration);
+            _service = service;
         }
 
         [HttpGet("/public/v1/makers")]

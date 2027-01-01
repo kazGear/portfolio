@@ -6,6 +6,8 @@ WORKDIR /src
 COPY KazApi.sln .
 COPY PublicApi/PublicApi.csproj PublicApi/
 COPY CSLib/CSLib.csproj CSLib/
+COPY Domain/Domain.csproj Domain/
+COPY Repository/Repository.csproj Repository/
 
 RUN dotnet restore PublicApi/PublicApi.csproj
 

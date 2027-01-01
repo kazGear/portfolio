@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\CSLib\CSLib.csproj" />
+    <ProjectReference Include="..\Repository\Repository.csproj" />
   </ItemGroup>
 
 </Project>

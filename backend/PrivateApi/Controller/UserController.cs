@@ -1,11 +1,9 @@
-using CSLib.Database;
+using Repository.User;
+using Repository.Shop;
 using CSLib.Lib;
 using Microsoft.AspNetCore.Mvc;
 using PrivateApi.Common;
-using PrivateApi.Common._Filter;
-using PrivateApi.Domain.DTO;
 using PrivateApi.Service;
-using PrivateApi.Sql;
 using System.Transactions;
 
 namespace PrivateApi.Controller
@@ -14,14 +12,12 @@ namespace PrivateApi.Controller
     public class UserController : ControllerBase
     {
         private readonly UserService _service;
-        private readonly ShopService _shopService;
-        private readonly IDatabase _posgre;
+        private readonly ShopRepository _shopRepository;
 
-        public UserController(IConfiguration configuration)
+        public UserController(UserService service, ShopRepository shopRepository)
         {
-            _service = new UserService(configuration);
-            _shopService = new ShopService(configuration);
-            _posgre = new PostgreSQL(ConnectionString.Get(configuration));
+            _service = service;
+            _shopRepository = shopRepository;
         }
 
         /// <summary>
@@ -83,12 +79,8 @@ namespace PrivateApi.Controller
         {
             if (string.IsNullOrEmpty(loginId)) return StatusCode(HttpStatus.BadRequest);
 
-            var param = new { login_id = loginId };
-
-            IEnumerable<UserRow?> users =
-                await _posgre.Select<UserRow>(UserSQL.SelectLoginUser(), param);
-                                       
-            return StatusCode(HttpStatus.OK, users.SingleOrDefault());
+            UserRow? user = await _service.SelectLoginUser(loginId);
+            return StatusCode(HttpStatus.OK, user);
         }
 
         /// <summary>
@@ -138,10 +130,10 @@ namespace PrivateApi.Controller
                 // 各種登録
                 await _service.UpdateUserResults(hit, req.betGil, req.betRate, loginId);
 
-                IEnumerable<ShopRow> InsertUsableShop = await _shopService.ExistsUsableShop(loginId);
+                IEnumerable<ShopRow> InsertUsableShop = await _shopRepository.ExistsUsableShop(loginId);
                 if (InsertUsableShop.Count() > 0)
                 {
-                    await _shopService.InsertUsableShop(loginId, InsertUsableShop);
+                    await _shopRepository.InsertUsableShop(loginId, InsertUsableShop);
                 }
 
                 // 処理完了

@@ -1,6 +1,5 @@
-﻿using CSLib.Lib;
-using PrivateApi.Domain.DTO;
-using PrivateApi.Service;
+﻿using Repository.Common;
+using CSLib.Lib;
 using Microsoft.AspNetCore.Mvc;
 
 namespace PrivateApi.Controller
@@ -8,13 +7,11 @@ namespace PrivateApi.Controller
     [ApiController]
     public class CommonController : ControllerBase
     {
-        private readonly CommonService _serviceCommon;
-        private readonly BattleReportService _serviceReport;
+        private readonly CommonRepository _repository;
 
-        public CommonController(IConfiguration configuration)
+        public CommonController(CommonRepository repository)
         {
-            _serviceCommon = new CommonService(configuration);
-            _serviceReport = new BattleReportService(configuration);
+            _repository = repository;
         }
 
         /// <summary>
@@ -37,7 +34,7 @@ namespace PrivateApi.Controller
                 byte[] imageByte = ms.ToArray();
                 string imageBASE64 = Convert.ToBase64String(imageByte);
 
-                await _serviceCommon.UpdateImage(loginId, imageBASE64);
+                await _repository.UpdateImage(loginId, imageBASE64);
             }
             return StatusCode(HttpStatus.OK, Message.Create("Image upload success."));
         }
@@ -45,7 +42,7 @@ namespace PrivateApi.Controller
         [HttpGet("api/common/FetchElementCode")]
         public async Task<IActionResult> FetchElementCode()
         {
-            IEnumerable<CodeRow> result = await _serviceCommon.FetchElementCode();
+            IEnumerable<CodeRow> result = await _repository.FetchElementCode();
             return StatusCode(HttpStatus.OK, result);
         }
     }

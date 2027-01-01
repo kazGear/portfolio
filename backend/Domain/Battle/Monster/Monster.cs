@@ -18,12 +18,12 @@ namespace Domain.Battle.Monster
         /// コンストラクタ
         /// </summary>
         public Monster(
-            MonsterDefinition definition,
+            MonsterSetup setup,
             IEnumerable<ISkill> skills,
             IEnumerable<IState> status,
             BattleSystem battleSystem,
             IRandoms randoms)
-                : base(definition, skills, status, battleSystem, randoms)
+                : base(setup, skills, status, battleSystem, randoms)
         {
             base._randoms = randoms;
         }

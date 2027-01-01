@@ -44,7 +44,7 @@ namespace UnitTests.Helper
             skills ??= [TestSkills.CreateDamage(randoms: randoms)];
             states ??= [];
 
-            return new Monster(dto.ToDefinition(), skills, states, battleSystem, randoms);
+            return new Monster(dto.ToSetup(), skills, states, battleSystem, randoms);
         }
     }
 }

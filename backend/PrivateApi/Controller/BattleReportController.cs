@@ -1,7 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Repository.Battle;
+using Microsoft.AspNetCore.Mvc;
 using PrivateApi.Common._Filter;
-using PrivateApi.Domain.DTO;
-using PrivateApi.Service;
 using CSLib.Lib;
 using PrivateApi.Common;
 
@@ -11,11 +10,11 @@ namespace PrivateApi.Controller
     [ApiController]
     public class BattleReportController : ControllerBase
     {
-        private readonly BattleReportService _service;
+        private readonly BattleReportRepository _service;
 
-        public BattleReportController(IConfiguration configuration)
+        public BattleReportController(BattleReportRepository service)
         {
-            _service = new BattleReportService(configuration);
+            _service = service;
         }
 
         /// <summary>

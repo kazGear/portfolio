@@ -1,64 +1,32 @@
-using CSLib.Database;
-using Dapper;
-using PrivateApi.Domain.DTO;
-using PrivateApi.Sql;
+using Repository.Batch;
 
 namespace PrivateApi.Service
 {
-    public class BatchLogger
+    public class BatchLogger(BatchLogRepository repository)
     {
-        private readonly IDatabase _posgre;
+        public Task<BatchConfigRow> InsertStartLog(string batchName)
+            => repository.InsertStartLog(batchName);
 
-        public BatchLogger(IConfiguration Configuration)
+        public Task UpdateError(Exception ex, BatchConfigRow config)
+            => repository.UpdateStatus(config.LogId, "ERROR", $"{ex.Message}\n{ex.StackTrace}");
+
+        public Task UpdateStatus(BatchConfigRow config, TimeSpan timeSpan)
         {
-            _posgre = new PostgreSQL(ConnectionString.Get(Configuration));
-        }
-
-        public async Task<BatchConfigRow> InsertStartLog(string batchName)
-        {
-            var param = new DynamicParameters();
-            param.Add("batch_name", batchName);
-
-            // idは自動採番
-            await _posgre.Execute(BatchLogSQL.InsertStartLog(), param);
-
-            // 自動採番されたid, configdata取得
-            IEnumerable<BatchConfigRow> configs =
-                await _posgre.Select<BatchConfigRow>(BatchLogSQL.GetConfig(), param);
-
-            return configs.Single();
-        }
-
-        public async Task UpdateError(Exception ex, BatchConfigRow config)
-        {
-            var param = new DynamicParameters();
-            param.Add("status", "ERROR");
-            param.Add("message", $"{ex.Message}\n{ex.StackTrace}");
-            param.Add("log_id", config.LogId);
-
-            await _posgre.Execute(BatchLogSQL.UpdateStatus(), param);
-        }
-
-        public async Task UpdateStatus(BatchConfigRow config, TimeSpan timeSpan)
-        {
-            var param = new DynamicParameters();
-
-            param.Add("log_id", config.LogId);
-            param.Add("message", "");
-
+            string status;
             if (config.TimeoutMinutes < timeSpan.TotalMinutes)
-            {   
-                param.Add("status", "TIMEOUT");
+            {
+                status = "TIMEOUT";
             }
             else if (config.ExpectedDurationMinutes < timeSpan.TotalMinutes)
             {
-                param.Add("status", "SLOW");
+                status = "SLOW";
             }
             else
             {
-                param.Add("status", "SUCCESS");
+                status = "SUCCESS";
             }
-            await _posgre.Execute(BatchLogSQL.UpdateStatus(), param);
+
+            return repository.UpdateStatus(config.LogId, status, string.Empty);
         }
     }
 }

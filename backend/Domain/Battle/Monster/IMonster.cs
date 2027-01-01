@@ -35,7 +35,7 @@ namespace Domain.Battle.Monster
         /// コンストラクタ
         /// </summary>
         public IMonster(
-            MonsterDefinition definition,
+            MonsterSetup setup,
             IEnumerable<ISkill> skills,
             IEnumerable<IState> status,
             BattleSystem battleSystem,
@@ -43,22 +43,22 @@ namespace Domain.Battle.Monster
         {
             _battleSystem = battleSystem;
 
-            MonsterId = definition.MonsterId;
-            MonsterName = definition.MonsterName;
-            MonsterType = definition.MonsterType;
-            Hp = definition.Hp;
-            if (MaxHp == 0) MaxHp = definition.MaxHp;
-            Attack = definition.Attack;
-            DefaultAttack = definition.DefaultAttack;
-            Speed = definition.Speed;
-            DefaultSpeed= definition.Speed;
-            Dodge = definition.Dodge;
-            DefaultDodge = definition.DefaultDodge;
+            MonsterId = setup.MonsterId;
+            MonsterName = setup.MonsterName;
+            MonsterType = setup.MonsterType;
+            Hp = setup.Hp;
+            if (MaxHp == 0) MaxHp = setup.MaxHp;
+            Attack = setup.Attack;
+            DefaultAttack = setup.DefaultAttack;
+            Speed = setup.Speed;
+            DefaultSpeed= setup.Speed;
+            Dodge = setup.Dodge;
+            DefaultDodge = setup.DefaultDodge;
 
             foreach (IState state in status) _status.Add(state);
             foreach (ISkill skill in skills) _skills.Add(skill);
             Team = CTeam.UNKNOWN.Value;
-            Week = definition.Week;
+            Week = setup.Week;
 
             _randoms = randoms;
         }

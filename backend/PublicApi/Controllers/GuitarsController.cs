@@ -12,10 +12,10 @@ namespace PublicApi.Controllers
         private readonly ILogger<GuitarsController> _logger;
         private readonly GuitarsService _service;
 
-        public GuitarsController(IConfiguration configuration, ILogger<GuitarsController> logger)
+        public GuitarsController(GuitarsService service, ILogger<GuitarsController> logger)
         {
             _logger = logger;
-            _service = new GuitarsService(configuration);
+            _service = service;
         }
 
         [HttpGet("/public/v1/guitars")]

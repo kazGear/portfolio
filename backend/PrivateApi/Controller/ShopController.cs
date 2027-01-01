@@ -1,5 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using PrivateApi.Domain.DTO;
+﻿using Repository.User;
+using Repository.Shop;
+using Microsoft.AspNetCore.Mvc;
 using PrivateApi.Service;
 using CSLib.Lib;
 using PrivateApi.Common;
@@ -10,13 +11,13 @@ namespace PrivateApi.Controller
     [ApiController]
     public class ShopController : ControllerBase
     {
-        private readonly ShopService _service;
+        private readonly ShopRepository _repository;
         private readonly UserService _userService;
 
-        public ShopController(IConfiguration configuration)
+        public ShopController(ShopRepository repository, UserService userService)
         {
-            _service = new ShopService(configuration);
-            _userService = new UserService(configuration);
+            _repository = repository;
+            _userService = userService;
         }
 
         [HttpPost("api/shop/itemInfo")]
@@ -24,7 +25,7 @@ namespace PrivateApi.Controller
         {
             if (string.IsNullOrEmpty(itemId)) return StatusCode(HttpStatus.BadRequest);
 
-            ItemRow item = await _service.SelectItemOne(itemId);
+            ItemRow item = await _repository.SelectItemOne(itemId);
             return StatusCode(HttpStatus.OK, item);
         }
 
@@ -37,7 +38,7 @@ namespace PrivateApi.Controller
             if (string.IsNullOrEmpty(loginId)) return StatusCode(HttpStatus.BadRequest);
   
             // ショップリストを取得
-            IEnumerable<ShopRow> shops = await _service.SelectShops(loginId);
+            IEnumerable<ShopRow> shops = await _repository.SelectShops(loginId);
             return StatusCode(HttpStatus.OK, shops);
         }
 
@@ -52,7 +53,7 @@ namespace PrivateApi.Controller
                 return StatusCode(HttpStatus.OK, new List<string>());
 
             // アイテムリストを取得
-            IEnumerable<ItemRow> shops = await _service.SelectShopItems(req.loginId, req.selectedShop);
+            IEnumerable<ItemRow> shops = await _repository.SelectShopItems(req.loginId, req.selectedShop);
             return StatusCode(HttpStatus.OK, shops);
         }
 
@@ -70,7 +71,7 @@ namespace PrivateApi.Controller
                 int cash      = user.Cash;
 
                 // 購入品取得
-                ItemRow item = await _service.SelectItemOne(itemId);
+                ItemRow item = await _repository.SelectItemOne(itemId);
 
                 if (cash < item.ItemPrice)
                 {
@@ -78,7 +79,7 @@ namespace PrivateApi.Controller
                 }
 
                 // 各種登録
-                await _service.Purchase(loginId, itemId);
+                await _repository.Purchase(loginId, itemId);
                 await _userService.Purchase(loginId, (cash - item.ItemPrice));
 
                 transaction.Complete();

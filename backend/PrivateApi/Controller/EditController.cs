@@ -1,7 +1,7 @@
-﻿using CSLib.Lib;
+﻿using Repository.Edit;
+using Repository.Common;
+using CSLib.Lib;
 using PrivateApi.Domain._Factory;
-using PrivateApi.Domain.DTO;
-using PrivateApi.Service;
 using Microsoft.AspNetCore.Mvc;
 using System.Transactions;
 
@@ -10,11 +10,11 @@ namespace PrivateApi.Controller
     [ApiController]
     public class EditController : ControllerBase
     {
-        private readonly EditService _service;
+        private readonly EditRepository _service;
 
-        public EditController(IConfiguration configuration)
+        public EditController(EditRepository service)
         {
-            _service = new EditService(configuration);
+            _service = service;
         }
 
         /// <summary>

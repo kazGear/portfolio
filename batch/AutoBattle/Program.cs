@@ -1,3 +1,5 @@
+using Repository.Batch;
+using Repository.Common;
 using PrivateApi.Battle;
 using Domain.Battle.Log;
 using CSLib.Const;
@@ -8,7 +10,6 @@ using PrivateApi.Common._Log;
 using Domain.Battle.Factory;
 using Domain.Battle;
 using Domain.Battle.Monster;
-using PrivateApi.Domain._Monster;
 using Domain.Battle.Status;
 using PrivateApi.Domain.DTO;
 using PrivateApi.Service;
@@ -31,15 +32,17 @@ var configuration = new ConfigurationBuilder()
     .AddEnvironmentVariables()
     .Build();
 
+using var database = new PostgreSQL(ConnectionString.Get(configuration));
+
 // batch log
 string batchName            = "AutoBattle";
-BatchLogger _batchLogger    = new BatchLogger(configuration);
+BatchLogger _batchLogger    = new BatchLogger(new BatchLogRepository(database));
 BatchConfigRow _batchConfig = await _batchLogger.InsertStartLog(batchName);
 
 // services
-using var database = new PostgreSQL(ConnectionString.Get(configuration));
-IBattleMonsterRepository battleMonstersRepository = new PostgresBattleMonsterRepository(database);
-BattleService _service         = new BattleService(configuration, battleMonstersRepository);
+IMonsterRepository battleMonstersRepository = new BattleMonsterRepository(database);
+BattleService _service         = new BattleService(
+    battleMonstersRepository, new BattleRepository(database), new CommonRepository(database));
 IRandoms _random               = new Randoms();
 BattleSystem _battleSystem     = new BattleSystem(_random);
 MonsterFactory _monsterFactory = new MonsterFactory(_battleSystem, _random);
@@ -58,24 +61,31 @@ for (int i = 0; i < battleTimes; i++)
          */
 
         // モンスターデータ等の読込み
-        IEnumerable<MonsterDTO> monstersFromDB          = await _service.SelectMonsters("admin");
-        IEnumerable<SkillRow> skillsFromDB              = await _service.SelectSkills();
-        IEnumerable<MonsterSkillRow> monsterSkillFromDB = await _service.SelectMonsterSkills();
+        IReadOnlyList<MonsterSetup> candidates =
+            await battleMonstersRepository.Select("admin");
+        IEnumerable<SkillRow> skillsFromDB = await _service.SelectSkills();
+        IEnumerable<MonsterSkillRow> monsterSkillsFromDB = await _service.SelectMonsterSkills();
 
-        // モンスターDTO構築
-        IEnumerable<MonsterDTO> monstersDTO =
-            BattleModelMapper.MappingToMonsterDTO(monstersFromDB, skillsFromDB, monsterSkillFromDB);
+        List<MonsterSetup> monsters = [];
+        foreach (MonsterSetup monster in candidates)
+        {
+            var skills = monsterSkillsFromDB
+                .Where(link => link.MonsterId == monster.MonsterId)
+                .Select(link => skillsFromDB.Where(skill => skill.SkillId == link.SkillId).Single())
+                .Select(BattleModelMapper.ToDefinition)
+                .ToArray();
+
+            monsters.Add(monster with { Skills = skills, Status = [] });
+        }
 
         // 参加モンスター（モンスター数はランダム）
-        IEnumerable<MonsterDTO> battleMonstersDTO
-            = _battleSystem.MonsterSelector(monstersDTO, _random.Int(2, 7));
+        IEnumerable<MonsterSetup> selectedMonsters =
+            _battleSystem.MonsterSelector(monsters, _random.Int(2, 7));
 
         // 戦闘用モンスターを構築
         IEnumerable<CodeRow> stateCodeFromDB = await _service.SelectStateCode();
-        IEnumerable<IMonster> battleMonsters 
-            = _monsterFactory.CreateBattleMonsters(
-                battleMonstersDTO.Select(BattleModelMapper.ToDefinition),
-                stateCodeFromDB.Select(BattleModelMapper.ToStatusCode));
+        IEnumerable<IMonster> battleMonsters = _monsterFactory.CreateBattleMonsters(
+            selectedMonsters, stateCodeFromDB.Select(BattleModelMapper.ToStatusCode));
 
         // TODO 未実装 チーム決め
         ((List<IMonster>)battleMonsters).ForEach(e => e.DefineTeam(CTeam.A.Value));

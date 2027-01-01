@@ -1,5 +1,5 @@
+using CSLib.Lib;
 using CSLib.Const;
-using PrivateApi.Common._Filter;
 using PrivateApi.Domain.DTO;
 using System.ComponentModel.DataAnnotations;
 using UnitTests.Helper;

@@ -1,10 +1,8 @@
-using CSLib.Const;
-using CSLib.Database;
+using Repository.Common;
+using Repository.Battle;
 using Domain.Battle.Monster;
 using PrivateApi.Battle;
-using PrivateApi.Domain._Monster;
 using PrivateApi.Domain.DTO;
-using PrivateApi.Sql;
 using System.Transactions;
 
 
@@ -12,16 +10,16 @@ namespace PrivateApi.Service
 {
     public class BattleService
     {
-        private readonly IDatabase _posgre;
-        private readonly IBattleMonsterRepository _battleMonsters;
+        private readonly IMonsterRepository _battleMonsters;
+        private readonly BattleRepository _battle;
+        private readonly CommonRepository _common;
 
-        /// <summary>
-        /// コンストラクタ
-        /// </summary>
-        public BattleService(IConfiguration configuration, IBattleMonsterRepository battleMonsters)
+        public BattleService(
+            IMonsterRepository battleMonsters, BattleRepository battle, CommonRepository common)
         {
-            _posgre = new PostgreSQL(ConnectionString.Get(configuration));
             _battleMonsters = battleMonsters;
+            _battle = battle;
+            _common = common;
         }
 
         /// <summary>
@@ -29,8 +27,7 @@ namespace PrivateApi.Service
         /// </summary>
         public async Task<IEnumerable<MonsterDTO>> SelectMonsters(string? loginId = null)
         {
-            IReadOnlyList<BattleMonsterCandidate> monsters =
-                await _battleMonsters.SelectForPlayer(loginId);
+            IReadOnlyList<MonsterSetup> monsters = await _battleMonsters.Select(loginId);
 
             return monsters.Select(BattleModelMapper.ToDTO).ToArray();
         }
@@ -38,22 +35,17 @@ namespace PrivateApi.Service
         /// <summary>
         /// スキルーデータの読込み
         /// </summary>
-        public async Task<IEnumerable<SkillRow>> SelectSkills()
-            => await _posgre.Select<SkillRow>(SkillSQL.SelectSkill());
+        public Task<IEnumerable<SkillRow>> SelectSkills()
+            => _battle.SelectSkills();
 
         /// <summary>
         /// スキルマップデータの読込み
         /// </summary>
-        public async Task<IEnumerable<MonsterSkillRow>> SelectMonsterSkills()
-            => await _posgre.Select<MonsterSkillRow>(MonsterSQL.SelectMonsterSkill());
+        public Task<IEnumerable<MonsterSkillRow>> SelectMonsterSkills()
+            => _battle.SelectMonsterSkills();
 
-        public async Task<IEnumerable<CodeRow>> SelectStateCode()
-        {
-            IEnumerable<CodeRow> codes = await _posgre.Select<CodeRow>(CodeSQL.SelectCode());
-            
-            return codes.Where(e => e.CodeId == CCodeType.STATE.Value);
-
-        }
+        public Task<IEnumerable<CodeRow>> SelectStateCode()
+            => _common.SelectStateCode();
 
         /// <summary>
         /// 勝敗結果を記録（モンスター）
@@ -67,17 +59,7 @@ namespace PrivateApi.Service
                 int seq = 1;
                 foreach (MonsterDTO m in monsters)
                 {
-                    object parameters = new
-                    {
-                        battle_end_date = endDate,
-                        battle_end_time = endTime,
-                        serial = seq,
-                        monster_id = m.MonsterId,
-                        is_win = m.Hp > 0 ? true : false
-                    };
-
-                    string sql = BattleSQL.InsertBattleResult();
-                    await _posgre.Execute(sql, parameters);
+                    await _battle.InsertBattleResult(endDate, endTime, seq, m.MonsterId, m.Hp > 0);
 
                     seq++;
                 }

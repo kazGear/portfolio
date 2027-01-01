@@ -1,4 +1,4 @@
-﻿using PrivateApi.Domain.DTO;
+﻿using Repository.Edit;
 
 namespace PrivateApi.Domain._Factory
 {

@@ -1,3 +1,8 @@
+using Repository.User;
+using Repository.Shop;
+using Repository.Job;
+using Repository.Edit;
+using Repository.Common;
 using CSLib.Database;
 using CSLib.Lib;
 using CSLib.Logging;
@@ -125,7 +130,19 @@ public class Startup
         services.AddScoped<MonsterFactory>();
         services.AddScoped<BattleService>();
         services.AddScoped<IDatabase>(_ => new PostgreSQL(ConnectionString.Get(Configuration)));
-        services.AddScoped<IBattleMonsterRepository, PostgresBattleMonsterRepository>();
+        services.AddScoped<IMonsterRepository, BattleMonsterRepository>();
+        services.AddScoped<BattleRepository>();
+        services.AddScoped<BattleReportRepository>();
+        services.AddScoped<CommonRepository>();
+        services.AddScoped<EditRepository>();
+        services.AddScoped<JobRepository>();
+        services.AddScoped<LoginRepository>();
+        services.AddScoped<ShopRepository>();
+        services.AddScoped<UserRepository>();
+
+        services.AddScoped<AuthService>();
+        services.AddScoped<JobService>();
+        services.AddScoped<UserService>();
     }
 
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ILogger<Startup> logger)

@@ -12,10 +12,10 @@ namespace PublicApi.Controllers
         private readonly ILogger<SeriesController> _logger;
         private readonly SeriesService _service;
 
-        public SeriesController(IConfiguration configuration, ILogger<SeriesController> logger)
+        public SeriesController(SeriesService service, ILogger<SeriesController> logger)
         {
             _logger = logger;
-            _service = new SeriesService(configuration);
+            _service = service;
         }
 
         [HttpGet("/public/v1/series")]

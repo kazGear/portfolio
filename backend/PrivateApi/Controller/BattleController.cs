@@ -1,4 +1,6 @@
-﻿using PrivateApi.Battle;
+﻿using Repository.Common;
+using Repository.Battle;
+using PrivateApi.Battle;
 using Domain.Battle.Log;
 using Microsoft.AspNetCore.Mvc;
 using PrivateApi.Common._Log;
@@ -6,7 +8,6 @@ using PrivateApi.Domain._ViewModel;
 using Domain.Battle.Factory;
 using Domain.Battle;
 using Domain.Battle.Monster;
-using PrivateApi.Domain._Monster;
 using PrivateApi.Domain.DTO;
 using Microsoft.CodeAnalysis;
 using PrivateApi.Service;
@@ -121,7 +122,7 @@ namespace PrivateApi.Controller
             // 戦闘用モンスターを構築
             IEnumerable<CodeRow> codes = await _service.SelectStateCode();
             IEnumerable<IMonster> battleMonsters = _monsterFactory.CreateBattleMonsters(
-                monsters.Select(BattleModelMapper.ToDefinition),
+                monsters.Select(BattleModelMapper.ToSetup),
                 codes.Select(BattleModelMapper.ToStatusCode));
 
             // TODO 未実装 チーム決め

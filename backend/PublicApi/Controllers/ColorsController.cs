@@ -11,10 +11,10 @@ namespace PublicApi.Controllers
         private readonly ILogger<ColorsController> _logger;
         private readonly ColorsService _service;
 
-        public ColorsController(IConfiguration configuration, ILogger<ColorsController> logger)
+        public ColorsController(ColorsService service, ILogger<ColorsController> logger)
         {
             _logger = logger;
-            _service = new ColorsService(configuration);
+            _service = service;
         }
 
         [HttpGet("/public/v1/Colors")]

@@ -1,22 +1,15 @@
-using CSLib.Database;
 using PublicApi.ResponseDtos;
-using PublicApi.Sql;
+using Repository.Guitar;
 
 namespace PublicApi.Services
 {
-    public class MakersService
+    public class MakersService(GuitarCatalogRepository repository)
     {
-        private readonly IDatabase _posgre;
-
-        public MakersService(IConfiguration Configuration)
-        {
-            _posgre = new PostgreSQL(ConnectionString.Get(Configuration));
-        }
-
         public async Task<IEnumerable<CodeResponse>> Get()
         {
-            IEnumerable<CodeResponse> makers = await _posgre.Select<CodeResponse>(MakersSQL.GetMakers());
-            return makers;
+            IEnumerable<GuitarCodeRow> rows = await repository.SelectMakers();
+
+            return rows.Select(CodeResponse.FromRow).ToArray();
         }
     }
 }

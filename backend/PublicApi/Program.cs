@@ -1,3 +1,6 @@
+using CSLib.Database;
+using PublicApi.Services;
+using Repository.Guitar;
 using CSLib.Logging;
 using CSLib.Middleware;
 using CSLib.Notify;
@@ -11,6 +14,14 @@ builder.Host.UseSerilog();
 // Add services to the container.
 
 builder.Services.AddControllers();
+builder.Services.AddScoped<IDatabase>(_ => new PostgreSQL(ConnectionString.Get(builder.Configuration)));
+builder.Services.AddScoped<GuitarCatalogRepository>();
+builder.Services.AddScoped<GuitarRepository>();
+builder.Services.AddScoped<BodyMaterialsService>();
+builder.Services.AddScoped<ColorsService>();
+builder.Services.AddScoped<GuitarsService>();
+builder.Services.AddScoped<MakersService>();
+builder.Services.AddScoped<SeriesService>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddHttpClient<INotify, NotifyDiscord>(); // notify setting

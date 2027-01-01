@@ -1,3 +1,5 @@
+using Repository.Guitar;
+
 ﻿namespace PublicApi.ResponseDtos
 {
     public record GuitarResponse
@@ -53,5 +55,35 @@
         public double Weight { get; init; }
 
         public string Updated { get; init; } = string.Empty;
+
+        internal static GuitarResponse FromRow(GuitarRow row) => new()
+        {
+            Maker = row.Maker,
+            MakerName = row.MakerName,
+            Name = row.Name,
+            Color = row.Color,
+            ColorCd = row.ColorCd,
+            BodyFinish = row.BodyFinish,
+            BodyMaterial = row.BodyMaterial,
+            BodyMaterialTop = row.BodyMaterialTop,
+            BodyMaterialBack = row.BodyMaterialBack,
+            Bridge = row.Bridge,
+            Controls = row.Controls,
+            Comment = row.Comment,
+            Fingerboard = row.Fingerboard,
+            FingerboardName = row.FingerboardName,
+            FretCount = row.FretCount,
+            Inlays = row.Inlays,
+            Joint = row.Joint,
+            NeckMaterial = row.NeckMaterial,
+            NeckMaterialName = row.NeckMaterialName,
+            Pickups = row.Pickups,
+            Price = row.Price,
+            ScaleLengthMm = row.ScaleLengthMm,
+            Series = row.Series,
+            Src = row.Src,
+            Weight = row.Weight,
+            Updated = row.Updated
+        };
     }
 }

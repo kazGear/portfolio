@@ -1,20 +1,15 @@
-using CSLib.Database;
+using Repository.User;
 using CSLib.Lib;
-using PrivateApi.Domain.DTO;
-using PrivateApi.Sql;
 
 namespace PrivateApi.Service
 {
     public class AuthService
     {
-        private readonly IDatabase _posgre;
+        private readonly UserRepository _repository;
 
-        /// <summary>
-        /// コンストラクタ
-        /// </summary>
-        public AuthService(IConfiguration configuration)
+        public AuthService(UserRepository repository)
         {
-            _posgre = new PostgreSQL(ConnectionString.Get(configuration));
+            _repository = repository;
         }
 
         /// <summary>
@@ -23,16 +18,7 @@ namespace PrivateApi.Service
 
         internal async Task<UserRow?> AuthenticateUser(string loginId, string password)
         {
-            var param = new
-            {
-                login_id = loginId,
-            };
-
-            // ユーザー検索
-            IEnumerable<UserRow?> users =
-                await _posgre.Select<UserRow>(AuthSQL.SelectLoginUser(), param);
-
-            var user = users.SingleOrDefault();
+            UserRow? user = await _repository.SelectAuthenticationUser(loginId);
 
             if (user == null) return null;
 

@@ -1,8 +1,9 @@
+using Repository.Common;
+using Repository.Battle;
 using Domain.Battle;
 using Domain.Battle.Monster;
 using Domain.Battle.Skill;
 using Domain.Battle.Status;
-using PrivateApi.Domain._Monster;
 using PrivateApi.Domain.DTO;
 
 namespace PrivateApi.Battle;
@@ -43,10 +44,8 @@ public static class BattleModelMapper
         return result;
     }
 
-    public static MonsterDTO ToDTO(BattleMonsterCandidate candidate)
+    public static MonsterDTO ToDTO(MonsterSetup monster)
     {
-        MonsterDefinition monster = candidate.Monster;
-
         return new MonsterDTO
         {
             MonsterId = monster.MonsterId,
@@ -61,11 +60,11 @@ public static class BattleModelMapper
             Dodge = monster.Dodge,
             DefaultDodge = monster.DefaultDodge,
             Week = monster.Week,
-            BetScore = candidate.BetScore
+            BetScore = monster.BetScore
         };
     }
 
-    public static MonsterDefinition ToDefinition(this MonsterDTO monster) => new(
+    public static MonsterSetup ToSetup(this MonsterDTO monster) => new(
         monster.MonsterId, monster.MonsterName, monster.MonsterType, monster.Hp, monster.MaxHp,
         monster.Attack, monster.DefaultAttack, monster.Speed, monster.Dodge, monster.DefaultDodge,
         monster.Week, monster.Skills.Select(ToDefinition), monster.Status.Select(ToDefinition));

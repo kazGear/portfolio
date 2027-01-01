@@ -1,3 +1,4 @@
+using Repository.Job;
 using CSLib.Lib;
 using Microsoft.AspNetCore.Mvc;
 using PrivateApi.Domain.DTO;
@@ -11,10 +12,10 @@ namespace PublicApi.Controllers
         private readonly ILogger<JobController> _logger;
         private readonly JobService _service;
 
-        public JobController(IConfiguration configuration, ILogger<JobController> logger)
+        public JobController(JobService service, ILogger<JobController> logger)
         {
             _logger = logger;
-            _service = new JobService(configuration);
+            _service = service;
         }
 
         [HttpGet("api/jobs/get")]

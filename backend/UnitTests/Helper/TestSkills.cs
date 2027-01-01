@@ -1,3 +1,4 @@
+using Repository.Battle;
 using PrivateApi.Battle;
 using Domain.Battle.Log;
 using CSLib.Const;

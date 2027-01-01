@@ -1,22 +1,15 @@
-using CSLib.Database;
 using PublicApi.ResponseDtos;
-using PublicApi.Sql;
+using Repository.Guitar;
 
 namespace PublicApi.Services
 {
-    public class ColorsService
+    public class ColorsService(GuitarCatalogRepository repository)
     {
-        private readonly IDatabase _posgre;
-
-        public ColorsService(IConfiguration Configuration)
-        {
-            _posgre = new PostgreSQL(ConnectionString.Get(Configuration));
-        }
-
         public async Task<IEnumerable<CodeResponse>> Get()
         {
-            IEnumerable<CodeResponse> colors = await _posgre.Select<CodeResponse>(ColorsSQL.GetColors());
-            return colors;
+            IEnumerable<GuitarCodeRow> rows = await repository.SelectColors();
+
+            return rows.Select(CodeResponse.FromRow).ToArray();
         }
     }
 }

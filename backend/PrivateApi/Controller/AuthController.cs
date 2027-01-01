@@ -1,6 +1,6 @@
-﻿using CSLib.Lib;
+﻿using Repository.User;
+using CSLib.Lib;
 using PrivateApi.Common;
-using PrivateApi.Domain.DTO;
 using PrivateApi.Service;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,10 +14,10 @@ namespace PrivateApi.Controller
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public AuthController(IConfiguration configuration)
+        public AuthController(IConfiguration configuration, AuthService service)
         {
             _configuration = configuration;
-            _service = new AuthService(configuration);
+            _service = service;
         }
 
         /// <summary>

@@ -1,4 +1,5 @@
-﻿namespace PrivateApi.Domain.DTO
+﻿using Repository.Job;
+namespace PrivateApi.Domain.DTO
 {
     public record JobsResponse
     {

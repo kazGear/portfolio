@@ -26,6 +26,61 @@ React は Vite のホットリロードで反映する。初回やロックフ�
 C#バッチのサービス名は `batch`。手動実行は `dotnet run --project batch/Batch -- auto-battle`。
 Visual Studioでは `Batch` をスタートアップに選び、`AutoBattle` プロファイルを使う。
 
+## Goバッチの起動
+
+### ローカルで直接実行（PowerShell）
+
+リポジトリルートから `batch/goBatch` に移動し、`ENV_FILE` にルートの `.env.dev` を指定する。
+`DB_HOST` がDocker用の `host.docker.internal` で、同じWindows上のPostgreSQLへ接続する場合は、
+`$env:DB_HOST = '127.0.0.1'` で上書きする。既に設定されている環境変数はファイルより優先される。
+
+```powershell
+Set-Location batch/goBatch
+$env:ENV_FILE = (Resolve-Path ../../.env.dev).Path
+
+# 実行したいコマンドを1つ選ぶ
+go run ./cmd/guitar        # ギター収集
+go run ./cmd/job           # 案件収集
+go run ./cmd/batchMonitor  # バッチ異常のDiscord通知
+go run ./cmd/dbArchiver    # PostgreSQLバックアップ
+```
+
+- クローラーは `PARALLEL_COUNT_GUITAR` または `PARALLEL_COUNT_JOB` を使用する。
+  動的ページを取得する場合はブラウザーが必要。Linuxでは `/usr/bin/chromium` を使用する。
+- 監視バッチは `DISCORD_WEBHOOK_URL` を使用し、異常があれば実際に通知する。
+- DBアーカイブはPATH上の `pg_dump` を使い、実行環境の `/app/backup` に保存する。
+  ローカルでの保存先を用意しづらい場合は、下記のDocker実行を使う。
+
+### ローカルDockerで実行（PowerShell）
+
+リポジトリルートで実行する。開発用Composeは `.env.dev` のDB設定を各コンテナに渡す。
+同じWindows上のPostgreSQLに接続する場合、Docker側の `DB_HOST` は
+`host.docker.internal` を使用する。前項で一時的に `DB_HOST` を上書きした場合は、
+元の値に戻すか別のPowerShellで実行する。
+
+```powershell
+$goBatchCompose = @('--env-file', '.env.dev', '-f', 'compose.base.yaml', '-f', 'compose.dev.yaml')
+
+# cronを待たずに単発実行する。実行したいコマンドを1つ選ぶ
+docker compose @goBatchCompose run --rm --no-deps --entrypoint /app/guitar batch-guitar-crawler
+docker compose @goBatchCompose run --rm --no-deps --entrypoint /app/job batch-job-crawler
+docker compose @goBatchCompose run --rm --no-deps --entrypoint /app/batchMonitor batch-monitor
+docker compose @goBatchCompose run --rm --no-deps --entrypoint /app/dbArchiver batch-db-archiver
+```
+
+単発実行でソース変更を反映するときは `run` に `--build` を付ける。
+DBアーカイブの出力はホストの `infrastructure/db/backup/` に残る。
+開発用イメージにはChromiumが入っていないため、動的ページを取得する場合は追加が必要。
+
+cronで定期実行する場合は、対象のサービスを起動する。例えばギター収集なら以下のとおり。
+
+```powershell
+docker compose @goBatchCompose up --build -d batch-guitar-crawler
+docker compose @goBatchCompose logs -f batch-guitar-crawler
+```
+
+この起動方法ではcronが常駐する。収集処理は `batch/goBatch/cron/` に記載された時刻に始まる。
+
 ## 本番（VPS）
 
 通常は `deploy.sh` を使う。統合への初回切り替えでは、未配置のWebApi設定を旧PrivateApiから引き継ぐ。

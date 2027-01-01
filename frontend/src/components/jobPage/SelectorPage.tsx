@@ -20,10 +20,10 @@ const SelectorPage = ({jobsRes, jobParams, styleObj}: ArgProps) => {
     return (
         <CommonPagination changePrevPageHandler={changePrevPageHandler}
                           changeNextPageHandler={changeNextPageHandler}
-                          hasPrev={jobsRes !== null ? jobsRes.HasPrev : false}
-                          hasNext={jobsRes !== null ? jobsRes.HasNext : false}
+                          hasPrev={jobsRes !== null ? jobsRes.hasPrev : false}
+                          hasNext={jobsRes !== null ? jobsRes.hasNext : false}
                           styleObj={styleObj}>
-            <span> {jobsRes?.Page} / {jobsRes?.TotalPages} </span>
+            <span> {jobsRes?.page} / {jobsRes?.totalPages} </span>
         </CommonPagination>
     );
 }

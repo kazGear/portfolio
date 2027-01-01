@@ -1,0 +1,67 @@
+using Repository.Job;
+using CSLib.Lib;
+using Microsoft.AspNetCore.Mvc;
+using WebApi.Private.Contracts;
+using WebApi.Private.Services;
+
+namespace WebApi.Private.Controllers
+{
+    [ApiController]
+    public class JobController : ControllerBase
+    {
+        private readonly ILogger<JobController> _logger;
+        private readonly JobService _service;
+
+        public JobController(JobService service, ILogger<JobController> logger)
+        {
+            _logger = logger;
+            _service = service;
+        }
+
+        [HttpGet("api/jobs/get")]
+        public async Task<IActionResult> GetJobs([FromQuery] JobsReq req)
+        {
+            // null�K�[�h
+            req.FeatureNames = req.FeatureNames ?? [];
+
+            JobsRes jobs = await _service.GetJobs(req);
+            return StatusCode(HttpStatus.OK, jobs);
+        }
+
+        [HttpGet("api/features/get")]
+        public async Task<IActionResult> GetFeatures([FromQuery] string category)
+        {
+            IEnumerable<string> features = await _service.GetFeatures(category);
+            return StatusCode(HttpStatus.OK, features);
+        }
+
+        [HttpGet("api/projectUsageByFeature/get")]
+        public async Task<IActionResult> GetProjectUsageByFeature([FromQuery] string category)
+        {
+            IEnumerable<ProjectUsageByFeatureRow> features = await _service.GetProjectUsageByFeature(category);
+            return StatusCode(HttpStatus.OK, features);
+        }
+
+        [HttpGet("api/workPlaceByPrefecture/get")]
+        public async Task<IActionResult> GetWorkPlaceByPrefecture()
+        {
+            IEnumerable<WorkPlaceByPrefectureRow> workPlaces = await _service.GetWorkPlaceByPrefecture();
+            return StatusCode(HttpStatus.OK, workPlaces);
+        }
+
+        [HttpGet("api/salaryRangeByFeature/get")]
+        public async Task<IActionResult> GetSalaryRangeByFeature([FromQuery] string category)
+        {
+            IEnumerable<SalaryRangeByFeatureRow> salaries = await _service.GetSalaryRangeByFeature(category);
+            return StatusCode(HttpStatus.OK, salaries);
+        }
+
+        [HttpGet("api/savedJobDataStatus/get")]
+        public async Task<IActionResult> GetSavedJobDataStatus()
+        {
+            IEnumerable<SavedJobDataStatusRow> status = await _service.GetSavedJobDataStatus();
+            return StatusCode(HttpStatus.OK, status);
+        }
+
+    }
+}

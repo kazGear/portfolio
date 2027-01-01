@@ -29,8 +29,8 @@ const MonsterTypesListBlock = ({setMonsterTypeId}: ArgProps) => {
             {
                 monsterTypes.map((monster, index) => {
                     return (
-                        <option value={monster.MonsterTypeId} key={index}>
-                            {monster.MonsterTypeName}&nbsp;種
+                        <option value={monster.monsterTypeId} key={index}>
+                            {monster.monsterTypeName}&nbsp;種
                         </option>
                 )})
             }

@@ -11,8 +11,8 @@ const ItemPrice = ({item, myCash}: ArgProps) => {
     return (
         <CommonBorderTd>
         {
-            myCash! < item.ItemPrice ? <CommonAccent>{item.ItemPrice}</CommonAccent>
-                                     : item.ItemPrice
+            myCash! < item.itemPrice ? <CommonAccent>{item.itemPrice}</CommonAccent>
+                                     : item.itemPrice
         } Gil
         </CommonBorderTd>
     );

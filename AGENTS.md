@@ -88,12 +88,11 @@ Dockerなどの実行環境は既存構成を尊重する。
 | ディレクトリ | 技術 | 役割 |
 | --- | --- | --- |
 | `frontend/` | React 18 + Vite + TypeScript + styled-components | SPA（全サービス共通のUI） |
-| `backend/PublicApi/` | ASP.NET Core 8 (net8.0) | 認証不要の公開REST API（`/public/v1/...`） |
-| `backend/PrivateApi/` | ASP.NET Core 8 (net8.0) | アプリ用API（`/api/...`）。ログイン時のJWT発行とトークン確認を提供 |
+| `backend/WebApi/` | ASP.NET Core 8 (net8.0) | 公開REST API（`/public/v1/...`）、アプリ用API（`/api/...`）、SignalR |
 | `backend/CSLib/` | C# クラスライブラリ | 共通基盤（ログ・通知・例外・定数）とDapper+NpgsqlのDBアクセス |
-| `backend/Monitor/` | .NET 8 Worker Service | ホスト、Docker、PostgreSQL、nginx、自身の.NETランタイムを監視し、PrivateApi経由でメトリクス／イベントを配信 |
+| `backend/Monitor/` | .NET 8 Worker Service | ホスト、Docker、PostgreSQL、nginx、自身の.NETランタイムを監視し、WebApi経由でメトリクス／イベントを配信 |
 | `batch/goBatch/` | Go 1.26（モジュール `github.com/kazGear/portfolio/goBatch`） | スクレイピング・バッチ監視・DBアーカイブ |
-| `batch/AutoBattle/` | C# コンソール | 毎日の自動バトル実行バッチ（PrivateApiのDomain層を再利用） |
+| `batch/Batch/` | C# コンソール | 引数でジョブを選択するバッチ（DomainとWebApiを参照） |
 | `infrastructure/` | nginx, PostgreSQL 17 初期化SQL | リバースプロキシ、DB init |
 
 `go.work` はルートから `./batch/goBatch` を参照するためのもの。C#は `backend/KazApi.sln`。
@@ -137,6 +136,26 @@ docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml run 
 Linuxで動的ページを取得する処理は `/usr/bin/chromium` を使う。GoバッチのDockerfileは
 本番用でChromiumをインストールする。開発用イメージで動的ページを取得する場合はChromiumが必要。
 
+### ローカルDockerでのUI回帰確認
+
+- 確認事項は、以下の通り。
+- 全画面に遷移し、アクションを起こしたときにエラー画面が表示されないこと。
+- ブラウザの未捕捉JavaScript例外を確認する。
+- APIの予期しない5xxレスポンスを確認する。
+- 表示内容の正当性やレイアウトは検証しない。
+- 異常を検知しても原因調査・修正はせず、結果のみ報告する。
+- 正常な画面のスクリーンショット取得・解析は不要とする。
+- テーブルの更新状況などを確認する必要はない。
+- 打鍵テストの依頼時は、開発用Composeを起動し、`https://localhost:8443` のメニューから実際に
+  ブラウザーで操作する。起動コマンドの実行直前と最後の打鍵確認直後を記録し、所要時間を報告する。
+- 各画面を、一通り確認する。ログインが必要な画面では、依頼時に指定されたローカルアカウントを使う。
+- モンスター闘技場は、モンスターを選択し、掛け金欄を空欄にして1試合を確認する。結果表示時には
+  モンスター戦績が保存され、勝者がいる場合はユーザーの勝敗も更新される。
+- アイテム購入は実行しない。
+- 更新操作はローカルDBへの書き込みが許可された場合に実施する。登録・編集などで変更した
+  データと結果を記録する。全件初期化など既存データを一括で置き換える操作は個別に確認する。
+- 失敗時は、画面名、操作、HTTPステータス、失敗したAPI、関連するコンテナログを報告する。
+
 ### frontend
 
 ```bash
@@ -146,8 +165,8 @@ npm run dev      # vite --mode dev  → .env.dev が必要
 npm run build    # vite build --mode prod → .env.prod が必要
 ```
 
-`npm run dev` 単体起動時は `vite.config.ts` の proxy で `/public` → `localhost:7170`、
-`/api` と `/hubs` → `localhost:5000` に転送される（= dotnet を別途ローカル起動している前提）。
+`npm run dev` 単体起動時は `vite.config.ts` の proxy で `/public`、`/api`、`/hubs` を
+`localhost:5000` のWebApiへ転送する。
 Viteのproxyまたはnginxを経由する構成では、APIのbase URLを空文字にして相対URLを使う。
 
 lint・テストのスクリプトは未設定。`src/App.test.*` / `setupTests.*` / `reportWebVitals.*` は
@@ -157,8 +176,7 @@ CRA由来の未使用ファイル。
 
 ```bash
 dotnet build backend/KazApi.sln
-dotnet run --project backend/PublicApi -- --urls http://localhost:7170
-dotnet run --project backend/PrivateApi -- --urls http://localhost:5000
+dotnet run --project backend/WebApi -- --urls http://localhost:5000
 ```
 
 C#のテストプロジェクトは存在しない。APIの動作確認には `Development` 環境で有効になるSwaggerを使う。
@@ -219,18 +237,18 @@ dumpからのリストアか手動DDLが必要。`init.sql` を再生成すれ�
 ```
 ブラウザ → nginx(80/443)
              ├ /               → frontend:5173（dev） / ビルド済み静的ファイル（prod）
-             ├ /public/v1/     → public-api:5000
-             ├ /api/           → private-api:5000
-             └ /hubs/monitor   → private-api:5000（SignalR）
+             ├ /public/v1/     → web-api:5000
+             ├ /api/           → web-api:5000
+             └ /hubs/monitor   → web-api:5000（SignalR）
 
-public-api と private-api → 開発はローカルPostgreSQL / 本番は db:5432（PostgreSQL 17）
+web-api → 開発はローカルPostgreSQL / 本番は db:5432（PostgreSQL 17）
 ```
 
 prodでは `infrastructure/nginx/Dockerfile.prod` が React を multi-stage build して nginx に載せるため、
 prodのcomposeに frontend サービスは存在しない。HTTPSはnginxで終端する。
 certbotは12時間間隔で証明書の更新を試み、nginxも12時間間隔で設定と証明書を再読み込みする。
 
-監視ワーカーは `/api/monitor/metric` と `/api/monitor/event` にPOSTする。PrivateApiは
+監視ワーカーは `/api/monitor/metric` と `/api/monitor/event` にPOSTする。WebApiは
 SignalRの `/hubs/monitor` に `ReceiveMetric`（`Metric[]`）と `ReceiveEvent` を配信し、
 フロントの `MonitorPage` は `ReceiveMetric` を購読する。
 
@@ -246,13 +264,11 @@ SignalRの `/hubs/monitor` に `ReceiveMetric`（`Metric[]`）と `ReceiveEvent`
   ローカル実行時は `IConfiguration` の `ConnectionStrings:DefaultConnection` を使う。
 - ギターと案件の一覧は `TotalCount / Page / PageSize / TotalPages / HasPrev / HasNext + 配列` の形で返す
   （`GuitarsResponse`, `JobsResponse`）。有効なページ番号で最終ページを超えた場合は空配列を返す。
-- PrivateApiのコントローラーは `PropertyNamingPolicy = null` でC#のプロパティ名を維持する。
-  PublicApiとSignalRのJSONはcamelCase。フロントの型定義は各レスポンスのキーに揃える。
+- WebApiとSignalRのJSONはcamelCase。フロントの型定義は各レスポンスのキーに揃える。
 - 例外は `CSLib/Middleware/ExceptionHandler.cs`（`ExceptionMiddleware`）で一括処理し、
   Discord通知 + Serilogログ + 500レスポンス（`{ message }`）を返す。
   React StrictModeの二重呼び出し対策として、時刻（時間単位）、パス、例外型、メッセージで重複通知を抑止する。
-- PrivateApi のみ `Startup` クラス構成（`Program.cs` 内）。JWT設定・CORS許可オリジンもここ。
-  PublicApi は minimal hosting の `Program.cs`。
+- WebApiは `Startup` クラス構成（`Program.cs` 内）。JWTとパス別のCORSポリシーもここで設定する。
 - コード値（属性・状態・対象種別など）は `m_code` テーブル ＋ `CSLib/Const/C*.cs`（`Enumeration<T>` 派生の
   `static readonly` 定数）の対応で管理。フロントへは `/api/common/FetchElementCode` で配る。
 
@@ -293,16 +309,20 @@ SignalRの `/hubs/monitor` に `ReceiveMetric`（`Metric[]`）と `ReceiveEvent`
 
 | バッチ | 時刻 | 内容 |
 | --- | --- | --- |
-| `batch-auto-battle` | 20:01 | モンスター自動バトル10回 + 戦績保存 |
+| `batch`（`auto-battle` ジョブ） | 20:01 | モンスター自動バトル10回 + 戦績保存 |
 | `batch-db-archiver` | 20:30 | DBダンプを `infrastructure/db/backup/` へ |
 | `batch-guitar-crawler` | 21:01 | ギター情報クロール |
 | `batch-monitor` | 09:00 | バッチ実行状況の異常検知 → Discord |
 | `batch-job-crawler` | 10:00 | 案件情報クロール |
 
-Goのcron定義は `batch/goBatch/cron/*.txt` をbind mountし、AutoBattleは
-`batch/AutoBattle/crontab.txt` をイメージにコピーする。cronファイルはLFで記述し、末尾も改行で終える。
-Goバッチと本番用AutoBattleの `entrypoint.sh` は `printenv > /etc/environment` を実行してから
+Goのcron定義は `batch/goBatch/cron/*.txt` をbind mountし、C#バッチは
+`batch/Batch/crontab.txt` をイメージにコピーする。cronファイルはLFで記述し、末尾も改行で終える。
+GoバッチとC#バッチの `entrypoint.sh` は `printenv > /etc/environment` を実行してから
 cronを前面起動する。cron行は `. /etc/environment` で環境変数を読み込む。
+
+手動実行は `dotnet run --project batch/Batch -- auto-battle`。Visual Studioでは
+`Batch` プロジェクトをスタートアップに選び、`AutoBattle` プロファイルでF5を押す。
+どちらも設定済みのDBへ戦績を保存する。DBと監視で使うジョブIDは `AutoBattle`。
 
 ### frontend
 
@@ -315,7 +335,7 @@ cronを前面起動する。cron行は `. /etc/environment` で環境変数を�
   localStorage のトークンを `Authorization` ヘッダに自動付与し、非2xxは `ApiError` を投げる。
   受け側は `useApiErrorHandler`（500系は `/ErrorPage` へ遷移）で処理し、
   最上位は `CommonErrorBoundary` で包む。
-- PrivateApiのエンドポイントURLとSignalRの接続先は `src/lib/Constants.ts` に集約する。色・サイズもここ。
+- アプリ用APIのURLとSignalRの接続先は `src/lib/Constants.ts` に集約する。色・サイズもここ。
   ギター画面では `config/env.ts` の公開API用base URLからリクエスト先を組み立てる。
   フロントから使うAPIを追加したら、Controller、URLの定義箇所、`src/types/` を揃える。
 - スタイルは styled-components。インデントは4スペース（`frontend/.prettierrc`）。
@@ -341,7 +361,7 @@ main に直接pushしない。ローカルのgit管理は `C:/repository/portfol
 - `.env.dev` / `.env.prod`（ルート）: DB接続、GoバッチのDiscord Webhook・クローラー設定、本番nginxの公開ポート
 - `frontend/.env.dev` / `.env.prod`: `VITE_PUBLIC_API_BASE_URL` / `VITE_PRIVATE_API_BASE_URL`
 - `backend/*/appsettings*.json`: ローカル実行用の接続文字列、`Jwt:Key`、Discord Webhook
-- `**/Properties/launchSettings*.json`
+- `**/Properties/launchSettings*.json`（ジョブ引数だけを共有する `batch/Batch` の設定を除く）
 
 新しい環境では必要な環境ファイルを配置する。`infrastructure/db/init/init.sql` はGitで追跡している。
 `infrastructure/db/backup/*.dump` は `.gitignore` の対象で、復元に使う場合は別途用意する。
@@ -351,7 +371,7 @@ main に直接pushしない。ローカルのgit管理は `C:/repository/portfol
 VSのF5では起動しない。コンテナが Up の状態で
 「デバッグ → プロセスにアタッチ」→ 接続対象を Docker → 対象プロジェクトの `dotnet` プロセスを選択 →
 エンジンは「マネージド（Unix 用 .NET Core）」。
-対象DLLは `PublicApi.dll` / `PrivateApi.dll` / `Monitor.dll`。
+対象DLLは `WebApi.dll` / `Monitor.dll`。
 
 ## その他
 

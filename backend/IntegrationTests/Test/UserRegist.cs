@@ -1,5 +1,5 @@
 ﻿using CSLib.Database;
-using PrivateApi.Common;
+using WebApi.Private.Contracts;
 using System.Net;
 using System.Net.Http.Json;
 using Xunit;
@@ -12,7 +12,7 @@ namespace IntegrationTests
         public async Task UserRegist01()
         {
             var loginId = "userRegist01";
-            var registUser = new ReqUserRegist(
+            var registUser = new UserRegistReq(
                 loginId: loginId,
                 password: "1234",
                 dispName: "userRegist01",

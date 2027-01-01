@@ -1,7 +1,8 @@
+using WebApi.Private.Battles;
 using CSLib.Const;
-using PrivateApi.Common._Log;
-using PrivateApi.Domain._GameSystem;
-using PrivateApi.Domain._Monster._Skill;
+using WebApi.Private.Common.Logs;
+using Domain.Battles;
+using Domain.Battles.Skills;
 using UnitTests.Helper;
 using Xunit;
 
@@ -28,7 +29,7 @@ public class MonsterTests
         var dto = TestSkills.CreateDto();
         dto.SkillType = noMove ? CSkillType.NOT_MOVE.Value : CSkillType.BLOW.Value;
         var randoms = new FixedRandoms();
-        ISkill skill = noMove ? new NoMoveSkill(dto, randoms) : new TestSkill(dto);
+        ISkill skill = noMove ? new NoMoveSkill(dto.ToDefinition(), randoms) : new TestSkill(dto);
         var monster = TestMonsters.Create(skills: [skill]);
         var logger = new BattleLogger();
 
@@ -57,7 +58,7 @@ public class MonsterTests
     {
         var randoms = new FixedRandoms();
         var skill = new StateSkill(
-            TestSkills.CreateDto(), TestStatus.CreatePowerUp(), new BattleSystem(randoms), randoms);
+            TestSkills.CreateDto().ToDefinition(), TestStatus.CreatePowerUp(), new BattleSystem(randoms), randoms);
         var monster = TestMonsters.Create(skills: [skill]);
         var logger = new BattleLogger();
 

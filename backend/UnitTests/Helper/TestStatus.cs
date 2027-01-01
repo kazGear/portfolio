@@ -1,6 +1,6 @@
 ﻿using CSLib.Const;
 using CSLib.Lib;
-using PrivateApi.Domain._Monster._State;
+using Domain.Battles.Status;
 
 namespace UnitTests.Helper
 {

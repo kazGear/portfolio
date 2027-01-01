@@ -25,7 +25,7 @@ const SalaryRangeByFeature = ({ category }: ArgProps) => {
            .then(data => setData(data ?? []))
            .catch(errorHandler);
 
-        const base = data.reduce((max, item) => Math.max(max, item.FeatureName.length), 0);
+        const base = data.reduce((max, item) => Math.max(max, item.featureName.length), 0);
         setMarginLeftBase(base);
     }, []);
 
@@ -33,8 +33,8 @@ const SalaryRangeByFeature = ({ category }: ArgProps) => {
         <div style={{ height: data.length * 60 }}>
             <ResponsiveBar
                 data={data}
-                keys={["SalaryHigher", "SalaryMedian", "SalaryLower"]}
-                indexBy="FeatureName"
+                keys={["salaryHigher", "salaryMedian", "salaryLower"]}
+                indexBy="featureName"
                 colors={{"scheme": "pastel1"}}
                 layout="horizontal"
                 groupMode="grouped"

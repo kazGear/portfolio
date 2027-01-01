@@ -1,10 +1,11 @@
+using WebApi.Private.Battles;
 using CSLib.Const;
 using CSLib.Lib;
-using PrivateApi.Domain._GameSystem;
-using PrivateApi.Domain._Monster;
-using PrivateApi.Domain._Monster._Skill;
-using PrivateApi.Domain._Monster._State;
-using PrivateApi.Domain.DTO;
+using Domain.Battles;
+using Domain.Battles.Monsters;
+using Domain.Battles.Skills;
+using Domain.Battles.Status;
+using WebApi.Private.Contracts;
 
 namespace UnitTests.Helper
 {
@@ -24,7 +25,7 @@ namespace UnitTests.Helper
             randoms ??= new FixedRandoms();
             BattleSystem battleSystem = new BattleSystem(randoms);
 
-            MonsterDTO dto = new MonsterDTO
+            MonsterDto dto = new MonsterDto
             {
                 MonsterId = monsterId,
                 MonsterName = "テストモンスター",
@@ -43,7 +44,7 @@ namespace UnitTests.Helper
             skills ??= [TestSkills.CreateDamage(randoms: randoms)];
             states ??= [];
 
-            return new Monster(dto, skills, states, battleSystem, randoms);
+            return new Monster(dto.ToSetup(), skills, states, battleSystem, randoms);
         }
     }
 }

@@ -87,11 +87,11 @@ PRS / SCHECTER / .strandberg / TOM ANDERSON / ZEMAITIS
 
 ## System Monitor
 
-.NET 8 Worker Serviceが各コンポーネントのメトリクスを収集し、PrivateApiを経由してSignalRでReactへ配信します。
+.NET 8 Worker Serviceが各コンポーネントのメトリクスを収集し、WebApiを経由してSignalRでReactへ配信します。
 収集周期は1秒を目標とし、画面では直近30回分の受信データを保持します。
 
 ```text
-監視対象 → Collector → MetricWorker → PrivateApi → SignalR Hub → React / Nivo
+監視対象 → Collector → MetricWorker → WebApi → SignalR Hub → React / Nivo
 ```
 
 ### メトリクス収集
@@ -117,7 +117,7 @@ PRS / SCHECTER / .strandberg / TOM ANDERSON / ZEMAITIS
 | Process | CPU・メモリ使用率ランキング |
 | Self | Monitor自身の.NETランタイム指標 |
 | Database | PostgreSQL統計値とキャッシュヒット率 |
-| Docker | public-api、private-api、nginx、monitorのCPU・メモリ使用状況 |
+| Docker | web-api、nginx、monitorのCPU・メモリ使用状況 |
 
 現在はリアルタイムのメトリクス収集・配信・表示が中心です。
 従来のAPI例外通知・バッチ異常通知は、System Monitorとは別の仕組みで実装しています。
@@ -141,17 +141,15 @@ PRS / SCHECTER / .strandberg / TOM ANDERSON / ZEMAITIS
 flowchart LR
     Client["ブラウザ / API利用者"] --> Nginx["nginx（HTTPS）"]
     Nginx -->|Web UI| UI["React SPA"]
-    Nginx -->|REST /public/v1| Public["PublicApi"]
-    Nginx -->|REST /api| Private["PrivateApi"]
-    Nginx <-->|SignalR /hubs/monitor| Private
-    Public --> DB[("PostgreSQL")]
-    Private --> DB
-    Monitor["Monitor Worker"] -->|メトリクス配信| Private
+    Nginx -->|REST /public/v1 と /api| Api["WebApi"]
+    Nginx <-->|SignalR /hubs/monitor| Api
+    Api --> DB[("PostgreSQL")]
+    Monitor["Monitor Worker"] -->|メトリクス配信| Api
     Monitor -->|統計取得| DB
     Targets["ホスト / Docker / nginx"] -->|指標収集| Monitor
     Sources["ギターメーカー / 案件サイト"] --> Crawler["Go クローラー"]
     Crawler --> DB
-    Battle["C# AutoBattle"] --> DB
+    Battle["C# Batch（AutoBattle）"] --> DB
     DB --> Ops["Go 運用バッチ"]
     Ops --> Notify["Discord通知 / DBバックアップ"]
 ```
@@ -159,7 +157,7 @@ flowchart LR
 本番ではnginxがTLSを終端し、Reactのビルド済み静的ファイルを配信します。
 開発環境ではnginxからVite開発サーバーへリバースプロキシします。
 
-PublicApiは公開データ取得用、PrivateApiはWebアプリ向けのAPI・SignalR配信用です。
+WebApiは公開データ取得、アプリ用API、SignalR配信を提供します。
 
 ## 設計・実装の特徴
 
@@ -188,11 +186,11 @@ Goのクローラーでは `Scraper[T]`、`PageProvider`、`ModelParser[T]` を�
 | --- | --- | --- |
 | batch-monitor | 09:00 | バッチ実行ログに基づく異常・未実行の検知とDiscord通知 |
 | batch-job-crawler | 10:00 | IT案件を収集し、DBに保存 |
-| batch-auto-battle | 20:01 | 自動バトルと戦績の保存 |
+| batch（auto-battle） | 20:01 | 自動バトルと戦績の保存 |
 | batch-db-archiver | 20:30 | pg_dumpによるDBバックアップ、30日より古いバックアップの削除 |
 | batch-guitar-crawler | 21:01 | ギター情報の収集・保存 |
 
-- PublicApi・PrivateApiで共通の例外処理、Serilogによるログ記録、Discordへの例外通知を実装。
+- WebApiで共通の例外処理、Serilogによるログ記録、Discordへの例外通知を実装。
 - Docker Composeでサービスを管理。一部サービスのコンテナログにサイズ・世代制限を設定。
 - Certbotによる証明書更新処理を定期実行。
 - `develop` から `main` へのPRを通じて変更を反映。mainへのpushまたは手動実行を契機に、
@@ -204,12 +202,11 @@ Goのクローラーでは `Scraper[T]`、`PageProvider`、`ModelParser[T]` を�
 | パス | 内容 |
 | --- | --- |
 | [frontend/](frontend) | React SPA、画面・グラフ、サイトマップ生成スクリプト |
-| [backend/PublicApi/](backend/PublicApi) | ギター情報を取得する公開REST API |
-| [backend/PrivateApi/](backend/PrivateApi) | 案件検索・分析、ゲーム、アプリ向けAPI、SignalR Hub |
+| [backend/WebApi/](backend/WebApi) | 公開REST API、案件検索・分析、ゲーム、アプリ用API、SignalR Hub |
 | [backend/CSLib/](backend/CSLib) | DBアクセス、定数、ログ、例外処理、通知などの共通ライブラリ |
 | [backend/Monitor/](backend/Monitor) | メトリクス収集用の常駐Worker |
 | [batch/goBatch/](batch/goBatch) | クローラー、バッチ監視、DBアーカイブ |
-| [batch/AutoBattle/](batch/AutoBattle) | モンスターバトルの定期実行 |
+| [batch/Batch/](batch/Batch) | ジョブ引数で起動するC#バッチ。AutoBattleで戦績を保存 |
 | [infrastructure/](infrastructure) | nginx設定、DB初期化SQLなど |
 | [_docs/](./_docs) | 設計・運用メモ、スクリーンショット |
 | [compose.base.yaml](compose.base.yaml) / [compose.dev.yaml](compose.dev.yaml) / [compose.prod.yaml](compose.prod.yaml) | Composeの共通・開発・本番設定 |
@@ -236,8 +233,7 @@ npm run build
 
 # C#（リポジトリルートで実行）
 dotnet build backend/KazApi.sln
-dotnet run --project backend/PublicApi -- --urls http://localhost:7170
-dotnet run --project backend/PrivateApi -- --urls http://localhost:5000
+dotnet run --project backend/WebApi -- --urls http://localhost:5000
 dotnet run --project backend/Monitor
 
 # Go（batch/goBatch/ で実行）
@@ -246,7 +242,7 @@ go test ./...
 ```
 
 Viteの単体開発サーバーは `/public`、`/api`、`/hubs` をローカルのAPIに転送する設定です。
-Monitorのローカル起動時は `ApiSettings:BaseUrl` をPrivateApiの接続先に設定してください。
+Monitorのローカル起動時は `ApiSettings:BaseUrl` をWebApiの接続先に設定してください。
 DBが必要な処理の実行・テストには開発用DBを使います。
 
 ## Guitar Data API
@@ -286,7 +282,7 @@ DBが必要な処理の実行・テストには開発用DBを使います。
 クローラーは、価格がオープン価格の場合に `-1`、未定義の場合に `-2`、解析できなかった場合に `-3` を使います。
 `name` と `series` は大文字・小文字を区別せず検索します。
 検索総件数は `totalCount`、各ページのギター情報は `guitars` に含まれます。
-パラメータの検証範囲は [GuitarsRequest](backend/PublicApi/RequestDtos/GuitarsRequest.cs) を参照してください。
+パラメータの検証範囲は [GuitarsReq](backend/WebApi/Public/RequestDtos/GuitarsReq.cs) を参照してください。
 
 ### リクエスト例
 
@@ -312,4 +308,4 @@ GET /public/v1/guitars?name=Strat&sort=price&order=ASC&page=1&pageSize=25
 
 ギター情報には `maker`（数値コード）、`makerName`、`name`、`color`、価格、
 材質、ピックアップ、スケール長などが含まれます。
-詳細は [GuitarResponse](backend/PublicApi/ResponseDtos/GuitarResponse.cs) を参照してください。
+詳細は [GuitarRes](backend/WebApi/Public/ResponseDtos/GuitarRes.cs) を参照してください。

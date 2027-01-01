@@ -7,17 +7,14 @@ $root = Resolve-Path (Join-Path $PSScriptRoot "..\..")
 
 $targets = @(
     # .NET build artifacts
-    "$root\backend\PrivateApi\bin",
-    "$root\backend\PrivateApi\obj",
-
-    "$root\backend\PublicApi\bin",
-    "$root\backend\PublicApi\obj",
+    "$root\backend\WebApi\bin",
+    "$root\backend\WebApi\obj",
 
     "$root\backend\CSLib\bin",
     "$root\backend\CSLib\obj",
 
-    "$root\batch\AutoBattle\bin",
-    "$root\batch\AutoBattle\obj",
+    "$root\batch\Batch\bin",
+    "$root\batch\Batch\obj",
 
     # React build artifacts
     "$root\frontend\dist"

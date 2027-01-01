@@ -76,16 +76,16 @@ const MonsterReportBlock = (
                 {
                     monsterReport.map((report) => {
                         return (
-                            <tr key={report.MonsterId}>
-                                <CommonBorderTd><span style={{marginLeft: "40px"}}>{report.MonsterName}</span></CommonBorderTd>
+                            <tr key={report.monsterId}>
+                                <CommonBorderTd><span style={{marginLeft: "40px"}}>{report.monsterName}</span></CommonBorderTd>
                                 <CommonBorderTd>
-                                    <Img src={monsterImages(report.MonsterId)}
+                                    <Img src={monsterImages(report.monsterId)}
                                           alt=""
                                           style={{height: "40px", width: "40px"}}/>
                                 </CommonBorderTd>
-                                <CommonBorderTd>{report.Wins} 勝</CommonBorderTd>
-                                <CommonBorderTd>{report.BattleCount} 戦</CommonBorderTd>
-                                <CommonBorderTd>{report.WinRate}</CommonBorderTd>
+                                <CommonBorderTd>{report.wins} 勝</CommonBorderTd>
+                                <CommonBorderTd>{report.battleCount} 戦</CommonBorderTd>
+                                <CommonBorderTd>{report.winRate}</CommonBorderTd>
                             </tr>
                         )
                     })

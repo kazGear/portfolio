@@ -29,15 +29,15 @@ const MonsterSelectorBlock = ({
                                 <input
                                     type="radio"
                                     name="betMonster"
-                                    value={monster.MonsterId}
+                                    value={monster.monsterId}
                                     onChange={(e) => validSelect(e)}
                                 />
-                                &emsp;{monster.MonsterName}
+                                &emsp;{monster.monsterName}
                             </label>
                         </td>
                         {/* 賭けレート */}
                         <td>
-                            <span style={{marginLeft: "20px"}}>（レート：{monster.BetRate}倍）</span>
+                            <span style={{marginLeft: "20px"}}>（レート：{monster.betRate}倍）</span>
                         </td>
                     </tr>
                     ))

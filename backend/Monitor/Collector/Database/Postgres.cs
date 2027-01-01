@@ -29,7 +29,7 @@ namespace Monitor.Collector.Database
         {
             try
             {
-                IEnumerable<PostgresDto> dtos = await _db.Select<PostgresDto>(_sqlPgStatDatabase);
+                IEnumerable<PostgresRow> dtos = await _db.Select<PostgresRow>(_sqlPgStatDatabase);
                 var dto = dtos.First();
 
                 return new List<Metric>()
@@ -48,7 +48,7 @@ namespace Monitor.Collector.Database
             }
         }
 
-        private Metric Commited(PostgresDto dto)
+        private Metric Commited(PostgresRow dto)
         {
             return new Metric()
             {
@@ -60,7 +60,7 @@ namespace Monitor.Collector.Database
             };
         }
 
-        private Metric Rollback(PostgresDto dto)
+        private Metric Rollback(PostgresRow dto)
         {
             return new Metric()
             {
@@ -72,7 +72,7 @@ namespace Monitor.Collector.Database
             };
         }
 
-        private Metric CacheHitRate(PostgresDto dto)
+        private Metric CacheHitRate(PostgresRow dto)
         {
             return new Metric()
             {
@@ -84,7 +84,7 @@ namespace Monitor.Collector.Database
             };
         }
 
-        private Metric TempBytes(PostgresDto dto)
+        private Metric TempBytes(PostgresRow dto)
         {
             return new Metric()
             {
@@ -96,7 +96,7 @@ namespace Monitor.Collector.Database
             };
         }
 
-        private Metric Deadlocks(PostgresDto dto)
+        private Metric Deadlocks(PostgresRow dto)
         {
             return new Metric()
             {

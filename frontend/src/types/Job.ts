@@ -1,29 +1,29 @@
 export interface JobsResponse {
-    TotalCount: number;
-    Page:       number;
-    PageSize:   number;
-    TotalPages: number;
-    HasPrev:    boolean;
-    HasNext:    boolean;
-    Jobs:       Job[];
+    totalCount: number;
+    page:       number;
+    pageSize:   number;
+    totalPages: number;
+    hasPrev:    boolean;
+    hasNext:    boolean;
+    jobs:       Job[];
 }
 
 export interface Job {
-    Id:               number;
-    Url:              string;
-    Title:            string;
-    Location:         string;
-    MinSalaryAtMonth: number;
-    MaxSalaryAtMonth: number;
-    EmploymentType:   string;
-    WorkPlace:        string;
-    SourceSite:       string;
-    CreatedAt:        string;
-    UpdatedAt:        string;
-    FeatureNamesCSV:  string;
-    OptionsCSV:       string;
-    FeatureNames:     string[];
-    Options:          string[];
+    id:               number;
+    url:              string;
+    title:            string;
+    location:         string;
+    minSalaryAtMonth: number;
+    maxSalaryAtMonth: number;
+    employmentType:   string;
+    workPlace:        string;
+    sourceSite:       string;
+    createdAt:        string;
+    updatedAt:        string;
+    featureNamesCSV:  string;
+    optionsCSV:       string;
+    featureNames:     string[];
+    options:          string[];
 }
 
 export type JobParams = {
@@ -57,29 +57,29 @@ export type JobParams = {
 };
 
 export type ProjectUsage = {
-    FeatureName:  string;
-    FeatureCount: number;
-    Ratio:        number;
+    featureName:  string;
+    featureCount: number;
+    ratio:        number;
 }
 
 export type WorkPlace = {
-    Location:   string;
-    FullRemote: number;
-    Hybrid:     number;
-    OnSite:     number;
+    location:   string;
+    fullRemote: number;
+    hybrid:     number;
+    onSite:     number;
 }
 
 export type SalaryRange = {
-    FeatureName:  string;
-    SalaryLower:  number;
-    SalaryMedian: number;
-    SalaryHigher: number;
+    featureName:  string;
+    salaryLower:  number;
+    salaryMedian: number;
+    salaryHigher: number;
 }
 
 export type SavedJobData = {
-    SourceSite:     string;
-    SavedPageIdMin: number;
-    SavedPageIdMax: number;
-    JobCount:       number;
-    ExistRatio:     number;
+    sourceSite:     string;
+    savedPageIdMin: number;
+    savedPageIdMax: number;
+    jobCount:       number;
+    existRatio:     number;
 }

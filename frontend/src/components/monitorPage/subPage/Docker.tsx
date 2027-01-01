@@ -4,7 +4,7 @@ import DockerUsage, { getDockerCpuScaleMax } from "../graph/DockerUsage";
 import { GraphArea, GraphTitle } from "../parts/Graph";
 import { SectionStack } from "../parts/Summary";
 
-const containers = ["public-api", "private-api", "nginx", "monitor"];
+const containers = ["web-api", "nginx", "monitor"];
 
 const ContainerSection = styled.section`
     min-width: 0;

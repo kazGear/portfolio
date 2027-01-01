@@ -28,17 +28,17 @@ const EditMonsterWeekBlock = (
 
     return (
         <>
-            <BorderTd>{monster.WeekName}</BorderTd>
+            <BorderTd>{monster.weekName}</BorderTd>
             <BorderTd>
                 <Select styleObj={{width: "50px"}}
                         onChange={(e: React.ChangeEvent<HTMLSelectElement> | undefined) => {
-                            monster.AfterWeek = Number.parseInt(e!.target.value);
-                            monster.IsChanged = true;
+                            monster.afterWeek = Number.parseInt(e!.target.value);
+                            monster.isChanged = true;
                         }}>
                     <option value="0"></option>
                     {
                         weekDropDown.map((opt, index) => (
-                            <option key={index} value={opt.Value}>{opt.Name}</option>
+                            <option key={index} value={opt.value}>{opt.name}</option>
                         ))
                     }
 

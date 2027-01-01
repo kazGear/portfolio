@@ -11,11 +11,11 @@ const EditMonsterNameBlock = ({monster}: ArgProps) => {
         <CommonBorderTd>
             <CommonInput styleObj={{width: "120px"}}
                     inputType="text"
-                    defaultValue={monster.MonsterName}
+                    defaultValue={monster.monsterName}
                     labelTitle=""
                     onChange={(e: React.ChangeEvent<HTMLInputElement> | undefined) => {
-                        monster.AfterName = e!.target.value;
-                        monster.IsChanged = true;
+                        monster.afterName = e!.target.value;
+                        monster.isChanged = true;
                     }}/>
         </CommonBorderTd>
     );

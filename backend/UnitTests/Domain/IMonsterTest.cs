@@ -1,9 +1,9 @@
 using CSLib.Const;
-using PrivateApi.Common._Log;
+using WebApi.Private.Common.Logs;
 using Domain.Battle.Monster;
 using Domain.Battle.Skill;
 using Domain.Battle.Status;
-using PrivateApi.Contracts;
+using WebApi.Private.Contracts;
 using System.Diagnostics;
 using UnitTests.Helper;
 using Xunit;

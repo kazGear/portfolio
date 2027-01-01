@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.IdentityModel.Tokens;
 using System.Net;
 
-namespace PrivateApi.Common._Filter
+namespace WebApi.Private.Common.Filters
 {
     /// <summary>
     /// 例外フィルター

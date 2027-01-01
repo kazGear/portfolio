@@ -1,20 +1,20 @@
 ﻿using Repository.Common;
 using Repository.Battle;
-using PrivateApi.Battle;
+using WebApi.Private.Battles;
 using Domain.Battle.Log;
 using Microsoft.AspNetCore.Mvc;
-using PrivateApi.Common._Log;
-using PrivateApi.Contracts;
+using WebApi.Private.Common.Logs;
+using WebApi.Private.Contracts;
 using Domain.Battle.Factory;
 using Domain.Battle;
 using Domain.Battle.Monster;
 using Microsoft.CodeAnalysis;
-using PrivateApi.Service;
+using WebApi.Private.Services;
 using CSLib.Lib;
 using System.Transactions;
 using CSLib.Const;
 
-namespace PrivateApi.Controller
+namespace WebApi.Private.Controllers
 {
     [ApiController]
     public class BattleController : ControllerBase

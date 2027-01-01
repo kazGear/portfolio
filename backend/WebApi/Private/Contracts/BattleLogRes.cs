@@ -1,6 +1,6 @@
 using Domain.Battle.Log;
 
-namespace PrivateApi.Contracts;
+namespace WebApi.Private.Contracts;
 
 public sealed record BattleLogRes(
     string TargetMonsterId,

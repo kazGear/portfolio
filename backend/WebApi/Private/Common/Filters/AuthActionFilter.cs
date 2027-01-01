@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.Extensions.Primitives;
 
-namespace PrivateApi.Common._Filter
+namespace WebApi.Private.Common.Filters
 {
     /// <summary>
     /// 認証フィルター

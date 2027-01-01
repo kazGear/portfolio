@@ -1,13 +1,13 @@
 using Repository.Battle;
-using PrivateApi.Battle;
+using WebApi.Private.Battles;
 using Domain.Battle.Log;
 using CSLib.Const;
 using CSLib.Lib;
-using PrivateApi.Common._Log;
+using WebApi.Private.Common.Logs;
 using Domain.Battle;
 using Domain.Battle.Monster;
 using Domain.Battle.Skill;
-using PrivateApi.Contracts;
+using WebApi.Private.Contracts;
 
 namespace UnitTests.Helper
 {

@@ -1,6 +1,6 @@
 ﻿using Repository.Edit;
 
-namespace PrivateApi.Edit
+namespace WebApi.Private.Edits
 {
     /// <summary>
     /// スキル生成クラス

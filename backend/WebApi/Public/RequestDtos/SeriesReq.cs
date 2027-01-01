@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
 
-namespace PublicApi.RequestDtos
+namespace WebApi.Public.RequestDtos
 {
     public record SeriesReq
     {

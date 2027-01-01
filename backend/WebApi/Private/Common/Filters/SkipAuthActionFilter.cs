@@ -1,4 +1,4 @@
-﻿namespace PrivateApi.Common._Filter
+﻿namespace WebApi.Private.Common.Filters
 {
     /// <summary>
     /// 認証フィルター スキップマーカー

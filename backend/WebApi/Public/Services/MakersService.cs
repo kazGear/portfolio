@@ -1,7 +1,7 @@
-using PublicApi.ResponseDtos;
+using WebApi.Public.ResponseDtos;
 using Repository.Guitar;
 
-namespace PublicApi.Services
+namespace WebApi.Public.Services
 {
     public class MakersService(GuitarCatalogRepository repository)
     {

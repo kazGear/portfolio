@@ -1,7 +1,7 @@
 using Repository.User;
 using CSLib.Lib;
 
-namespace PrivateApi.Service
+namespace WebApi.Private.Services
 {
     public class AuthService
     {

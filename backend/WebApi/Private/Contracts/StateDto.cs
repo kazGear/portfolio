@@ -2,7 +2,7 @@
 using CSLib.Const;
 using Domain.Battle.Status;
 
-namespace PrivateApi.Contracts
+namespace WebApi.Private.Contracts
 {
     public class StateDto
     {

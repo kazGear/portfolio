@@ -2,11 +2,11 @@ using Repository.User;
 using Repository.Shop;
 using CSLib.Lib;
 using Microsoft.AspNetCore.Mvc;
-using PrivateApi.Contracts;
-using PrivateApi.Service;
+using WebApi.Private.Contracts;
+using WebApi.Private.Services;
 using System.Transactions;
 
-namespace PrivateApi.Controller
+namespace WebApi.Private.Controllers
 {
     [ApiController]
     public class UserController : ControllerBase

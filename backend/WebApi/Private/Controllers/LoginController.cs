@@ -2,9 +2,9 @@
 using CSLib.Lib;
 using CSLib.Middleware;
 using Microsoft.AspNetCore.Mvc;
-using PrivateApi.Contracts;
+using WebApi.Private.Contracts;
 
-namespace PrivateApi.Controller
+namespace WebApi.Private.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]

@@ -1,11 +1,11 @@
-using PrivateApi.Battle;
+using WebApi.Private.Battles;
 using CSLib.Const;
 using CSLib.Lib;
 using Domain.Battle;
 using Domain.Battle.Monster;
 using Domain.Battle.Skill;
 using Domain.Battle.Status;
-using PrivateApi.Contracts;
+using WebApi.Private.Contracts;
 
 namespace UnitTests.Helper
 {

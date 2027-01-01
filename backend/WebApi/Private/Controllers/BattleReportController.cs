@@ -1,10 +1,10 @@
 ﻿using Repository.Battle;
 using Microsoft.AspNetCore.Mvc;
-using PrivateApi.Common._Filter;
+using WebApi.Private.Common.Filters;
 using CSLib.Lib;
-using PrivateApi.Contracts;
+using WebApi.Private.Contracts;
 
-namespace PrivateApi.Controller
+namespace WebApi.Private.Controllers
 {
     [SkipAuthActionFilter]
     [ApiController]

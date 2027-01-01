@@ -1,6 +1,6 @@
 using Repository.Guitar;
 
-﻿namespace PublicApi.ResponseDtos
+﻿namespace WebApi.Public.ResponseDtos
 {
     public record GuitarRes
     {

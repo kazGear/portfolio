@@ -1,14 +1,14 @@
 using Repository.Edit;
 using Repository.Common;
 using Repository.Battle;
-using PrivateApi.Battle;
+using WebApi.Private.Battles;
 using Domain.Battle.Factory;
 using CSLib.Const;
-using PrivateApi.Edit;
+using WebApi.Private.Edits;
 using Domain.Battle;
 using Domain.Battle.Skill;
 using Domain.Battle.Status;
-using PrivateApi.Contracts;
+using WebApi.Private.Contracts;
 using UnitTests.Helper;
 using Xunit;
 

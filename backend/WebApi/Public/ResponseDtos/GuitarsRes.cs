@@ -1,4 +1,4 @@
-﻿namespace PublicApi.ResponseDtos
+﻿namespace WebApi.Public.ResponseDtos
 {
     public record GuitarsRes
     {

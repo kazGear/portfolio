@@ -2,7 +2,7 @@ using Repository.User;
 using CSLib.Const;
 using CSLib.Lib;
 
-namespace PrivateApi.Service
+namespace WebApi.Private.Services
 {
     public class UserService(UserRepository repository)
     {

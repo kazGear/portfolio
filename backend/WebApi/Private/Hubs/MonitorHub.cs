@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.SignalR;
 
-namespace PrivateApi.Hubs
+namespace WebApi.Private.Hubs
 {
     /// <summary>
     /// クライアントとのインターフェイス

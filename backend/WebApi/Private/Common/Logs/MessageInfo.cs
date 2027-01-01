@@ -1,7 +1,7 @@
 ﻿using Domain.Battle.Log;
 using Domain.Battle.Monster;
 
-namespace PrivateApi.Common._Log
+namespace WebApi.Private.Common.Logs
 {
     public class MessageInfo
     {

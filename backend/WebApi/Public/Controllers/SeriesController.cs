@@ -1,10 +1,10 @@
 using CSLib.Lib;
 using Microsoft.AspNetCore.Mvc;
-using PublicApi.RequestDtos;
-using PublicApi.ResponseDtos;
-using PublicApi.Services;
+using WebApi.Public.RequestDtos;
+using WebApi.Public.ResponseDtos;
+using WebApi.Public.Services;
 
-namespace PublicApi.Controllers
+namespace WebApi.Public.Controllers
 {
     [ApiController]
     public class SeriesController : ControllerBase

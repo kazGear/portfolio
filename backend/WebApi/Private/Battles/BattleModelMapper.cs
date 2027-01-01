@@ -4,9 +4,9 @@ using Domain.Battle;
 using Domain.Battle.Monster;
 using Domain.Battle.Skill;
 using Domain.Battle.Status;
-using PrivateApi.Contracts;
+using WebApi.Private.Contracts;
 
-namespace PrivateApi.Battle;
+namespace WebApi.Private.Battles;
 
 public static class BattleModelMapper
 {

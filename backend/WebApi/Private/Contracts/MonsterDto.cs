@@ -2,7 +2,7 @@
 using Repository.Battle;
 using Domain.Battle.Monster;
 
-namespace PrivateApi.Contracts
+namespace WebApi.Private.Contracts
 {
     /// <summary>
     /// モンスターパラメータクラス

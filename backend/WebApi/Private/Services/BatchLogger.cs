@@ -1,6 +1,6 @@
 using Repository.Batch;
 
-namespace PrivateApi.Service
+namespace WebApi.Private.Services
 {
     public class BatchLogger(BatchLogRepository repository)
     {

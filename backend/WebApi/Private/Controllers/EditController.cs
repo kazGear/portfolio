@@ -1,11 +1,11 @@
 ﻿using Repository.Edit;
 using Repository.Common;
 using CSLib.Lib;
-using PrivateApi.Edit;
+using WebApi.Private.Edits;
 using Microsoft.AspNetCore.Mvc;
 using System.Transactions;
 
-namespace PrivateApi.Controller
+namespace WebApi.Private.Controllers
 {
     [ApiController]
     public class EditController : ControllerBase

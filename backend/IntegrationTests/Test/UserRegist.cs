@@ -1,5 +1,5 @@
 ﻿using CSLib.Database;
-using PrivateApi.Contracts;
+using WebApi.Private.Contracts;
 using System.Net;
 using System.Net.Http.Json;
 using Xunit;

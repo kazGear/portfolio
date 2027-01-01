@@ -1,12 +1,12 @@
 using Repository.Common;
 using Repository.Battle;
 using Domain.Battle.Monster;
-using PrivateApi.Battle;
-using PrivateApi.Contracts;
+using WebApi.Private.Battles;
+using WebApi.Private.Contracts;
 using System.Transactions;
 
 
-namespace PrivateApi.Service
+namespace WebApi.Private.Services
 {
     public class BattleService
     {

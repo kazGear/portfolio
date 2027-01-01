@@ -1,10 +1,10 @@
 ﻿using Repository.User;
 using CSLib.Lib;
-using PrivateApi.Contracts;
-using PrivateApi.Service;
+using WebApi.Private.Contracts;
+using WebApi.Private.Services;
 using Microsoft.AspNetCore.Mvc;
 
-namespace PrivateApi.Controller
+namespace WebApi.Private.Controllers
 {
     public class AuthController : ControllerBase
     {

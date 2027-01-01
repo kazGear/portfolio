@@ -1,8 +1,8 @@
 using Repository.Battle;
-using PrivateApi.Battle;
+using WebApi.Private.Battles;
 using CSLib.Const;
-using PrivateApi.Common._Log;
-using PrivateApi.Contracts;
+using WebApi.Private.Common.Logs;
+using WebApi.Private.Contracts;
 using Domain.Battle;
 using Domain.Battle.Skill;
 using Domain.Battle.Status;

@@ -2,7 +2,7 @@
 using CSLib.Lib;
 using Microsoft.AspNetCore.Mvc;
 
-namespace PrivateApi.Controller
+namespace WebApi.Private.Controllers
 {
     [ApiController]
     public class CommonController : ControllerBase

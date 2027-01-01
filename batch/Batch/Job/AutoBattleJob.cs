@@ -1,18 +1,18 @@
 using Repository.Batch;
 using Repository.Common;
-using PrivateApi.Battle;
+using WebApi.Private.Battles;
 using Domain.Battle.Log;
 using CSLib.Const;
 using CSLib.Database;
 using CSLib.Lib;
 using Microsoft.Extensions.Configuration;
-using PrivateApi.Common._Log;
+using WebApi.Private.Common.Logs;
 using Domain.Battle.Factory;
 using Domain.Battle;
 using Domain.Battle.Monster;
 using Domain.Battle.Status;
-using PrivateApi.Contracts;
-using PrivateApi.Service;
+using WebApi.Private.Contracts;
+using WebApi.Private.Services;
 using Repository.Battle;
 using System.Text;
 

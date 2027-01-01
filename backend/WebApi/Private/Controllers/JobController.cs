@@ -1,10 +1,10 @@
 using Repository.Job;
 using CSLib.Lib;
 using Microsoft.AspNetCore.Mvc;
-using PrivateApi.Contracts;
-using PrivateApi.Service;
+using WebApi.Private.Contracts;
+using WebApi.Private.Services;
 
-namespace PublicApi.Controllers
+namespace WebApi.Private.Controllers
 {
     [ApiController]
     public class JobController : ControllerBase

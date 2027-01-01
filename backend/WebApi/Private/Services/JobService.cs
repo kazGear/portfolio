@@ -1,7 +1,7 @@
 using Repository.Job;
-using PrivateApi.Contracts;
+using WebApi.Private.Contracts;
 
-namespace PrivateApi.Service
+namespace WebApi.Private.Services
 {
     public class JobService
     {

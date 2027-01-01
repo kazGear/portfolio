@@ -1,6 +1,6 @@
-using PrivateApi.Battle;
+using WebApi.Private.Battles;
 using CSLib.Const;
-using PrivateApi.Common._Log;
+using WebApi.Private.Common.Logs;
 using Domain.Battle;
 using Domain.Battle.Skill;
 using UnitTests.Helper;

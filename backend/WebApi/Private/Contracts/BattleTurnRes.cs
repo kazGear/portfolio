@@ -1,4 +1,4 @@
-﻿namespace PrivateApi.Contracts
+﻿namespace WebApi.Private.Contracts
 {
     public class BattleTurnRes
     {

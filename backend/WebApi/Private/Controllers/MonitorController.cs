@@ -1,9 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
 using Monitor.Domain;
-using PrivateApi.Hubs;
+using WebApi.Private.Hubs;
 
-namespace PrivateApi.Controller
+namespace WebApi.Private.Controllers
 {
     [ApiController]
     public class MonitorController : ControllerBase

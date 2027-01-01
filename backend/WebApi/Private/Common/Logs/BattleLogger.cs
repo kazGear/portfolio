@@ -1,5 +1,5 @@
 ﻿using Domain.Battle.Log;
-namespace PrivateApi.Common._Log
+namespace WebApi.Private.Common.Logs
 {
     /// <summary>
     /// 戦闘料用ログクラス

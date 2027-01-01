@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace PrivateApi.Contracts
+namespace WebApi.Private.Contracts
 {
     public class FetchLoginUsersReq
     {

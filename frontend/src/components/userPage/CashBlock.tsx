@@ -20,16 +20,16 @@ interface ArgProps {
 }
 
 const CashBlock = ({user}: ArgProps) => {
-    const [cash, setCash] = useState<number | null>(user?.Cash ?? null);
-    const [bankruptcyCnt, setBankruptcyCnt] = useState<number | null>(user?.BankruptcyCnt ?? null);
+    const [cash, setCash] = useState<number | null>(user?.cash ?? null);
+    const [bankruptcyCnt, setBankruptcyCnt] = useState<number | null>(user?.bankruptcyCnt ?? null);
 
     const loginId: string | null = localStorage.getItem(KEYS.USER_ID);
     /**
      * 値更新
      */
     useEffect(() => {
-        setCash(user?.Cash ?? null);
-        setBankruptcyCnt(user?.BankruptcyCnt ?? null);
+        setCash(user?.cash ?? null);
+        setBankruptcyCnt(user?.bankruptcyCnt ?? null);
     }, [user]);
     /**
      * 自己破産（所持金初期化）
@@ -37,8 +37,8 @@ const CashBlock = ({user}: ArgProps) => {
     const restartAsPlayer = useCallback(() => {
         const restart = async () => {
             const user: UserDTO | null = await api.PUT<UserDTO>(`${URLS.RESTART_AS_PLAYER}`, loginId);
-            setCash(user?.Cash ?? null);
-            setBankruptcyCnt(user?.BankruptcyCnt ?? null);
+            setCash(user?.cash ?? null);
+            setBankruptcyCnt(user?.bankruptcyCnt ?? null);
         }
         restart();
     }, [loginId]);

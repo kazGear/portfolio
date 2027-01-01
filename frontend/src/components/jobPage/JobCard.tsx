@@ -41,7 +41,7 @@ interface ArgProps {
 const JobCard = ({ job }: ArgProps) => {
 
     return (
-        <Link to={job!.Url} target="_blank" style={{textDecoration: "none", color: "inherit"}}>
+        <Link to={job!.url} target="_blank" style={{textDecoration: "none", color: "inherit"}}>
             <CardFrame>
                 <table style={{margin: "20px"}}>
                     <thead>
@@ -53,26 +53,26 @@ const JobCard = ({ job }: ArgProps) => {
                     <tbody>
                         <tr>
                             <Th>タイトル</Th>
-                            <td><h3 style={{color: COLORS.ACCENT_FONT_PINK}}>{job?.Title}</h3></td>
+                            <td><h3 style={{color: COLORS.ACCENT_FONT_PINK}}>{job?.title}</h3></td>
                         </tr>
                         <tr>
                             <Th>所在地</Th>
-                            <td><P>{job?.Location}</P></td>
+                            <td><P>{job?.location}</P></td>
                         </tr>
                         <tr>
                             <Th>勤務形態</Th>
-                            <td><P>{job?.WorkPlace}</P></td>
+                            <td><P>{job?.workPlace}</P></td>
                         </tr>
                         <tr>
                             <Th>報酬</Th>
-                            <td><P>{parseJobPrice(job?.MinSalaryAtMonth, job?.MaxSalaryAtMonth)}</P></td>
+                            <td><P>{parseJobPrice(job?.minSalaryAtMonth, job?.maxSalaryAtMonth)}</P></td>
                         </tr>
                         <tr>
                             <Th>特徴</Th>
                             <td>
                                 {
-                                    job?.FeatureNames.map(
-                                        feature => <Span key={job.Url + feature}>{feature}</Span>
+                                    job?.featureNames.map(
+                                        feature => <Span key={job.url + feature}>{feature}</Span>
                                     )
                                 }
                             </td>
@@ -81,15 +81,15 @@ const JobCard = ({ job }: ArgProps) => {
                             <Th>オプション</Th>
                             <td>
                                 {
-                                    job?.Options.map(
-                                        option => <Span key={job.Url + option}>{option}</Span>
+                                    job?.options.map(
+                                        option => <Span key={job.url + option}>{option}</Span>
                                     )
                                 }
                             </td>
                         </tr>
                         <tr>
                             <Th>ソース</Th>
-                            <td><P>{job?.SourceSite}</P></td>
+                            <td><P>{job?.sourceSite}</P></td>
                         </tr>
                     </tbody>
                 </table>

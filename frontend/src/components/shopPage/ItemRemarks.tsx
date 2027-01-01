@@ -11,7 +11,7 @@ const ItemRemarks = ({item}: ArgProps) => {
     return (
         <CommonBorderTd>
         {
-            item.Remarks.split("\n").map((line, index) => (
+            item.remarks.split("\n").map((line, index) => (
                 <React.Fragment key={line + index}>
                     {line}<br/>
                 </React.Fragment>

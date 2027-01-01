@@ -37,7 +37,7 @@ const createShortLog = (battleLog: MetaDataDTO[]): [MetaDataDTO[], number] => {
         shortLog.push(log);
         index++;
         // モンスター１体分としてログを区切る
-        if (log.IsStop || shortLog.length <= 0) {
+        if (log.isStop || shortLog.length <= 0) {
             return [shortLog, index];
         }
     }
@@ -117,10 +117,10 @@ const BattlePage = () => {
 
             if (isEmpty(moveResult)) throw new ApiError(500, "Monsters missing move ...");
 
-            setMonsters([...moveResult!.Monsters]);
-            setBattleLog([...moveResult!.BattleLog]);
+            setMonsters([...moveResult!.monsters]);
+            setBattleLog([...moveResult!.battleLog]);
             setBattleStarted(true);
-            setMonsterCount([...moveResult!.Monsters].length);
+            setMonsterCount([...moveResult!.monsters].length);
         } catch (e) {
             console.log(e);
             errorHandler(e);
@@ -148,12 +148,12 @@ const BattlePage = () => {
             });
 
             // ユーザの成績を記録
-            if (!isEmpty(lastLog) && !isEmpty(lastLog!.WinnerMonsterId)) {
+            if (!isEmpty(lastLog) && !isEmpty(lastLog!.winnerMonsterId)) {
                 const newShops = await api.PUT<ShopDTO[]>(URLS.RECORD_USER_RESULT, {
-                    betMonsterId:     betMonster!.MonsterId,
+                    betMonsterId:     betMonster!.monsterId,
                     betGil:           betGil,
-                    betRate:          betMonster!.BetRate,
-                    winningMonsterId: lastLog?.WinnerMonsterId!,
+                    betRate:          betMonster!.betRate,
+                    winningMonsterId: lastLog?.winnerMonsterId!,
                     loginId:          loginId,
                 });
                 setNewShops(newShops!);
@@ -174,7 +174,7 @@ const BattlePage = () => {
                             <MonsterWindowBlock
                                 monster={monster}
                                 shortLog={shortLog}
-                                key={(monster.MonsterId + `_${index}`)}
+                                key={(monster.monsterId + `_${index}`)}
                                 />
                         ))
                     }

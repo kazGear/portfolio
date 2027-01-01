@@ -24,8 +24,8 @@ const WorkPlaceByPrefecture = () => {
         <div style={{ height: data.length * 60 }}>
             <ResponsiveBar
                 data={data}
-                keys={["FullRemote", "Hybrid", "OnSite"]}
-                indexBy="Location"
+                keys={["fullRemote", "hybrid", "onSite"]}
+                indexBy="location"
                 colors={{"scheme": "pastel1"}}
                 layout="horizontal"
                 groupMode="grouped"

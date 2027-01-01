@@ -42,7 +42,7 @@ const EditSelectorBlock = ({setSelectEditType}: ArgProps) => {
                     }}>
             {
                 editTypeDropDown.map((opt, index) => (
-                    <option value={opt.Value} key={index}>{opt.Name}</option>
+                    <option value={opt.value} key={index}>{opt.name}</option>
                 ))
             }
             </CommonSelect>

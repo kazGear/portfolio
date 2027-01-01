@@ -46,12 +46,12 @@ const SavedJobDataStatus = () => {
                         <CommonNowLoading alt='Now Loading ...'/> :
                     data.map((data, index) => {
                         return (
-                            <CommonBorderTr key={data.SourceSite + index}>
-                                <Td>{data.SourceSite}</Td>
-                                <Td>{data.SavedPageIdMin.toLocaleString()}</Td>
-                                <Td>{data.SavedPageIdMax.toLocaleString()}</Td>
-                                <Td>{data.JobCount.toLocaleString()} 件</Td>
-                                <Td>{data.ExistRatio} %</Td>
+                            <CommonBorderTr key={data.sourceSite + index}>
+                                <Td>{data.sourceSite}</Td>
+                                <Td>{data.savedPageIdMin.toLocaleString()}</Td>
+                                <Td>{data.savedPageIdMax.toLocaleString()}</Td>
+                                <Td>{data.jobCount.toLocaleString()} 件</Td>
+                                <Td>{data.existRatio} %</Td>
                             </CommonBorderTr>
                         )
                     })

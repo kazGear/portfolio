@@ -15,10 +15,10 @@ const LossesBlock = ({user}: ArgProps) => {
     return (
         <Frame>
             <p style={{margin: 0}}><CommonStrong>敗北数</CommonStrong>
-                &nbsp;:&nbsp;{user != null ? user!.Losses : ""} 回
+                &nbsp;:&nbsp;{user != null ? user!.losses : ""} 回
             </p>
             <p style={{margin: 0}}><CommonStrong>損失</CommonStrong>
-                &nbsp;:&nbsp;{user != null ? user!.LossesLostCash : ""} Gil
+                &nbsp;:&nbsp;{user != null ? user!.lossesLostCash : ""} Gil
             </p>
         </Frame>
     );

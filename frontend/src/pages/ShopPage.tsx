@@ -61,7 +61,7 @@ const ShopPage = () => {
 
                 setShopItems(items!);
                 setUser(loginUser);
-                setMyCash(loginUser!.Cash);
+                setMyCash(loginUser!.cash);
             } catch (e) {
                 console.log(e);
                 errorHandler(e);

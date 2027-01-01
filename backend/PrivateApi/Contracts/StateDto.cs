@@ -1,7 +1,6 @@
 ﻿using CSLib.Lib;
 using CSLib.Const;
 using Domain.Battle.Status;
-using System.Text.Json.Serialization;
 
 namespace PrivateApi.Contracts
 {
@@ -13,42 +12,36 @@ namespace PrivateApi.Contracts
         private string _shortName;
         private double _cancelRate;
 
-        [JsonPropertyName("CodeId")]
         public string CodeId 
         {
             get { return _codeId; }
             set { _codeId = Validation.Id(value); }
         }
       
-        [JsonPropertyName("StateType")]
         public int StateType 
         {
             get { return _stateType; }
             set { _stateType = Validation.StateType(value); }
         }
         
-        [JsonPropertyName("Name")]
         public string Name 
         {
             get { return _name; }
             set { _name = Validation.Name(value); }
         }
 
-        [JsonPropertyName("ShortName")]
         public string ShortName
         { 
             get { return _shortName; }
             set { _shortName = Validation.ShortName(value);}
         }
 
-        [JsonPropertyName("CancelRate")]
         public double CancelRate 
         {
             get { return _cancelRate; }
             set { _cancelRate = Validation.Rate(value); }
         }
 
-        [JsonPropertyName("Activate")]
         public bool Activate { get; set; }
 
         /// <summary>

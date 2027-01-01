@@ -52,26 +52,26 @@ const BattleReportBlock = (
             {
                 battleReport.map((report, index) => {
                     return (
-                        <React.Fragment key={index + report.BattleId}>
-                        { report.Serial === 1 ? // ヘッダーは１試合に１つ
+                        <React.Fragment key={index + report.battleId}>
+                        { report.serial === 1 ? // ヘッダーは１試合に１つ
                             <tr>
                                 <TdHeader colSpan={4} >
-                                    No. {report.BattleId}
-                                    &emsp;&emsp;{report.BattleEndDateStr}
-                                    &emsp;{report.BattleEndTimeStr}
+                                    No. {report.battleId}
+                                    &emsp;&emsp;{report.battleEndDateStr}
+                                    &emsp;{report.battleEndTimeStr}
                                 </TdHeader>
                             </tr>
                             : ""
                         }
                             <tr>
-                                <CommonBorderTd><span style={{marginLeft: "20px"}}>{report.Serial}</span></CommonBorderTd>
-                                <CommonBorderTd>{report.MonsterName}</CommonBorderTd>
+                                <CommonBorderTd><span style={{marginLeft: "20px"}}>{report.serial}</span></CommonBorderTd>
+                                <CommonBorderTd>{report.monsterName}</CommonBorderTd>
                                 <CommonBorderTd>
-                                    <Img src={monsterImages(report.MonsterId)} alt=""/>
+                                    <Img src={monsterImages(report.monsterId)} alt=""/>
                                 </CommonBorderTd>
                                 <CommonBorderTd>
                                     <span style={{color: COLORS.ACCENT_FONT_PINK}}>
-                                        {report.IsWin ? "Winner !!" : ""}
+                                        {report.isWin ? "Winner !!" : ""}
                                     </span>
                                 </CommonBorderTd>
                             </tr>

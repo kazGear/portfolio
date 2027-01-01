@@ -29,12 +29,12 @@ const PurchaseCommonButton = ({item,
 
                 await api.PUT(URLS.PURCHASE_ITEM, {
                     loginId: `${loginId}`,
-                    itemId:  itemRow.ItemId,
+                    itemId:  itemRow.itemId,
                 });
                 const user = await api.POST<UserDTO>(URLS.USER_INFO, loginId);
 
-                setMyCash(user!.Cash);
-                setPurchaseItem(itemRow.ItemName);
+                setMyCash(user!.cash);
+                setPurchaseItem(itemRow.itemName);
                 setShowPurchaseDialog(true);
             }
             update(itemRow);
@@ -43,16 +43,16 @@ const PurchaseCommonButton = ({item,
     return (
         <CommonBorderTd>
         {
-            item.IsPurchased ? <CommonButton text="購入済"
+            item.isPurchased ? <CommonButton text="購入済"
                                              onClick={() => {}}
                                              disabled={true}
                                              styleObj={{width: "80px"}}/>
-                             : <CommonButton text={myCash! < item.ItemPrice ? "資金不足" : "購入"}
+                             : <CommonButton text={myCash! < item.itemPrice ? "資金不足" : "購入"}
                                              onClick={() => purchase(item)}
                                              styleObj={{width: "80px"}}
-                                             disabled={myCash! < item.ItemPrice}/>
+                                             disabled={myCash! < item.itemPrice}/>
         }
-            <input type="hidden" value={item.ItemId}/>
+            <input type="hidden" value={item.itemId}/>
         </CommonBorderTd>
     );
 }

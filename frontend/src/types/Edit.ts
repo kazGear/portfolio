@@ -1,50 +1,50 @@
 export interface EditMonsterDTO {
-    MonsterId: string;
-    MonsterName: string;
-    MonsterType: number;
-    MonsterTypeName: string;
-    Hp: number;
-    Attack: number;
-    Speed: number;
-    Week: number;
-    WeekName: string;
+    monsterId: string;
+    monsterName: string;
+    monsterType: number;
+    monsterTypeName: string;
+    hp: number;
+    attack: number;
+    speed: number;
+    week: number;
+    weekName: string;
     // 変更後パラメータ
-    AfterName: string | undefined;
-    AfterHp: number | undefined;
-    AfterAttack: number | undefined;
-    AfterSpeed: number | undefined;
-    AfterWeek: number |  undefined;
-    IsChanged: boolean;
+    afterName: string | undefined;
+    afterHp: number | undefined;
+    afterAttack: number | undefined;
+    afterSpeed: number | undefined;
+    afterWeek: number |  undefined;
+    isChanged: boolean;
 }
 
 export interface EditSkillsDTO {
     // モンスターステータス
-    ItemId: string;
-    MonsterId: string;
-    MonsterName: string;
-    Hp: number;
-    MonsterAttack: number;
-    Speed: number;
-    WeekName: string;
-    MySkillId: string;
-    SkillId: string;
-    SkillName: string;
-    SkillAttack: number;
-    SkillElementName: string;
-    IsChanged: boolean;
+    itemId: string;
+    monsterId: string;
+    monsterName: string;
+    hp: number;
+    monsterAttack: number;
+    speed: number;
+    weekName: string;
+    mySkillId: string;
+    skillId: string;
+    skillName: string;
+    skillAttack: number;
+    skillElementName: string;
+    isChanged: boolean;
 
     // 各スキル
-    MySkillIds: string[];
-    SkillIds: string[];
-    SkillNames: string[];
-    SkillAttacks: number[];
-    SkillElementNames: string[];
+    mySkillIds: string[];
+    skillIds: string[];
+    skillNames: string[];
+    skillAttacks: number[];
+    skillElementNames: string[];
 }
 
 export interface AllSkillDTO {
-    SkillId: string;
-    SkillName: string;
-    SkillTypeName: string;
-    ElementName: string;
-    Attack: number;
+    skillId: string;
+    skillName: string;
+    skillTypeName: string;
+    elementName: string;
+    attack: number;
 }

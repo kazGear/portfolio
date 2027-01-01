@@ -24,15 +24,15 @@ export const useLogin = () => {
             });
 
             // トークン有 >>> ログイン成功
-            if (user!.Token != null) {
-                localStorage.setItem(KEYS.TOKEN, user!.Token);
+            if (user!.token != null) {
+                localStorage.setItem(KEYS.TOKEN, user!.token);
                 localStorage.setItem(KEYS.USER_ID, inputLoginId);
-                localStorage.setItem(KEYS.USER_ROLE, user!.Role.toString());
-                setToken(user!.Token);
+                localStorage.setItem(KEYS.USER_ROLE, user!.role.toString());
+                setToken(user!.token);
                 setShowAlert(false);
 
                 globalThis.location.href = "/IndexPage";
-            } else if (isEmpty(user!.Token)) {
+            } else if (isEmpty(user!.token)) {
                 localStorage.removeItem(KEYS.TOKEN);
                 localStorage.removeItem(KEYS.USER_ID);
                 localStorage.removeItem(KEYS.USER_ROLE);
@@ -73,9 +73,9 @@ export const useCreateUsedList = (
 
             // すでに登録されているデータをまとめて保存
             users.forEach((user) => {
-                usedLoginId.push(user.LoginId);
-                usedDispName.push(user.DispName);
-                usedDispShortName.push(user.DispShortName);
+                usedLoginId.push(user.loginId);
+                usedDispName.push(user.dispName);
+                usedDispShortName.push(user.dispShortName);
             });
             setUsedLoginIdList(usedLoginId);
             setUsedDispNameList(usedDispName);

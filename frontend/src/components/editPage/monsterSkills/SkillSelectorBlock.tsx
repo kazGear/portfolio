@@ -13,12 +13,12 @@ const SkillSelectorBlock = ({allSkills, mySkill, monster, index}: ArgProps) => {
         <CommonSelect defaultValue={mySkill}
                 styleObj={{marginRight: 0}}
                 onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
-                    monster.IsChanged = true;
-                    monster.SkillIds[index] = e.target.value;
+                    monster.isChanged = true;
+                    monster.skillIds[index] = e.target.value;
                 }}>
         {
             allSkills.map((skill, index) => (
-                <option key={index} value={skill.SkillId}>{skill.SkillName}</option>
+                <option key={index} value={skill.skillId}>{skill.skillName}</option>
             ))
         }
         </CommonSelect>

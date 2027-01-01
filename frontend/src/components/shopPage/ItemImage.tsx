@@ -18,7 +18,7 @@ const ItemImage = ({item}: ArgProps) => {
     return (
         <CommonBorderTd>
             <span style={{marginLeft: "10px", display: "inline-block"}}>
-                <Img src={PREFIX.BASE64 + item.ItemImage} alt="書品"/>
+                <Img src={PREFIX.BASE64 + item.itemImage} alt="書品"/>
             </span>
         </CommonBorderTd>
     );

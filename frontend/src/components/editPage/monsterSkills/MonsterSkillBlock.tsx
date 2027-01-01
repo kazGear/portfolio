@@ -11,7 +11,7 @@ const MonsterSkillBlock = ({monster, allSkills}: ArgProps) => {
     return (
         <div style={{height: "40px", alignContent: "center", display: "flex"}}>
            {
-                monster.SkillIds.map((skillId, index) => (
+                monster.skillIds.map((skillId, index) => (
                     <SkillSelectorBlock allSkills={allSkills}
                                         mySkill={skillId}
                                         key={index}

@@ -85,14 +85,14 @@ const MonstersBlock = ({monsters, loginId}: ArgProps) => {
                     { monsters !== null ?
                         monsters.map((monster, index) => (
                             <tr key={index}>
-                                <Td1>{monster.MonsterName}</Td1>
+                                <Td1>{monster.monsterName}</Td1>
                                 <Td2>
-                                    <Img src={monsterImages(monster.MonsterId)} alt={monster.MonsterName}/>
+                                    <Img src={monsterImages(monster.monsterId)} alt={monster.monsterName}/>
                                 </Td2>
-                                <Td3>HP：{monster.Hp}</Td3>
-                                <Td4>攻撃力：{monster.Attack}</Td4>
-                                <Td5>スピード：{monster.Speed}</Td5>
-                                <Td6>回避力：{monster.Dodge}</Td6>
+                                <Td3>HP：{monster.hp}</Td3>
+                                <Td4>攻撃力：{monster.attack}</Td4>
+                                <Td5>スピード：{monster.speed}</Td5>
+                                <Td6>回避力：{monster.dodge}</Td6>
                             </tr>
                         ))
                         : ""

@@ -55,13 +55,13 @@ const MonsterTableBody = ({editMonsters, isNowLoading}: ArgProps) => {
             <tbody>
             {
                 editMonsters.map((monster, index) => (
-                    <tr key={index + monster.MonsterName} style={{textAlign: "center"}}>
+                    <tr key={index + monster.monsterName} style={{textAlign: "center"}}>
                         {/* ID */}
-                        <BorderTd>{monster.MonsterId}</BorderTd>
+                        <BorderTd>{monster.monsterId}</BorderTd>
                         {/* イメージ */}
                         <BorderTd>
-                            <Img src={monsterImages(monster.MonsterId)}
-                                 alt={monster.MonsterName} />
+                            <Img src={monsterImages(monster.monsterId)}
+                                 alt={monster.monsterName} />
                         </BorderTd>
                         {/* 名称 */}
                         <EditMonsterName monster={monster}/>

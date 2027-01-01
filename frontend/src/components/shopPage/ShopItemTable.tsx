@@ -45,9 +45,9 @@ const ShopItemTable = ({
                 {
                     shopItems.map((item, index) => {
                         return (
-                            <tr key={item.ItemId + index} style={{height: "60px"}}>
+                            <tr key={item.itemId + index} style={{height: "60px"}}>
                                 <ItemImage item={item}/>
-                                <CommonBorderTd>{item.ItemName}</CommonBorderTd>
+                                <CommonBorderTd>{item.itemName}</CommonBorderTd>
                                 <ItemRemarks item={item}/>
                                 <ItemPrice item={item} myCash={myCash}/>
                                 <PurchaseButton item={item}

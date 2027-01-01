@@ -4,7 +4,7 @@ namespace PrivateApi.Contracts
 {
     public class LogRes
     {
-        [JsonPropertyName("Log")]
+        [JsonPropertyName("log")]
         public IEnumerable<BattleLogRes> Memory { get; set; }
     }
 }

@@ -20,14 +20,12 @@ namespace Repository.Battle
         private double _critical;
         private double _hitRate;
 
-        [JsonPropertyName("SkillId")]
         public string SkillId
         {
             get { return _skillId; }
             set { _skillId = Validation.Id(value); }
         }
         
-        [JsonPropertyName("SkillName")]
         public string SkillName 
         {
             get { return _skillName; }
@@ -35,69 +33,58 @@ namespace Repository.Battle
         }
 
         
-        [JsonPropertyName("SkillType")]
         public int SkillType 
         {
             get { return _skillType; }
             set { _skillType = Validation.SkillType(value); }
         }
         
-        [JsonPropertyName("ElementType")]
         public int ElementType 
         {
             get { return _elementType; }
             set { _elementType = Validation.ElementType(value); }
         }
         
-        [JsonPropertyName("StateType")]
         public int StateType 
         {
             get { return _stateType; }
             set { _stateType = Validation.StateType(value); }
         }
         
-        [JsonPropertyName("TargetType")]
         public int TargetType 
         {
             get { return _targetType; }
             set { _targetType = Validation.TargetType(value); }
         }
         
-        [JsonPropertyName("Attack")]
         public int Attack 
         {
             get { return _attack; }
             set { _attack = Validation.Strength(value); }
         }
         
-        [JsonPropertyName("Weight")]
         public int Weight { get; set; }
 
-        [JsonPropertyName("DefaultCritical")]
         public double DefaultCritical 
         {
             get { return _defaultCritical; }
             set { _defaultCritical = Validation.Rate(value); } 
         }
 
-        [JsonPropertyName("Critical")]
         public double Critical
         {
             get { return _critical; }
             set { _critical = Validation.Rate(value); }
         }
 
-        [JsonPropertyName("HitRate")]
         public double HitRate 
         {
             get { return _hitRate; }
             set { _hitRate = Validation.Rate(value); }
         }
 
-        [JsonPropertyName("Remarks")]
         public string? Remarks { get; set; } = string.Empty;
 
-        [JsonPropertyName("EffectTime")]
         public int EffectTime { get; set; } = 1000;
 
         /// <summary>

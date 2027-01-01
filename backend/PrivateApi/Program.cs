@@ -111,13 +111,6 @@ public class Startup
                            .AllowCredentials());
         });
 
-        // DTO > JSONバインド
-        services.AddControllers().AddJsonOptions(options =>
-        {
-            // C# のプロパティ名そのまま（PascalCase）で返す。プロパティ名が完全に合致する必要あり。
-            options.JsonSerializerOptions.PropertyNamingPolicy = null;
-        });
-
         // 通知設定
         services.AddHttpClient<INotify, NotifyDiscord>();
 

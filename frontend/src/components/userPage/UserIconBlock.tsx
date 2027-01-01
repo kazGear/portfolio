@@ -28,7 +28,7 @@ const UserIconBlock = ({user}: ArgProps) => {
      */
     useEffect(() => {
         if (!isEmpty(user)) {
-            const image: string | undefined = PREFIX.BASE64 + user!.UserImage;
+            const image: string | undefined = PREFIX.BASE64 + user!.userImage;
             setUserImage(image);
         }
     }, [user, userImage]);

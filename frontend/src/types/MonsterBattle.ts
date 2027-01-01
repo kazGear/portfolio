@@ -1,65 +1,65 @@
 export interface MetaDataDTO {
-    TargetMonsterId: string;
-    BeforeHp: number;
-    ImpactPoint: number;
-    StateName: string;
-    EnableState: boolean;
-    DisableState: boolean;
-    SkillId: string;
-    EffectTime: number;
-    Message: string;
-    IsStop: boolean;
-    IsDodge: boolean;
-    AllLoser: boolean;
-    ExistWinner: boolean;
-    WinnerMonsterId: string;
-    WinnerMonsterName: string;
+    targetMonsterId: string;
+    beforeHp: number;
+    impactPoint: number;
+    stateName: string;
+    enableState: boolean;
+    disableState: boolean;
+    skillId: string;
+    effectTime: number;
+    message: string;
+    isStop: boolean;
+    isDodge: boolean;
+    allLoser: boolean;
+    existWinner: boolean;
+    winnerMonsterId: string;
+    winnerMonsterName: string;
 }
 
 export interface MonsterDTO {
-    MonsterId: string;
-    MonsterName: string;
-    MonsterType: number;
-    Hp: number;
-    MaxHp: number;
-    Attack: number;
-    DefaultAttack: number;
-    Speed: number;
-    DefaultSpeed: number;
-    Dodge: number;
-    DefaultDodge: number;
-    Week: number;
-    Skills: SkillDTO[];
-    Status: StateDTO[];
-    BetScore: number;
-    BetRate: number;
+    monsterId: string;
+    monsterName: string;
+    monsterType: number;
+    hp: number;
+    maxHp: number;
+    attack: number;
+    defaultAttack: number;
+    speed: number;
+    defaultSpeed: number;
+    dodge: number;
+    defaultDodge: number;
+    week: number;
+    skills: SkillDTO[];
+    status: StateDTO[];
+    betScore: number;
+    betRate: number;
 }
 
 export interface BattleResults {
-    Monsters: MonsterDTO[];
-    BattleLog: MetaDataDTO[];
+    monsters: MonsterDTO[];
+    battleLog: MetaDataDTO[];
 }
 
 export interface SkillDTO {
-    SkillId: string;
-    SkillName: string;
-    SkillType: number;
-    ElementType: number;
-    StateType: number;
-    TargetType: number;
-    Attack: number;
-    Weight: number;
-    DefaultCritical: bigint;
-    Critical: bigint;
-    EffectTime: number;
-    Remarks?: string;
+    skillId: string;
+    skillName: string;
+    skillType: number;
+    elementType: number;
+    stateType: number;
+    targetType: number;
+    attack: number;
+    weight: number;
+    defaultCritical: bigint;
+    critical: bigint;
+    effectTime: number;
+    remarks?: string;
 }
 
 export interface StateDTO {
-    CodeId: string;
-    StateType: number;
-    Name: string;
-    ShortName: string;
-    CancelRate: number;
-    Activate: boolean;
+    codeId: string;
+    stateType: number;
+    name: string;
+    shortName: string;
+    cancelRate: number;
+    activate: boolean;
 }

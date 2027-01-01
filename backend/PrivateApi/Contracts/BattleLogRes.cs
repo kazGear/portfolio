@@ -1,24 +1,23 @@
-using System.Text.Json.Serialization;
 using Domain.Battle.Log;
 
 namespace PrivateApi.Contracts;
 
 public sealed record BattleLogRes(
-    [property: JsonPropertyName("TargetMonsterId")] string TargetMonsterId,
-    [property: JsonPropertyName("BeforeHp")] int BeforeHp,
-    [property: JsonPropertyName("ImpactPoint")] int ImpactPoint,
-    [property: JsonPropertyName("StateName")] string StateName,
-    [property: JsonPropertyName("EnableState")] bool EnableState,
-    [property: JsonPropertyName("DisableState")] bool DisableState,
-    [property: JsonPropertyName("SkillId")] string SkillId,
-    [property: JsonPropertyName("EffectTime")] int EffectTime,
-    [property: JsonPropertyName("Message")] string Message,
-    [property: JsonPropertyName("IsStop")] bool IsStop,
-    [property: JsonPropertyName("IsDodge")] bool IsDodge,
-    [property: JsonPropertyName("AllLoser")] bool AllLoser,
-    [property: JsonPropertyName("ExistWinner")] bool ExistWinner,
-    [property: JsonPropertyName("WinnerMonsterId")] string WinnerMonsterId,
-    [property: JsonPropertyName("WinnerMonsterName")] string WinnerMonsterName)
+    string TargetMonsterId,
+    int BeforeHp,
+    int ImpactPoint,
+    string StateName,
+    bool EnableState,
+    bool DisableState,
+    string SkillId,
+    int EffectTime,
+    string Message,
+    bool IsStop,
+    bool IsDodge,
+    bool AllLoser,
+    bool ExistWinner,
+    string WinnerMonsterId,
+    string WinnerMonsterName)
 {
     public BattleLogRes(BattleMetaData entry)
         : this(

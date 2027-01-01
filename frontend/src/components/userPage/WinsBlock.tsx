@@ -15,10 +15,10 @@ const WinsBlock = ({user}: ArgProps) => {
     return (
         <Frame>
             <p style={{margin: 0}}><CommonStrong>的中数</CommonStrong>
-                &nbsp;:&nbsp;{user != null ? user!.Wins : ""} 回
+                &nbsp;:&nbsp;{user != null ? user!.wins : ""} 回
             </p>
             <p style={{margin: 0}}><CommonStrong>配当金</CommonStrong>
-                &nbsp;:&nbsp;{user != null ? user!.WinsGetCash : ""} Gil
+                &nbsp;:&nbsp;{user != null ? user!.winsGetCash : ""} Gil
             </p>
         </Frame>
     );

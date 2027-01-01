@@ -29,9 +29,9 @@ const MonsterSkillsBlock = ({monster}: ArgProps) => {
         <MonsterSkillsFrame>
             <Ol>
                 {
-                    monster.Skills !== undefined ? (
-                    monster.Skills.map((skill, index) => (
-                        <List key={index}>{skill.SkillName}</List>
+                    monster.skills !== undefined ? (
+                    monster.skills.map((skill, index) => (
+                        <List key={index}>{skill.skillName}</List>
                     ))
                     ) : (
                         <p>Loading ... </p>

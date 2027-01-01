@@ -74,6 +74,8 @@ infrastructure/db/backup/*.dump
 # ============================
 *.orig
 *.json
+# Shared Batch profile contains only a job argument and the environment name.
+!/batch/Batch/Properties/launchSettings.json
 
 # ============================
 # Let's Encrypt

@@ -11,11 +11,11 @@ const EditMonsterSpeedBlock = ({monster}: ArgProps) => {
         <CommonBorderTd>
             <CommonInput styleObj={{width: "50px", textAlign: "right"}}
                     inputType="number"
-                    defaultValue={monster.Speed}
+                    defaultValue={monster.speed}
                     labelTitle=""
                     onChange={(e: React.ChangeEvent<HTMLInputElement> | undefined) => {
-                        monster.AfterSpeed = parseInt(e!.target.value);
-                        monster.IsChanged = true;
+                        monster.afterSpeed = parseInt(e!.target.value);
+                        monster.isChanged = true;
                     }}/>
         </CommonBorderTd>
     );

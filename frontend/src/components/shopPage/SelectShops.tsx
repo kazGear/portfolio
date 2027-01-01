@@ -55,8 +55,8 @@ const SelectShops = ({setSelectedShop, user, myCash}: ArgProps) => {
             <CommonSelect title="店舗" onChange={changeShopHandler}>
                 {
                     shopsOfSelectBox.map((shop, index) => (
-                        <option value={shop.ShopId} key={shop.ShopName + index}>
-                            {shop.ShopName}
+                        <option value={shop.shopId} key={shop.shopName + index}>
+                            {shop.shopName}
                         </option>
                     ))
                 }

@@ -1,0 +1,14 @@
+{
+  "profiles": {
+    "Batch": {
+      "commandName": "Project"
+    },
+    "AutoBattle": {
+      "commandName": "Project",
+      "commandLineArgs": "auto-battle",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

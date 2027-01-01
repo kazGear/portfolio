@@ -24,7 +24,7 @@ export const useRegistResult = () => {
         if (isEmpty(lastLog)) return;
         setResultLog(lastLog!);
 
-        if (lastLog!.ExistWinner || lastLog!.AllLoser) {
+        if (lastLog!.existWinner || lastLog!.allLoser) {
             setShowResultDialog(true);
             // 戦績の記録
             api.POST<MonsterDTO[]>(URLS.RECORD_BATTLE_RESULT, monsters);

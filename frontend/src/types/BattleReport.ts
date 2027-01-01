@@ -1,24 +1,24 @@
 export interface MonsterTypeDTO {
-    MonsterTypeId: number;
-    MonsterTypeName: string;
+    monsterTypeId: number;
+    monsterTypeName: string;
 }
 
 export interface MonsterReportDTO {
-    MonsterId: string;
-    MonsterName: string;
-    BattleCount: number;
-    Wins: number;
-    WinRate: string;
+    monsterId: string;
+    monsterName: string;
+    battleCount: number;
+    wins: number;
+    winRate: string;
 }
 
 export interface BattleReportDTO {
-    BattleId: number;
-    BattleEndDate: Date;
-    BattleEndDateStr: string;
-    BattleEndTime: string;
-    BattleEndTimeStr: string;
-    Serial: number;
-    MonsterId: string;
-    MonsterName: string;
-    IsWin: boolean;
+    battleId: number;
+    battleEndDate: Date;
+    battleEndDateStr: string;
+    battleEndTime: string;
+    battleEndTimeStr: string;
+    serial: number;
+    monsterId: string;
+    monsterName: string;
+    isWin: boolean;
 }

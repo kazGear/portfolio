@@ -1,10 +1,14 @@
+using Repository.Edit;
+using Repository.Common;
+using Repository.Battle;
+using WebApi.Private.Battles;
+using Domain.Battles.Factories;
 using CSLib.Const;
-using PrivateApi.Domain._Factory;
-using PrivateApi.Domain._GameSystem;
-using PrivateApi.Domain._Monster;
-using PrivateApi.Domain._Monster._Skill;
-using PrivateApi.Domain._Monster._State;
-using PrivateApi.Domain.DTO;
+using WebApi.Private.Edits;
+using Domain.Battles;
+using Domain.Battles.Skills;
+using Domain.Battles.Status;
+using WebApi.Private.Contracts;
 using UnitTests.Helper;
 using Xunit;
 
@@ -32,9 +36,9 @@ public class FactoryTests
         var dto = TestSkills.CreateDto();
         dto.SkillType = skillType;
         dto.StateType = state;
-        var factory = new SkillFactory([PoisonCode()], new BattleSystem(_randoms), _randoms);
+        var factory = new SkillFactory([PoisonCode().ToStatusCode()], new BattleSystem(_randoms), _randoms);
 
-        Assert.IsType(expected, Assert.Single(factory.Create([dto])));
+        Assert.IsType(expected, Assert.Single(factory.Create([dto.ToDefinition()])));
     }
 
     [Fact(DisplayName = "対応しないスキルの組み合わせは例外になること")]
@@ -44,24 +48,24 @@ public class FactoryTests
         dto.TargetType = -1;
         var factory = new SkillFactory([], new BattleSystem(_randoms), _randoms);
 
-        Assert.Throws<Exception>(() => factory.Create([dto]));
+        Assert.Throws<Exception>(() => factory.Create([dto.ToDefinition()]));
     }
 
     [Fact(DisplayName = "モンスターIDに対応するスキルだけを紐付けること")]
     public void MappingToMonsterDTO01()
     {
-        var first = new MonsterDTO { MonsterId = "first" };
-        var second = new MonsterDTO { MonsterId = "second" };
-        var skillA = new SkillDTO { SkillId = "strike" };
-        var skillB = new SkillDTO { SkillId = "heal" };
-        MonsterSkillDTO[] links =
+        var first = new MonsterDto { MonsterId = "first" };
+        var second = new MonsterDto { MonsterId = "second" };
+        var skillA = new SkillRow { SkillId = "strike" };
+        var skillB = new SkillRow { SkillId = "heal" };
+        MonsterSkillRow[] links =
         [
             new() { MonsterId = "second", SkillId = "heal" },
             new() { MonsterId = "first", SkillId = "strike" }
         ];
 
-        var mapped = CreateMonsterFactory()
-            .MappingToMonsterDTO([first, second], [skillA, skillB], links).ToArray();
+        var mapped = BattleModelMapper
+            .MappingToMonsterDto([first, second], [skillA, skillB], links).ToArray();
 
         Assert.Same(skillA, Assert.Single(mapped[0].Skills));
         Assert.Same(skillB, Assert.Single(mapped[1].Skills));
@@ -71,16 +75,17 @@ public class FactoryTests
     [Fact(DisplayName = "戦闘用モンスターを復元して能力値・スキル・状態をDTOに戻せること")]
     public void CreateBattleMonsters01()
     {
-        var dto = new MonsterDTO(TestMonsters.Create(hp: 45, maxHp: 100, dodge: 0.1))
+        var dto = new MonsterDto(TestMonsters.Create(hp: 45, maxHp: 100, dodge: 0.1))
         {
             Attack = 20, Speed = 7, Dodge = 0.2,
             Skills = [TestSkills.CreateDto()],
-            Status = [new StateDTO(TestStatus.CreatePoison(0.25)) { Activate = true }]
+            Status = [new StateDto(TestStatus.CreatePoison(0.25)) { Activate = true }]
         };
         var factory = CreateMonsterFactory();
 
-        var monster = Assert.Single(factory.CreateBattleMonsters([dto], [PoisonCode()]));
-        var roundTrip = Assert.Single(factory.ConvertToDTO([monster]));
+        var monster = Assert.Single(factory.CreateBattleMonsters(
+            [dto.ToSetup()], [PoisonCode().ToStatusCode()]));
+        var roundTrip = Assert.Single(BattleModelMapper.ConvertToDto([monster]));
 
         Assert.Equal(dto.MonsterId, roundTrip.MonsterId);
         Assert.Equal((45, 100), (roundTrip.Hp, roundTrip.MaxHp));
@@ -99,7 +104,7 @@ public class FactoryTests
     [Fact(DisplayName = "同じモンスターの連続行をまとめ、最後のグループも返すこと")]
     public void CreateMonstersWithSkills01()
     {
-        EditSkillsDTO[] rows =
+        EditSkillsRow[] rows =
         [
             EditRow("first", "strike", 10),
             EditRow("first", "kick", 20),
@@ -117,7 +122,7 @@ public class FactoryTests
 
     private MonsterFactory CreateMonsterFactory() => new(new BattleSystem(_randoms), _randoms);
 
-    private static EditSkillsDTO EditRow(string monster, string skill, int attack) => new()
+    private static EditSkillsRow EditRow(string monster, string skill, int attack) => new()
     {
         ItemId = "item_" + monster,
         MonsterId = monster,
@@ -127,6 +132,6 @@ public class FactoryTests
         SkillAttack = attack
     };
 
-    private static CodeDTO PoisonCode() =>
+    private static CodeRow PoisonCode() =>
         new() { Value = CStateType.POISON.Value, Name = "毒", ShortName = "毒", Param3 = 0.25 };
 }

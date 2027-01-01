@@ -1,5 +1,6 @@
-using PrivateApi.Domain._GameSystem;
-using PrivateApi.Domain.DTO;
+using WebApi.Private.Battles;
+using Domain.Battles;
+using WebApi.Private.Contracts;
 using UnitTests.Helper;
 using Xunit;
 
@@ -63,11 +64,11 @@ public class BattleSystemTests
     [Fact(DisplayName = "最高スコアを補正し、配当倍率を小数第2位に丸めること")]
     public void CalcBetRate01()
     {
-        var top = new MonsterDTO { BetScore = 10 };
-        var middle = new MonsterDTO { BetScore = 7 };
-        var last = new MonsterDTO { BetScore = 3 };
+        var top = new MonsterDto { BetScore = 10 };
+        var middle = new MonsterDto { BetScore = 7 };
+        var last = new MonsterDto { BetScore = 3 };
 
-        BattleSystem.CalcBetRate([top, middle, last]);
+        BattleModelMapper.SetBetRates([top, middle, last]);
 
         Assert.Equal(2.3, top.BetRate);
         Assert.Equal(2.86, middle.BetRate);

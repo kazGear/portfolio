@@ -50,28 +50,28 @@ const BattleResultContentsBlock = (
     ) => {
     const strike = log &&
                    betMonster &&
-                   log.WinnerMonsterId === betMonster.MonsterId;
+                   log.winnerMonsterId === betMonster.monsterId;
 
     return (
         <>
         {log &&
             <>
-            <Line>{ log.ExistWinner ? DECO.BLOCK_LINE : "" }</Line>
-            <Line>{ log.ExistWinner ? DECO.BLOCK_LINE_R : "" }</Line>
+            <Line>{ log.existWinner ? DECO.BLOCK_LINE : "" }</Line>
+            <Line>{ log.existWinner ? DECO.BLOCK_LINE_R : "" }</Line>
             <H1>
                 {
-                    log.ExistWinner ? `Winner: ${log.WinnerMonsterName} !!` : ""
+                    log.existWinner ? `Winner: ${log.winnerMonsterName} !!` : ""
                 }
             </H1>
-            <Line>{ log.ExistWinner ? DECO.BLOCK_LINE : "" }</Line>
-            <Line>{ log.ExistWinner ? DECO.BLOCK_LINE_R : "" }</Line>
+            <Line>{ log.existWinner ? DECO.BLOCK_LINE : "" }</Line>
+            <Line>{ log.existWinner ? DECO.BLOCK_LINE_R : "" }</Line>
 
-            <h1>{log.AllLoser ? "draw ..." : ""}</h1>
+            <h1>{log.allLoser ? "draw ..." : ""}</h1>
 
             <BetResultFrame>
                 <h2>(∩´∀｀)∩<Span>獲得賞金&emsp;</Span>
                 {
-                    strike ? <Span>{Math.trunc(betGil * betMonster.BetRate)}</Span>
+                    strike ? <Span>{Math.trunc(betGil * betMonster.betRate)}</Span>
                            : <Span>0</Span>
                 } Gil
                 </h2>
@@ -84,8 +84,8 @@ const BattleResultContentsBlock = (
                 }
                 {
                     newShops.map((shop, index) => (
-                        <CommonStrong key={shop.ShopName + index}>
-                            {shop.ShopName}&emsp;
+                        <CommonStrong key={shop.shopName + index}>
+                            {shop.shopName}&emsp;
                         </CommonStrong>
                     ))
                 }

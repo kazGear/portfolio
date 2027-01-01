@@ -22,8 +22,8 @@ const MessageWindowBlock = ({shortLog}: ArgProps) => {
                 {
                     shortLog.map((log, index) => {
                         return (
-                            <React.Fragment key={index + log.Message}>
-                                {log.Message}<br />
+                            <React.Fragment key={index + log.message}>
+                                {log.message}<br />
                             </React.Fragment>
                         )
                     })

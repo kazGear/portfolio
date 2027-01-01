@@ -1,14 +1,14 @@
 export interface ShopDTO {
-    ShopId: string;
-    ShopName: string;
-    WinMoneyUntilCanUse: number;
+    shopId: string;
+    shopName: string;
+    winMoneyUntilCanUse: number;
 };
 
 export interface ItemDTO {
-    ItemId: string;
-    ItemName: string;
-    ItemPrice: number;
-    Remarks: string;
-    ItemImage: string;
-    IsPurchased: boolean;
+    itemId: string;
+    itemName: string;
+    itemPrice: number;
+    remarks: string;
+    itemImage: string;
+    isPurchased: boolean;
 };

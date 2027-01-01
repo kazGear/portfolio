@@ -1,10 +1,13 @@
+using Repository.Battle;
+using WebApi.Private.Battles;
+using Domain.Battles.Logs;
 using CSLib.Const;
 using CSLib.Lib;
-using PrivateApi.Common._Log;
-using PrivateApi.Domain._GameSystem;
-using PrivateApi.Domain._Monster;
-using PrivateApi.Domain._Monster._Skill;
-using PrivateApi.Domain.DTO;
+using WebApi.Private.Common.Logs;
+using Domain.Battles;
+using Domain.Battles.Monsters;
+using Domain.Battles.Skills;
+using WebApi.Private.Contracts;
 
 namespace UnitTests.Helper
 {
@@ -20,19 +23,19 @@ namespace UnitTests.Helper
             randoms ??= new Randoms();
             BattleSystem battleSystem = new BattleSystem(randoms);
 
-            SkillDTO dto = CreateDto();
+            SkillRow dto = CreateDto();
             dto.SkillId = skillId;
             dto.Attack = attack;
             dto.DefaultCritical = critical;
             dto.Critical = critical;
             dto.HitRate = hitRate;
 
-            return new DamageSkill(dto, battleSystem, randoms);
+            return new DamageSkill(dto.ToDefinition(), battleSystem, randoms);
         }
 
-        internal static SkillDTO CreateDto()
+        internal static SkillRow CreateDto()
         {
-            return new SkillDTO
+            return new SkillRow
             {
                 SkillId = "test_damage_skill",
                 SkillName = "テストダメージスキル",
@@ -66,7 +69,7 @@ namespace UnitTests.Helper
         public IEnumerable<IMonster> Targets { get; private set; } = [];
 
         public TestSkill()
-            : this(new SkillDTO
+            : this(new SkillRow
             {
                 SkillId = "test_skill",
                 SkillName = "テスト用スキル",
@@ -75,7 +78,7 @@ namespace UnitTests.Helper
         {
         }
 
-        public TestSkill(SkillDTO dto) : base(dto, new FixedRandoms())
+        public TestSkill(SkillRow dto) : base(dto.ToDefinition(), new FixedRandoms())
         {
         }
 

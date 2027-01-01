@@ -80,7 +80,7 @@ const CommonAppHeader = ({title}: ArgProps) => {
             const user = await api.POST<UserDTO>(URLS.SELECT_LOGIN_USER, loginId);
             setLoginUser(user);
 
-            if (user) setUserImage(PREFIX.BASE64 + user.UserImage);
+            if (user) setUserImage(PREFIX.BASE64 + user.userImage);
         }
         void selectName();
     }, [loginId]);
@@ -123,10 +123,10 @@ const CommonAppHeader = ({title}: ArgProps) => {
 
             <div style={{display: "flex", alignItems: "center"}}>
                 {
-                    !isEmpty(loginUser) && loginUser!.UserImage.length > 50 ? <Img src={userImage} alt="" /> : ""
+                    !isEmpty(loginUser) && loginUser!.userImage.length > 50 ? <Img src={userImage} alt="" /> : ""
                 }
                 {
-                    !isEmpty(loginUser) ? <Span>ようこそ{loginUser?.DispName}さん</Span> : ""
+                    !isEmpty(loginUser) ? <Span>ようこそ{loginUser?.dispName}さん</Span> : ""
                 }
                 <CommonButton text="メニューへ" onClick={() => navigate("/")} styleObj={{
                     marginRight: "20px",

@@ -38,7 +38,7 @@ const MonsterImgBlock = ({monster, shortLog}: ArgProps) => {
     const imgRef = useRef<HTMLImageElement>(null);
     const [effectImage, setEffectImage] = useState("");
     const [showEffect, setShowEffect] = useState(false);
-    const monsterImage = monsterImages(monster.MonsterId);
+    const monsterImage = monsterImages(monster.monsterId);
     // モンスターの動き
     const [monsterMove, setMonsterMove] = useState({});
     const noMove = {animation: ""}
@@ -48,19 +48,19 @@ const MonsterImgBlock = ({monster, shortLog}: ArgProps) => {
     // ダメージ表現
     useEffect(() => {
         for (const log of shortLog) {
-            if (   log.TargetMonsterId === monster.MonsterId
-                && !isEmpty(log.SkillId)) // 受けるスキルがある
+            if (   log.targetMonsterId === monster.monsterId
+                && !isEmpty(log.skillId)) // 受けるスキルがある
             {
-                setEffectImage(effectImages(log.SkillId));
+                setEffectImage(effectImages(log.skillId));
                 setShowEffect(true);
 
-                if (log.IsDodge) { // 回避した
-                    setTimeout(() => setShowEffect(false), log.EffectTime);
+                if (log.isDodge) { // 回避した
+                    setTimeout(() => setShowEffect(false), log.effectTime);
                     setTimeout(() => setMonsterMove(dodge), DAMAGE_VIEW.DODGE_START);
                     setTimeout(() => setMonsterMove(noMove), DAMAGE_VIEW.DODGE_END);
                 } else { // ヒットした
-                    setTimeout(() => setShowEffect(false), log.EffectTime);
-                    setTimeout(() => setMonsterMove(damageFlash), log.EffectTime);
+                    setTimeout(() => setShowEffect(false), log.effectTime);
+                    setTimeout(() => setMonsterMove(damageFlash), log.effectTime);
                     setTimeout(() => setMonsterMove(noMove), DAMAGE_VIEW.DAMAGE_END);
                 }
             }
@@ -71,7 +71,7 @@ const MonsterImgBlock = ({monster, shortLog}: ArgProps) => {
         <MonsterImgFrame>
             <MonsterImg>
                 <ImgMonster
-                    id={"monsterImage" + monster.MonsterId}
+                    id={"monsterImage" + monster.monsterId}
                     src={monsterImage}
                     alt="Loding ..."
                     ref={imgRef}

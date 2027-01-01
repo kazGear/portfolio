@@ -12,7 +12,7 @@ interface ArgProps {
 
 const customLabel = (data: ComputedDatum<ProjectUsage>): string => {
     return (
-        `${data.data.FeatureCount?.toLocaleString()}件 ${data.data.Ratio?.toFixed(2)}%`
+        `${data.data.featureCount?.toLocaleString()}件 ${data.data.ratio?.toFixed(2)}%`
     )
 };
 
@@ -27,7 +27,7 @@ const ProjectUsageByFeature = ({ category }: ArgProps) => {
            .then(data => setData(data ?? []))
            .catch(errorHandler);
 
-        const base = data.reduce((max, item) => Math.max(max, item.FeatureName.length), 0);
+        const base = data.reduce((max, item) => Math.max(max, item.featureName.length), 0);
         setMarginLeftBase(base);
     }, []);
 
@@ -35,8 +35,8 @@ const ProjectUsageByFeature = ({ category }: ArgProps) => {
         <div style={{ height: data.length * 30 }}>
             <ResponsiveBar
                 data={data}
-                keys={["FeatureCount"]}
-                indexBy="FeatureName"
+                keys={["featureCount"]}
+                indexBy="featureName"
                 colors={{"scheme": "dark2"}}
                 layout="horizontal"
                 label={customLabel}

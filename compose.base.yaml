@@ -7,14 +7,7 @@ x-logging: &default-logging
     max-file: "3"
 
 services:
-  public-api:
-    logging: *default-logging
-    networks:
-      - portfolio-net
-    environment:
-      TZ: Asia/Tokyo
-
-  private-api:
+  web-api:
     logging: *default-logging
     networks:
       - portfolio-net
@@ -38,7 +31,7 @@ services:
     environment:
       TZ: Asia/Tokyo
 
-  batch-auto-battle:
+  batch:
     logging: *default-logging
     networks:
       - portfolio-net

@@ -18,12 +18,12 @@ const UserImageBlock = ({user}: ArgProps) => {
             <p>
                 <CommonStrong>ログインID</CommonStrong>
                 <br/>
-                {user != null ? user.LoginId : ""}
+                {user != null ? user.loginId : ""}
             </p>
             <p>
                 <CommonStrong>ロール</CommonStrong>
                 <br/>
-                {user != null ? user.RoleName : ""}
+                {user != null ? user.roleName : ""}
             </p>
         </IDFrame>
     );

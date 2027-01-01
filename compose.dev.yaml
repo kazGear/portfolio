@@ -20,47 +20,19 @@ services:
     networks:
       - portfolio-net
     depends_on:
-      - public-api
-      - private-api
+      - web-api
     environment:
       TZ: Asia/Tokyo
       TINI_KILL_PROCESS_GROUP: "1"
       VITE_PUBLIC_API_BASE_URL: ${VITE_PUBLIC_API_BASE_URL:-}
       VITE_PRIVATE_API_BASE_URL: ${VITE_PRIVATE_API_BASE_URL:-}
 
-  public-api:
+  web-api:
     image: mcr.microsoft.com/dotnet/sdk:8.0
     init: true
     stop_signal: SIGINT
-    working_dir: /src/backend/PublicApi
-    command: ["dotnet", "bin/Debug/net8.0/PublicApi.dll"]
-    volumes:
-      - ./backend:/src/backend
-    expose:
-      - "5000"
-    environment:
-      DB_USER: ${DB_USER}
-      DB_PASSWORD: ${DB_PASSWORD}
-      DB_NAME: ${DB_NAME}
-      DB_HOST: ${DB_HOST}
-      DB_PORT: ${DB_PORT}
-      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
-      ASPNETCORE_URLS: http://0.0.0.0:5000
-      TZ: Asia/Tokyo
-    healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:5000/health"]
-      interval: 5s
-      start_interval: 1s
-      timeout: 3s
-      retries: 3
-      start_period: 5m
-
-  private-api:
-    image: mcr.microsoft.com/dotnet/sdk:8.0
-    init: true
-    stop_signal: SIGINT
-    working_dir: /src/backend/PrivateApi
-    command: ["dotnet", "bin/Debug/net8.0/PrivateApi.dll"]
+    working_dir: /src/backend/WebApi
+    command: ["dotnet", "bin/Debug/net8.0/WebApi.dll"]
     volumes:
       - ./backend:/src/backend
     expose:
@@ -98,10 +70,13 @@ services:
       - /proc:/host/proc:ro
     networks:
       portfolio-net:
-        ipv4_address: 172.20.0.6
+        ipv4_address: 172.20.0.250
     expose:
       - "5000"
     restart: unless-stopped
+    depends_on:
+      web-api:
+        condition: service_healthy
     environment:
       TZ: Asia/Tokyo
       DB_USER: ${DB_USER}
@@ -110,14 +85,13 @@ services:
       DB_HOST: ${DB_HOST}
       DB_PORT: ${DB_PORT}
       DOTNET_ENVIRONMENT: Development
-      ApiSettings__BaseUrl: http://private-api:5000
+      ApiSettings__BaseUrl: http://web-api:5000
       Monitor__Host__Enabled: "true"
       Monitor__Docker__Enabled: "true"
       Monitor__Docker__Endpoint: unix:///var/run/docker.sock
-      Monitor__Docker__Containers__0: public-api
-      Monitor__Docker__Containers__1: private-api
-      Monitor__Docker__Containers__2: nginx
-      Monitor__Docker__Containers__3: monitor
+      Monitor__Docker__Containers__0: web-api
+      Monitor__Docker__Containers__1: nginx
+      Monitor__Docker__Containers__2: monitor
       Monitor__Nginx__Enabled: "true"
       Monitor__Nginx__StatusUrl: http://nginx:8080/nginx_status
 
@@ -147,9 +121,7 @@ services:
     depends_on:
       frontend:
         condition: service_started
-      private-api:
-        condition: service_healthy
-      public-api:
+      web-api:
         condition: service_healthy
     ports:
       - "127.0.0.1:8080:80"
@@ -158,11 +130,11 @@ services:
       - ./certs/local:/etc/nginx/certs:ro
       - ./infrastructure/nginx/nginx.dev.conf:/etc/nginx/nginx.conf:ro
 
-  batch-auto-battle:
+  batch:
     profiles: ["batch"] # 必要時のみ起動
     build:
       context: .
-      dockerfile: ./batch/AutoBattle/Dockerfile.dev
+      dockerfile: ./batch/Batch/Dockerfile.dev
     restart: "no"
     networks:
       - portfolio-net

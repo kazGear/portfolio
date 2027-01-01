@@ -11,11 +11,11 @@ const EditMonsterHpBlock = ({monster}: ArgProps) => {
         <CommonBorderTd>
             <CommonInput styleObj={{width: "50px", textAlign: "right"}}
                     inputType="number"
-                    defaultValue={monster.Hp}
+                    defaultValue={monster.hp}
                     labelTitle=""
                     onChange={(e: React.ChangeEvent<HTMLInputElement> | undefined) => {
-                        monster.AfterHp = parseInt(e!.target.value);
-                        monster.IsChanged = true;
+                        monster.afterHp = parseInt(e!.target.value);
+                        monster.isChanged = true;
                     }}/>
         </CommonBorderTd>
     );

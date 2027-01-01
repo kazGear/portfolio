@@ -19,13 +19,13 @@ interface ArgProps {
 const MonsterStatusBlock = ({monster}: ArgProps) => {
     return (
         <div style={{display: "flex", alignItems: "center", height: "60px"}}>
-            <H4>{monster.MonsterId}</H4>
-            <Img src={monsterImages(monster.MonsterId)} alt={monster.MonsterName} />
-            <H4><CommonStrong>{monster.MonsterName}</CommonStrong></H4>
-            <H4>HP：{monster.Hp}</H4>
-            <H4>攻撃力：{monster.MonsterAttack}</H4>
-            <H4>速さ：{monster.Speed}</H4>
-            <H4>弱点：{monster.WeekName}</H4>
+            <H4>{monster.monsterId}</H4>
+            <Img src={monsterImages(monster.monsterId)} alt={monster.monsterName} />
+            <H4><CommonStrong>{monster.monsterName}</CommonStrong></H4>
+            <H4>HP：{monster.hp}</H4>
+            <H4>攻撃力：{monster.monsterAttack}</H4>
+            <H4>速さ：{monster.speed}</H4>
+            <H4>弱点：{monster.weekName}</H4>
         </div>
     );
 }

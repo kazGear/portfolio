@@ -41,8 +41,8 @@ const GameBetContentsBlock = (
         const selectUser = async () => {
             const user = await api.POST<UserDTO>(URLS.USER_INFO, localStorage.getItem(KEYS.USER_ID));
             setUser(user);
-            setCash(user!.Cash.toLocaleString());
-            setCashLimit(user!.Cash);
+            setCash(user!.cash.toLocaleString());
+            setCashLimit(user!.cash);
         }
         selectUser();
     }, []);

@@ -9,14 +9,14 @@ const JobCards = ({jobsRes: res}: ArgProps) => {
     return (
         <>
             <p style={{marginLeft: "15px", fontWeight: "bolder"}}>
-                検索結果 {res?.TotalCount.toLocaleString("ja-JP")} 件<br/>
-                ページ {res?.Page} / {res?.TotalPages.toLocaleString("ja-JP")} @{res?.PageSize}件
+                検索結果 {res?.totalCount.toLocaleString("ja-JP")} 件<br/>
+                ページ {res?.page} / {res?.totalPages.toLocaleString("ja-JP")} @{res?.pageSize}件
             </p>
             <div style={{margin: "15px"}}>
                 {
-                    res?.Jobs.map(job => (
+                    res?.jobs.map(job => (
                         <JobCard job={job}
-                                 key={job.Url}
+                                 key={job.url}
                                  />
                     )
                 )}

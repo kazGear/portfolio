@@ -29,31 +29,31 @@ interface ArgProps {
 }
 
 const MonsterInfoBlock = ({monster, shortLog}: ArgProps) => {
-    const [hp, setHp] = useState(monster.Hp);
+    const [hp, setHp] = useState(monster.hp);
     const [status, setStatus] = useState([""]);
 
     useEffect(() => {
         for (const log of shortLog) {
             // HP更新
-            if (   log.TargetMonsterId === monster.MonsterId
-                && log.ImpactPoint !== 0
+            if (   log.targetMonsterId === monster.monsterId
+                && log.impactPoint !== 0
             ) {
                 setTimeout(() => {
-                    setHp(log.BeforeHp - log.ImpactPoint)
+                    setHp(log.beforeHp - log.impactPoint)
                 }, DAMAGE_VIEW.DAMAGE_END);
             }
             // 状態異常付与
-            if (   log.TargetMonsterId === monster.MonsterId
-                && log.EnableState
+            if (   log.targetMonsterId === monster.monsterId
+                && log.enableState
             ) {
-                status.push(log.StateName)
+                status.push(log.stateName)
                 setStatus([...status]);
             }
             // 状態異常解除
-            if (   log.TargetMonsterId === monster.MonsterId
-                && log.DisableState
+            if (   log.targetMonsterId === monster.monsterId
+                && log.disableState
             ) {
-                const filterd: string[] = status.filter(e => e !== log.StateName);
+                const filterd: string[] = status.filter(e => e !== log.stateName);
                 setStatus([...filterd]);
             }
         }
@@ -69,16 +69,16 @@ const MonsterInfoBlock = ({monster, shortLog}: ArgProps) => {
             color={infoColor === STATE_NAME.LOSER ? COLORS.LOSER_FONT
                                                   : COLORS.MAIN_FONT}>
             {
-                monster.Hp !== undefined ? (
+                monster.hp !== undefined ? (
                 <Table>
                     <thead>
                         <tr>
-                            <td colSpan={2}>{monster.MonsterName}</td>
+                            <td colSpan={2}>{monster.monsterName}</td>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td>HP : </td><td>{hp <= 0 ? 0 : hp} / {monster.MaxHp}</td>
+                            <td>HP : </td><td>{hp <= 0 ? 0 : hp} / {monster.maxHp}</td>
                         </tr>
                         <tr>
                             <td>状態 : </td><TdStatus>{status.join(" ")}</TdStatus>

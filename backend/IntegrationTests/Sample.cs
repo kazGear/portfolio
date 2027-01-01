@@ -33,8 +33,8 @@ public sealed class Sample(IntegrationTestFixture fixture)
             await JsonDocument.ParseAsync(content, cancellationToken: cancellationToken);
 
         var code = Assert.Single(body.RootElement.EnumerateArray());
-        Assert.Equal("battle_elements", code.GetProperty("CodeId").GetString());
-        Assert.Equal(99, code.GetProperty("Value").GetInt32());
-        Assert.Equal("結合テスト用属性", code.GetProperty("Name").GetString());
+        Assert.Equal("battle_elements", code.GetProperty("codeId").GetString());
+        Assert.Equal(99, code.GetProperty("value").GetInt32());
+        Assert.Equal("結合テスト用属性", code.GetProperty("name").GetString());
     }
 }

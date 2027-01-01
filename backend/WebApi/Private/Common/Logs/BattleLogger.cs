@@ -1,4 +1,4 @@
-﻿using Domain.Battle.Log;
+﻿using Domain.Battles.Logs;
 namespace WebApi.Private.Common.Logs
 {
     /// <summary>

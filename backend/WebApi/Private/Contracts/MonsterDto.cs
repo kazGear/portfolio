@@ -1,6 +1,6 @@
 ﻿using CSLib.Lib;
 using Repository.Battle;
-using Domain.Battle.Monster;
+using Domain.Battles.Monsters;
 
 namespace WebApi.Private.Contracts
 {

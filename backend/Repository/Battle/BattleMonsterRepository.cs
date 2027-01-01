@@ -1,5 +1,5 @@
 using CSLib.Database;
-using Domain.Battle.Monster;
+using Domain.Battles.Monsters;
 using Repository.Battle.Sql;
 
 namespace Repository.Battle;

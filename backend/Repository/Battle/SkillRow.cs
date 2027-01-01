@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 using CSLib.Lib;
-using Domain.Battle.Skill;
+using Domain.Battles.Skills;
 
 namespace Repository.Battle
 {

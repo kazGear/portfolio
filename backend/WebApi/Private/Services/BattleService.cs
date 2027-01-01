@@ -1,6 +1,6 @@
 using Repository.Common;
 using Repository.Battle;
-using Domain.Battle.Monster;
+using Domain.Battles.Monsters;
 using WebApi.Private.Battles;
 using WebApi.Private.Contracts;
 using System.Transactions;

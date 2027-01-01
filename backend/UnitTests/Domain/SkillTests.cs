@@ -3,9 +3,9 @@ using WebApi.Private.Battles;
 using CSLib.Const;
 using WebApi.Private.Common.Logs;
 using WebApi.Private.Contracts;
-using Domain.Battle;
-using Domain.Battle.Skill;
-using Domain.Battle.Status;
+using Domain.Battles;
+using Domain.Battles.Skills;
+using Domain.Battles.Status;
 using UnitTests.Helper;
 using Xunit;
 

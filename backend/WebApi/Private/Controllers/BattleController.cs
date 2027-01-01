@@ -1,13 +1,13 @@
 ﻿using Repository.Common;
 using Repository.Battle;
 using WebApi.Private.Battles;
-using Domain.Battle.Log;
+using Domain.Battles.Logs;
 using Microsoft.AspNetCore.Mvc;
 using WebApi.Private.Common.Logs;
 using WebApi.Private.Contracts;
-using Domain.Battle.Factory;
-using Domain.Battle;
-using Domain.Battle.Monster;
+using Domain.Battles.Factories;
+using Domain.Battles;
+using Domain.Battles.Monsters;
 using Microsoft.CodeAnalysis;
 using WebApi.Private.Services;
 using CSLib.Lib;

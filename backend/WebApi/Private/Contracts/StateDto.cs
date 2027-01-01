@@ -1,6 +1,6 @@
 ﻿using CSLib.Lib;
 using CSLib.Const;
-using Domain.Battle.Status;
+using Domain.Battles.Status;
 
 namespace WebApi.Private.Contracts
 {

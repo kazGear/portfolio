@@ -1,8 +1,8 @@
 using WebApi.Private.Battles;
 using CSLib.Const;
 using WebApi.Private.Common.Logs;
-using Domain.Battle;
-using Domain.Battle.Skill;
+using Domain.Battles;
+using Domain.Battles.Skills;
 using UnitTests.Helper;
 using Xunit;
 

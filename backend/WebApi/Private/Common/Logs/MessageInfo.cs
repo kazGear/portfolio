@@ -1,5 +1,5 @@
-﻿using Domain.Battle.Log;
-using Domain.Battle.Monster;
+﻿using Domain.Battles.Logs;
+using Domain.Battles.Monsters;
 
 namespace WebApi.Private.Common.Logs
 {

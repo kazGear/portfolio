@@ -1,4 +1,4 @@
-using Domain.Battle.Log;
+using Domain.Battles.Logs;
 using WebApi.Private.Common.Logs;
 using WebApi.Private.Contracts;
 using System.Text.Json;

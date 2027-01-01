@@ -47,7 +47,7 @@ namespace PrivateApi.Controller
         /// 初期処理
         /// </summary>
         [HttpPost("api/shop/items")]
-        public async Task<IActionResult> SelectShopItem([FromBody] ReqShopItem req)
+        public async Task<IActionResult> SelectShopItem([FromBody] ShopItemReq req)
         {
             if (req.selectedShop == null)
                 return StatusCode(HttpStatus.OK, new List<string>());
@@ -58,7 +58,7 @@ namespace PrivateApi.Controller
         }
 
         [HttpPut("api/shop/purchase")]
-        public async Task<IActionResult> InsertMyItem([FromBody] ReqMyItem req)
+        public async Task<IActionResult> InsertMyItem([FromBody] MyItemReq req)
         {
             using (var transaction = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
             {

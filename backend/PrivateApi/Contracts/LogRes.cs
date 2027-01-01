@@ -2,9 +2,9 @@
 
 namespace PrivateApi.Contracts
 {
-    public class LogDTO
+    public class LogRes
     {
         [JsonPropertyName("Log")]
-        public IEnumerable<BattleLogDTO> Memory { get; set; }
+        public IEnumerable<BattleLogRes> Memory { get; set; }
     }
 }

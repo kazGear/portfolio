@@ -3,7 +3,7 @@ using Domain.Battle.Log;
 
 namespace PrivateApi.Contracts;
 
-public sealed record BattleLogDTO(
+public sealed record BattleLogRes(
     [property: JsonPropertyName("TargetMonsterId")] string TargetMonsterId,
     [property: JsonPropertyName("BeforeHp")] int BeforeHp,
     [property: JsonPropertyName("ImpactPoint")] int ImpactPoint,
@@ -20,7 +20,7 @@ public sealed record BattleLogDTO(
     [property: JsonPropertyName("WinnerMonsterId")] string WinnerMonsterId,
     [property: JsonPropertyName("WinnerMonsterName")] string WinnerMonsterName)
 {
-    public BattleLogDTO(BattleMetaData entry)
+    public BattleLogRes(BattleMetaData entry)
         : this(
             entry.TargetMonsterId,
             entry.BeforeHp,

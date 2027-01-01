@@ -54,8 +54,8 @@ public class FactoryTests
     [Fact(DisplayName = "モンスターIDに対応するスキルだけを紐付けること")]
     public void MappingToMonsterDTO01()
     {
-        var first = new MonsterDTO { MonsterId = "first" };
-        var second = new MonsterDTO { MonsterId = "second" };
+        var first = new MonsterDto { MonsterId = "first" };
+        var second = new MonsterDto { MonsterId = "second" };
         var skillA = new SkillRow { SkillId = "strike" };
         var skillB = new SkillRow { SkillId = "heal" };
         MonsterSkillRow[] links =
@@ -65,7 +65,7 @@ public class FactoryTests
         ];
 
         var mapped = BattleModelMapper
-            .MappingToMonsterDTO([first, second], [skillA, skillB], links).ToArray();
+            .MappingToMonsterDto([first, second], [skillA, skillB], links).ToArray();
 
         Assert.Same(skillA, Assert.Single(mapped[0].Skills));
         Assert.Same(skillB, Assert.Single(mapped[1].Skills));
@@ -75,17 +75,17 @@ public class FactoryTests
     [Fact(DisplayName = "戦闘用モンスターを復元して能力値・スキル・状態をDTOに戻せること")]
     public void CreateBattleMonsters01()
     {
-        var dto = new MonsterDTO(TestMonsters.Create(hp: 45, maxHp: 100, dodge: 0.1))
+        var dto = new MonsterDto(TestMonsters.Create(hp: 45, maxHp: 100, dodge: 0.1))
         {
             Attack = 20, Speed = 7, Dodge = 0.2,
             Skills = [TestSkills.CreateDto()],
-            Status = [new StateDTO(TestStatus.CreatePoison(0.25)) { Activate = true }]
+            Status = [new StateDto(TestStatus.CreatePoison(0.25)) { Activate = true }]
         };
         var factory = CreateMonsterFactory();
 
         var monster = Assert.Single(factory.CreateBattleMonsters(
             [dto.ToSetup()], [PoisonCode().ToStatusCode()]));
-        var roundTrip = Assert.Single(BattleModelMapper.ConvertToDTO([monster]));
+        var roundTrip = Assert.Single(BattleModelMapper.ConvertToDto([monster]));
 
         Assert.Equal(dto.MonsterId, roundTrip.MonsterId);
         Assert.Equal((45, 100), (roundTrip.Hp, roundTrip.MaxHp));

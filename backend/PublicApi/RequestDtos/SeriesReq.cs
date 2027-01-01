@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace PublicApi.RequestDtos
 {
-    public record SeriesRequest
+    public record SeriesReq
     {
         [Required]
         [Range(1, 50)]

@@ -13,7 +13,7 @@ namespace PublicApi.Services
             _repository = repository;
         }
 
-        public async Task<GuitarsResponse> Get(GuitarsRequest req)
+        public async Task<GuitarsRes> Get(GuitarsReq req)
         {
             var search = new GuitarSearch(
                 req.MakerCd,
@@ -31,7 +31,7 @@ namespace PublicApi.Services
                 req.PageSize);
             var (guitars, totalCount) = await _repository.SelectGuitars(search);
 
-            GuitarsResponse res = new GuitarsResponse()
+            GuitarsRes res = new GuitarsRes()
             {
                 TotalCount = totalCount,
                 Page       = req.Page,
@@ -39,7 +39,7 @@ namespace PublicApi.Services
                 TotalPages = (int)Math.Ceiling((decimal)totalCount / (decimal)req.PageSize),
                 HasPrev    = req.Page > 1,
                 HasNext    = req.Page * req.PageSize < totalCount,
-                Guitars    = guitars.Select(GuitarResponse.FromRow).ToArray(),
+                Guitars    = guitars.Select(GuitarRes.FromRow).ToArray(),
             };
             return res;
         }

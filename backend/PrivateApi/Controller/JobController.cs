@@ -19,12 +19,12 @@ namespace PublicApi.Controllers
         }
 
         [HttpGet("api/jobs/get")]
-        public async Task<IActionResult> GetJobs([FromQuery] JobsRequest req)
+        public async Task<IActionResult> GetJobs([FromQuery] JobsReq req)
         {
             // null�K�[�h
             req.FeatureNames = req.FeatureNames ?? [];
 
-            JobsResponse jobs = await _service.GetJobs(req);
+            JobsRes jobs = await _service.GetJobs(req);
             return StatusCode(HttpStatus.OK, jobs);
         }
 

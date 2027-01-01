@@ -8,7 +8,7 @@ namespace PrivateApi.Contracts
     /// <summary>
     /// モンスターパラメータクラス
     /// </summary>
-    public class MonsterDTO
+    public class MonsterDto
     {
         private string _monsterId;
         private string _monsterName;
@@ -111,7 +111,7 @@ namespace PrivateApi.Contracts
         public IEnumerable<SkillRow> Skills { get; set; } = [];
 
         [JsonPropertyName("Status")]
-        public IEnumerable<StateDTO> Status { get; set; } = [];
+        public IEnumerable<StateDto> Status { get; set; } = [];
 
         [JsonPropertyName("BetScore")]
         public double BetScore { get; set; }
@@ -123,12 +123,12 @@ namespace PrivateApi.Contracts
         /// コンストラクタ
         /// デシリアライズのため必須
         /// </summary>
-        public MonsterDTO() { }
+        public MonsterDto() { }
 
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public MonsterDTO(IMonster model)
+        public MonsterDto(IMonster model)
         {
             MonsterId = model.MonsterId;
             MonsterName = model.MonsterName;

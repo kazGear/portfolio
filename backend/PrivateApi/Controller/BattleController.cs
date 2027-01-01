@@ -43,7 +43,7 @@ namespace PrivateApi.Controller
         {
             if (string.IsNullOrEmpty(loginId)) return StatusCode(HttpStatus.BadRequest);
 
-            IEnumerable<MonsterDTO> monsters = await _service.SelectMonsters(loginId);
+            IEnumerable<MonsterDto> monsters = await _service.SelectMonsters(loginId);
             return StatusCode(HttpStatus.OK, monsters);
         }
 
@@ -51,19 +51,19 @@ namespace PrivateApi.Controller
         /// 初期処理
         /// </summary>
         [HttpPost("api/battle/init")]
-        public async Task<IActionResult> Init([FromBody] ReqBattleInit req)
+        public async Task<IActionResult> Init([FromBody] BattleInitReq req)
         {
             // モンスターデータ等の読込み
-            IEnumerable<MonsterDTO> monstersFromDB          = await _service.SelectMonsters(req.loginId);
+            IEnumerable<MonsterDto> monstersFromDB          = await _service.SelectMonsters(req.loginId);
             IEnumerable<SkillRow> skillsFromDB              = await _service.SelectSkills();
             IEnumerable<MonsterSkillRow> monsterSkillFromDB = await _service.SelectMonsterSkills();
 
             // モンスターDTO構築
-            IEnumerable<MonsterDTO> monstersDTO =
-                BattleModelMapper.MappingToMonsterDTO(monstersFromDB, skillsFromDB, monsterSkillFromDB);
+            IEnumerable<MonsterDto> monstersDTO =
+                BattleModelMapper.MappingToMonsterDto(monstersFromDB, skillsFromDB, monsterSkillFromDB);
 
             // 参加モンスター（ランダム）
-            IEnumerable<MonsterDTO> battleMonsters =
+            IEnumerable<MonsterDto> battleMonsters =
                 _battleSystem.MonsterSelector(monstersDTO, int.Parse(req.selectMonstersCount));
 
             // 賭けレート算出
@@ -80,9 +80,9 @@ namespace PrivateApi.Controller
         /// </summary>
         /// <param name="monstersDTO"></param>
         /// <returns></returns>
-        private IEnumerable<MonsterDTO> UseTestMonsters(IEnumerable<MonsterDTO> monstersDTO)
+        private IEnumerable<MonsterDto> UseTestMonsters(IEnumerable<MonsterDto> monstersDTO)
         {
-            IEnumerable<MonsterDTO> testMonsters = new List<MonsterDTO>()
+            IEnumerable<MonsterDto> testMonsters = new List<MonsterDto>()
             {
                 //monstersDTO.Where(e => e.MonsterId == CMonster.カーミラクイーン.VALUE).Single(),
                 //monstersDTO.Where(e => e.MonsterId == CMonster.マーマポト.VALUE).Single(),
@@ -113,7 +113,7 @@ namespace PrivateApi.Controller
         /// モンスターたちの行動
         /// </summary>
         [HttpPost("api/battle/nextTurn")]
-        public async Task<IActionResult> NextTurn([FromBody] IEnumerable<MonsterDTO>? monsters)
+        public async Task<IActionResult> NextTurn([FromBody] IEnumerable<MonsterDto>? monsters)
         {
             if (monsters == null || monsters.Count() == 0) return StatusCode(HttpStatus.BadRequest); 
 
@@ -158,11 +158,11 @@ namespace PrivateApi.Controller
             MessageInfo.BattleResult(battleMonsters, _logger);
 
             // DTOへ変換
-            IEnumerable<MonsterDTO> monstersDTO = BattleModelMapper.ConvertToDTO(battleMonsters);
+            IEnumerable<MonsterDto> monstersDTO = BattleModelMapper.ConvertToDto(battleMonsters);
 
-            BattleViewModel model = new BattleViewModel();
+            BattleTurnRes model = new BattleTurnRes();
             model.Monsters = monstersDTO;
-            model.BattleLog = _logger.DumpMemory().Select(entry => new BattleLogDTO(entry)).ToList();
+            model.BattleLog = _logger.DumpMemory().Select(entry => new BattleLogRes(entry)).ToList();
 
             return StatusCode(HttpStatus.OK, model);
         }
@@ -171,7 +171,7 @@ namespace PrivateApi.Controller
         /// 勝敗結果を記録（モンスター）
         /// </summary>
         [HttpPost("api/battle/recordResults")]
-        public async Task<IActionResult> RecordResults([FromBody] IEnumerable<MonsterDTO>? monsters)
+        public async Task<IActionResult> RecordResults([FromBody] IEnumerable<MonsterDto>? monsters)
         {
             if (monsters == null || monsters.Count() == 0) return StatusCode(HttpStatus.BadRequest);
 

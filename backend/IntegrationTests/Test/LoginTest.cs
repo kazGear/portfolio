@@ -16,7 +16,7 @@ namespace IntegrationTests
             using (var connection = fixture.CreateDatabase())
             {
                 // テストユーザ登録
-                var registUser = new ReqUserRegist(
+                var registUser = new UserRegistReq(
                     loginId: "login-test01",
                     password: "login-test01",
                     dispName: "login-test01",
@@ -31,7 +31,7 @@ namespace IntegrationTests
                 Assert.Equal(HttpStatusCode.Created, registResponse.StatusCode);
 
                 // ログイン実行
-                var loginUser = new ReqLogin(
+                var loginUser = new LoginReq(
                     loginId: "login-test01",
                     password: "login-test01"
                     );
@@ -57,7 +57,7 @@ namespace IntegrationTests
             using (var connection = fixture.CreateDatabase())
             {
                 // テストユーザ登録
-                var registUser = new ReqUserRegist(
+                var registUser = new UserRegistReq(
                     loginId: "login-test02",
                     password: "login-test02",
                     dispName: "login-test02",
@@ -72,7 +72,7 @@ namespace IntegrationTests
                 Assert.Equal(HttpStatusCode.Created, registResponse.StatusCode);
 
                 // ログイン実行
-                var loginUser = new ReqLogin(
+                var loginUser = new LoginReq(
                     loginId: "login-test02",
                     password: "login-test22"
                     );

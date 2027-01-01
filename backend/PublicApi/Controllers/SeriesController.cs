@@ -19,9 +19,9 @@ namespace PublicApi.Controllers
         }
 
         [HttpGet("/public/v1/series")]
-        public async Task<IActionResult> Get([FromQuery] SeriesRequest req)
+        public async Task<IActionResult> Get([FromQuery] SeriesReq req)
         {
-            IEnumerable<CodeResponse> colors = await _service.Get(req);
+            IEnumerable<CodeRes> colors = await _service.Get(req);
             return StatusCode(HttpStatus.OK, colors);
         }
     }

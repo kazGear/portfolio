@@ -19,7 +19,7 @@ namespace PrivateApi.Controller
 
         // ユーザ一覧を取得する
         [HttpPost("FetchLoginUsers")]
-        public async Task<IActionResult> FetchLoginUsers([FromBody] User? request)
+        public async Task<IActionResult> FetchLoginUsers([FromBody] FetchLoginUsersReq? request)
         {
             if (request == null) return StatusCode(HttpStatus.BadRequest);
 

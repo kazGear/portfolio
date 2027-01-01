@@ -20,7 +20,7 @@ namespace PublicApi.Controllers
         [HttpGet("/public/v1/makers")]
         public async Task<IActionResult> Get()
         {
-            IEnumerable<CodeResponse> makers = await _service.Get();
+            IEnumerable<CodeRes> makers = await _service.Get();
             return StatusCode(HttpStatus.OK, makers);
         }
     }

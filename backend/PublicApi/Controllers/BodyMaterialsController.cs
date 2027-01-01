@@ -20,7 +20,7 @@ namespace PublicApi.Controllers
         [HttpGet("/public/v1/bodyMaterials")]
         public async Task<IActionResult> Get()
         {
-            IEnumerable<CodeResponse> bodyMaterials = await _service.Get();
+            IEnumerable<CodeRes> bodyMaterials = await _service.Get();
             return StatusCode(HttpStatus.OK, bodyMaterials);
         }
     }

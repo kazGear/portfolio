@@ -2,7 +2,7 @@
 
 namespace PrivateApi.Contracts
 {
-    public class User
+    public class FetchLoginUsersReq
     {
         [JsonPropertyName("userName")]
         public string UserName { get; set; }

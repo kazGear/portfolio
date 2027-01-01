@@ -25,7 +25,7 @@ namespace UnitTests.Helper
             randoms ??= new FixedRandoms();
             BattleSystem battleSystem = new BattleSystem(randoms);
 
-            MonsterDTO dto = new MonsterDTO
+            MonsterDto dto = new MonsterDto
             {
                 MonsterId = monsterId,
                 MonsterName = "テストモンスター",

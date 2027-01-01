@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace PublicApi.RequestDtos
 {
-    public record GuitarsRequest
+    public record GuitarsReq
     {
         [Range(0, 50)]
         [FromQuery(Name = "makerCd")]

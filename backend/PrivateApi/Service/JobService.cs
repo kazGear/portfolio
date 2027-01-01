@@ -12,7 +12,7 @@ namespace PrivateApi.Service
             _repository = repository;
         }
 
-        public async Task<JobsResponse> GetJobs(JobsRequest req)
+        public async Task<JobsRes> GetJobs(JobsReq req)
         {
             var search = new JobSearch(
                 req.Title,
@@ -33,7 +33,7 @@ namespace PrivateApi.Service
             SplitFeatures(jobs);
             SplitOptions(jobs);
 
-            JobsResponse res = new JobsResponse()
+            JobsRes res = new JobsRes()
             {
                 TotalCount = totalCount,
                 Page       = req.Page,

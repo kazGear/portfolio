@@ -133,9 +133,9 @@ public class ValidationTests
     [Fact(DisplayName = "DTOの無効な値をセッターで拒否すること")]
     public void Hp02()
     {
-        var monster = new MonsterDTO(TestMonsters.Create());
+        var monster = new MonsterDto(TestMonsters.Create());
         var skill = TestSkills.CreateDto();
-        var state = new StateDTO(TestStatus.CreatePoison());
+        var state = new StateDto(TestStatus.CreatePoison());
 
         Assert.Throws<ValidationException>(() => monster.Hp = 1000);
         Assert.Throws<ValidationException>(() => skill.TargetType = 999);

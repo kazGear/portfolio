@@ -31,7 +31,7 @@ namespace PrivateApi.Controller
         /// モンスターのレポートを取得
         /// </summary>
         [HttpPost("api/battleReport/monsterReport")]
-        public async Task<IActionResult> SelectMonsterReport([FromBody] ReqMonsterReport req)
+        public async Task<IActionResult> SelectMonsterReport([FromBody] MonsterReportReq req)
         {
             IEnumerable<MonsterReportRow> report
                 = await _service.SelectMonsterReport(req.monsterTypeId, req.sortType, req.isAscOrder);
@@ -53,7 +53,7 @@ namespace PrivateApi.Controller
         /// 戦闘のレポートを取得
         /// </summary>
         [HttpPost("api/battleReport/battleReport")]
-        public async Task<IActionResult> SelectBattleReport([FromBody] ReqBattleReport req)
+        public async Task<IActionResult> SelectBattleReport([FromBody] BattleReportReq req)
         {
             DateTime? dateFrom = string.IsNullOrEmpty(req.from) ? null : DateTime.Parse(req.from);
             DateTime? dateTo   = string.IsNullOrEmpty(req.to) ? null : DateTime.Parse(req.to);

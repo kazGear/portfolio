@@ -1,20 +1,20 @@
 ﻿namespace PrivateApi.Contracts
 {
-    public record ReqMonsterReport(int monsterTypeId, int sortType, bool isAscOrder);
+    public record MonsterReportReq(int monsterTypeId, int sortType, bool isAscOrder);
 
-    public record ReqBattleReport(int battleScale, string? from, string? to);
+    public record BattleReportReq(int battleScale, string? from, string? to);
 
-    public record ReqUserRegist(string loginId, string password, string dispName, string dispShortName);
+    public record UserRegistReq(string loginId, string password, string dispName, string dispShortName);
 
-    public record ReqMyItem(string loginId, string itemId);
+    public record MyItemReq(string loginId, string itemId);
 
-    public record ReqLogin(string loginId, string password);
+    public record LoginReq(string loginId, string password);
 
-    public record ReqShopItem(string loginId, string? selectedShop);
+    public record ShopItemReq(string loginId, string? selectedShop);
 
-    public record ReqBattleInit(string selectMonstersCount, string loginId);
+    public record BattleInitReq(string selectMonstersCount, string loginId);
 
-    public record ReqUserResults(string  betMonsterId,
+    public record UserResultsReq(string  betMonsterId,
                                  int     betGil,
                                  decimal betRate,
                                  string  winningMonsterId,

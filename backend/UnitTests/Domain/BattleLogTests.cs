@@ -13,7 +13,7 @@ public class BattleLogTests
     public void Serialize01()
     {
         var entry = new BattleMetaData("target", 50, -10, "skill", 500, true, "回避");
-        var response = new BattleLogDTO(entry);
+        var response = new BattleLogRes(entry);
 
         using JsonDocument json = JsonSerializer.SerializeToDocument(response);
         JsonElement log = json.RootElement;

@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace PrivateApi.Contracts
 {
-    public record JobsRequest
+    public record JobsReq
     {
         [MaxLength(100)]
         [FromQuery(Name = "title")]

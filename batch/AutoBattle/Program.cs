@@ -145,10 +145,10 @@ for (int i = 0; i < battleTimes; i++)
         /**
          * 戦績の記録
          */
-        IList<MonsterDTO> records = [];
+        IList<MonsterDto> records = [];
         foreach (IMonster monster in battleMonsters)
         {
-            records.Add(new MonsterDTO(monster));
+            records.Add(new MonsterDto(monster));
         }
         DateTime endDate = DateTime.Now;
         TimeSpan endTime = new TimeSpan(endDate.Ticks);

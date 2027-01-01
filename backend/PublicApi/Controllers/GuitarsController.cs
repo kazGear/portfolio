@@ -19,9 +19,9 @@ namespace PublicApi.Controllers
         }
 
         [HttpGet("/public/v1/guitars")]
-        public async Task<IActionResult> Get([FromQuery] GuitarsRequest req)
+        public async Task<IActionResult> Get([FromQuery] GuitarsReq req)
         {
-            GuitarsResponse guitars = await _service.Get(req);
+            GuitarsRes guitars = await _service.Get(req);
             return StatusCode(HttpStatus.OK, guitars);
         }
     }

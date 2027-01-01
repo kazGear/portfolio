@@ -25,11 +25,11 @@ namespace PrivateApi.Service
         /// <summary>
         /// モンスターデータ取得
         /// </summary>
-        public async Task<IEnumerable<MonsterDTO>> SelectMonsters(string? loginId = null)
+        public async Task<IEnumerable<MonsterDto>> SelectMonsters(string? loginId = null)
         {
             IReadOnlyList<MonsterSetup> monsters = await _battleMonsters.Select(loginId);
 
-            return monsters.Select(BattleModelMapper.ToDTO).ToArray();
+            return monsters.Select(BattleModelMapper.ToDto).ToArray();
         }
 
         /// <summary>
@@ -50,14 +50,14 @@ namespace PrivateApi.Service
         /// <summary>
         /// 勝敗結果を記録（モンスター）
         /// </summary>
-        public async Task InsertBattleResult(IEnumerable<MonsterDTO> monsters,
+        public async Task InsertBattleResult(IEnumerable<MonsterDto> monsters,
                                              DateTime endDate, 
                                              TimeSpan endTime)
         {
             using (var transaciton = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
             {
                 int seq = 1;
-                foreach (MonsterDTO m in monsters)
+                foreach (MonsterDto m in monsters)
                 {
                     await _battle.InsertBattleResult(endDate, endTime, seq, m.MonsterId, m.Hp > 0);
 

@@ -39,7 +39,7 @@ public class StateTests
         Assert.Equal(startsActive, state.Activate);
         state.Activation();
 
-        var dto = new StateDTO(state);
+        var dto = new StateDto(state);
         var restored = factory.Create(code, dto.ToDefinition());
         var copy = state.DeepCopy();
         dto.Activate = false;

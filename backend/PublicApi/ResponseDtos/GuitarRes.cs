@@ -2,7 +2,7 @@ using Repository.Guitar;
 
 ﻿namespace PublicApi.ResponseDtos
 {
-    public record GuitarResponse
+    public record GuitarRes
     {
         public int Maker { get; init; }
 
@@ -56,7 +56,7 @@ using Repository.Guitar;
 
         public string Updated { get; init; } = string.Empty;
 
-        internal static GuitarResponse FromRow(GuitarRow row) => new()
+        internal static GuitarRes FromRow(GuitarRow row) => new()
         {
             Maker = row.Maker,
             MakerName = row.MakerName,

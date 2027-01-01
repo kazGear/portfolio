@@ -20,7 +20,7 @@ namespace PublicApi.Controllers
         [HttpGet("/public/v1/Colors")]
         public async Task<IActionResult> Get()
         {
-            IEnumerable<CodeResponse> colors = await _service.Get();
+            IEnumerable<CodeRes> colors = await _service.Get();
             return StatusCode(HttpStatus.OK, colors);
         }
     }

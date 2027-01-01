@@ -1,7 +1,6 @@
-﻿using Repository.Job;
-namespace PrivateApi.Contracts
+﻿namespace PublicApi.ResponseDtos
 {
-    public record JobsResponse
+    public record GuitarsRes
     {
         public int TotalCount { get; init; }
 
@@ -15,6 +14,6 @@ namespace PrivateApi.Contracts
 
         public bool HasNext { get; init; }
 
-        public IEnumerable<JobRow> Jobs { get; init; } = [];
+        public IEnumerable<GuitarRes> Guitars { get; init; } = [];
     }
 }

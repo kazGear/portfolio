@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 
 namespace PrivateApi.Contracts
 {
-    public class StateDTO
+    public class StateDto
     {
         private string _codeId;
         private int _stateType;
@@ -55,12 +55,12 @@ namespace PrivateApi.Contracts
         /// コンストラクタ
         /// デシリアライズのため必須
         /// </summary>
-        public StateDTO() { }
+        public StateDto() { }
 
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public StateDTO(IState model)
+        public StateDto(IState model)
         {
             CodeId = CCodeType.STATE.Value;
             StateType = model.StateType;

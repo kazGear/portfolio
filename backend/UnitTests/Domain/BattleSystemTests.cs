@@ -64,9 +64,9 @@ public class BattleSystemTests
     [Fact(DisplayName = "最高スコアを補正し、配当倍率を小数第2位に丸めること")]
     public void CalcBetRate01()
     {
-        var top = new MonsterDTO { BetScore = 10 };
-        var middle = new MonsterDTO { BetScore = 7 };
-        var last = new MonsterDTO { BetScore = 3 };
+        var top = new MonsterDto { BetScore = 10 };
+        var middle = new MonsterDto { BetScore = 7 };
+        var last = new MonsterDto { BetScore = 3 };
 
         BattleModelMapper.SetBetRates([top, middle, last]);
 

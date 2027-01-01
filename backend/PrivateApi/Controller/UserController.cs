@@ -45,7 +45,7 @@ namespace PrivateApi.Controller
         /// ユーザー登録
         /// </summary>
         [HttpPut("api/user/userRegist")]
-        public async Task<IActionResult> UserRegist([FromBody] ReqUserRegist req)
+        public async Task<IActionResult> UserRegist([FromBody] UserRegistReq req)
         {
             using (var transaction = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
             {
@@ -114,7 +114,7 @@ namespace PrivateApi.Controller
         /// ショップ開放の確認
         /// </summary>
         [HttpPut("api/user/recordUserResults")]
-        public async Task<IActionResult> RecordUserResults([FromBody] ReqUserResults req)
+        public async Task<IActionResult> RecordUserResults([FromBody] UserResultsReq req)
         {
             using (var transaction = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
             {

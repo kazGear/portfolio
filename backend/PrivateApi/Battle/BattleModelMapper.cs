@@ -13,14 +13,14 @@ public static class BattleModelMapper
     /// <summary>
     /// モンスターとスキルのマッピング（DTO）
     /// </summary>
-    public static IEnumerable<MonsterDTO> MappingToMonsterDTO(
-        IEnumerable<MonsterDTO> monstersDTO,
+    public static IEnumerable<MonsterDto> MappingToMonsterDto(
+        IEnumerable<MonsterDto> monstersDTO,
         IEnumerable<SkillRow> skillsDTO,
         IEnumerable<MonsterSkillRow> monsterSkillsDTO)
     {
-        IList<MonsterDTO> result = [];
+        IList<MonsterDto> result = [];
 
-        foreach (MonsterDTO monster in monstersDTO)
+        foreach (MonsterDto monster in monstersDTO)
         {
             // モンスターのスキル対応表を取得
             IEnumerable<MonsterSkillRow> skillMap =
@@ -44,9 +44,9 @@ public static class BattleModelMapper
         return result;
     }
 
-    public static MonsterDTO ToDTO(MonsterSetup monster)
+    public static MonsterDto ToDto(MonsterSetup monster)
     {
-        return new MonsterDTO
+        return new MonsterDto
         {
             MonsterId = monster.MonsterId,
             MonsterName = monster.MonsterName,
@@ -64,7 +64,7 @@ public static class BattleModelMapper
         };
     }
 
-    public static MonsterSetup ToSetup(this MonsterDTO monster) => new(
+    public static MonsterSetup ToSetup(this MonsterDto monster) => new(
         monster.MonsterId, monster.MonsterName, monster.MonsterType, monster.Hp, monster.MaxHp,
         monster.Attack, monster.DefaultAttack, monster.Speed, monster.Dodge, monster.DefaultDodge,
         monster.Week, monster.Skills.Select(ToDefinition), monster.Status.Select(ToDefinition));
@@ -74,35 +74,35 @@ public static class BattleModelMapper
         skill.StateType, skill.TargetType, skill.Weight, skill.DefaultCritical, skill.Critical,
         skill.HitRate, skill.EffectTime);
 
-    public static StatusDefinition ToDefinition(this StateDTO status) => new(
+    public static StatusDefinition ToDefinition(this StateDto status) => new(
         status.Name, status.ShortName, status.StateType, status.CancelRate, status.Activate);
 
     public static StatusCodeDefinition ToStatusCode(this CodeRow code) => new(
         code.Value, code.Name, code.ShortName, code.Param3);
 
-    public static IEnumerable<MonsterDTO> ConvertToDTO(IEnumerable<IMonster> monsters)
+    public static IEnumerable<MonsterDto> ConvertToDto(IEnumerable<IMonster> monsters)
     {
-        IList<MonsterDTO> result = [];
+        IList<MonsterDto> result = [];
 
         foreach (IMonster monster in monsters)
         {
             List<SkillRow> skills = monster.CurrentSkills()
                 .Select(skill => new SkillRow(skill)).ToList();
-            List<StateDTO> status = monster.CurrentStatus()
-                .Select(state => new StateDTO(state)).ToList();
+            List<StateDto> status = monster.CurrentStatus()
+                .Select(state => new StateDto(state)).ToList();
 
-            result.Add(new MonsterDTO(monster) { Skills = skills, Status = status });
+            result.Add(new MonsterDto(monster) { Skills = skills, Status = status });
         }
 
         return result;
     }
 
-    public static void SetBetRates(IEnumerable<MonsterDTO> monsters)
+    public static void SetBetRates(IEnumerable<MonsterDto> monsters)
     {
         double[] rates = BattleSystem.CalcBetRates(monsters.Select(monster => monster.BetScore));
         int index = 0;
 
-        foreach (MonsterDTO monster in monsters)
+        foreach (MonsterDto monster in monsters)
         {
             monster.BetRate = rates[index];
             index++;

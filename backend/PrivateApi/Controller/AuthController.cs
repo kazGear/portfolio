@@ -24,7 +24,7 @@ namespace PrivateApi.Controller
         /// ログイン実行
         /// </summary>
         [HttpPost("api/auth/login")]
-        public async Task<IActionResult> Login([FromBody] ReqLogin req)
+        public async Task<IActionResult> Login([FromBody] LoginReq req)
         {
             string loginId  = req.loginId.Trim();
             string password = req.password.Trim();

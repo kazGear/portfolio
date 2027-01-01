@@ -21,9 +21,7 @@ services:
         exec nginx -g "daemon off;"
       '
     depends_on:
-      public-api:
-        condition: service_started
-      private-api:
+      web-api:
         condition: service_started
 
   certbot:
@@ -43,33 +41,10 @@ services:
       done
       '
 
-  public-api:
+  web-api:
     build:
       context: ./backend
-      dockerfile: Dockerfile.public.prod
-    environment:
-      DB_HOST: ${DB_HOST}
-      DB_PORT: ${DB_PORT}
-      DB_NAME: ${DB_NAME}
-      DB_USER: ${DB_USER}
-      DB_PASSWORD: ${DB_PASSWORD}
-      ASPNETCORE_ENVIRONMENT: Production
-      ASPNETCORE_URLS: http://+:5000
-    working_dir: /app/publish
-    command: ["dotnet", "PublicApi.dll"]
-    volumes:
-      - ./logs/public-api:/app/publish/logs
-    restart: always
-    expose:
-      - "5000"
-    depends_on:
-      db:
-        condition: service_healthy
-
-  private-api:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile.private.prod
+      dockerfile: Dockerfile.web.prod
     environment:
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
@@ -79,9 +54,9 @@ services:
       ASPNETCORE_ENVIRONMENT: Production
       ASPNETCORE_URLS: http://+:5000
     working_dir: /app/publish
-    command: ["dotnet", "PrivateApi.dll"]
+    command: ["dotnet", "WebApi.dll"]
     volumes:
-      - ./logs/private-api:/app/publish/logs
+      - ./logs/web-api:/app/publish/logs
     restart: always
     expose:
       - "5000"
@@ -109,7 +84,7 @@ services:
       DB_NAME: ${DB_NAME}
       DB_HOST: ${DB_HOST}
       DB_PORT: ${DB_PORT}
-      ApiSettings__BaseUrl: http://private-api:5000
+      ApiSettings__BaseUrl: http://web-api:5000
       PERFSTATS_HOST_ROOT: /host
       Monitor__Host__Enabled: "true"
       Monitor__Host__NetworkEnabled: "false"
@@ -118,13 +93,12 @@ services:
       Monitor__Nginx__StatusUrl: http://nginx:8080/nginx_status
       Monitor__Docker__Enabled: "true"
       Monitor__Docker__Endpoint: unix:///var/run/docker.sock
-      Monitor__Docker__Containers__0: public-api
-      Monitor__Docker__Containers__1: private-api
-      Monitor__Docker__Containers__2: nginx
-      Monitor__Docker__Containers__3: monitor
+      Monitor__Docker__Containers__0: web-api
+      Monitor__Docker__Containers__1: nginx
+      Monitor__Docker__Containers__2: monitor
     restart: always
     depends_on:
-      private-api:
+      web-api:
         condition: service_started
 
   db:

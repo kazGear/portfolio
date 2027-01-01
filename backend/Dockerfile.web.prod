@@ -7,17 +7,17 @@ WORKDIR /src
 COPY CSLib/CSLib.csproj ./CSLib/
 COPY Domain/Domain.csproj ./Domain/
 COPY Monitor/Monitor.csproj ./Monitor/
-COPY PrivateApi/PrivateApi.csproj ./PrivateApi/
+COPY WebApi/WebApi.csproj ./WebApi/
 COPY Repository/Repository.csproj ./Repository/
 
 
-RUN dotnet restore ./PrivateApi/PrivateApi.csproj
+RUN dotnet restore ./WebApi/WebApi.csproj
 
 # --- 残りのソースをコピー ---
 COPY . .
 
 # --- publish ---
-RUN dotnet publish ./PrivateApi/PrivateApi.csproj -c Release -o /app/publish
+RUN dotnet publish ./WebApi/WebApi.csproj -c Release -o /app/publish --no-restore
 
 # --- Runtime stage ---
 FROM mcr.microsoft.com/dotnet/aspnet:8.0

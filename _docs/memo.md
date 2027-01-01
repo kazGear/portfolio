@@ -10,6 +10,7 @@ docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml ps(�
 docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml down
 
 開発用の .NET コンテナは、Visual Studio が Debug 構成でビルドした `bin/Debug/net8.0` の DLL を起動する。
+APIサービスは `web-api` で、`backend/WebApi/bin/Debug/net8.0/WebApi.dll` を起動する。
 初回や成果物を削除した後は、Visual Studio で `backend/KazApi.sln` を開き、`Ctrl+Shift+B` を押してから
 `up -d` を実行する。
 
@@ -23,6 +24,9 @@ docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml rest
 React は Vite のホットリロードで反映する。初回やロックファイル変更後の起動時に `npm ci` を実行する。
 
 ## 本番（VPS）
+
+通常は `deploy.sh` を使う。統合への初回切り替えでは、未配置のWebApi設定を旧PrivateApiから引き継ぐ。
+新サービスの起動確認後に旧APIコンテナを削除する。
 
 docker compose --env-file .env.prod -f compose.base.yaml -f compose.prod.yaml up --build --detach
 

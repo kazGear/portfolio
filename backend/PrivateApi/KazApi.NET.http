@@ -1,6 +1,0 @@
-@PrivateApi.NET_HostAddress = http://localhost:5152
-
-GET {{PrivateApi.NET_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

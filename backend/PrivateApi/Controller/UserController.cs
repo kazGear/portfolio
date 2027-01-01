@@ -2,7 +2,7 @@ using Repository.User;
 using Repository.Shop;
 using CSLib.Lib;
 using Microsoft.AspNetCore.Mvc;
-using PrivateApi.Common;
+using PrivateApi.Contracts;
 using PrivateApi.Service;
 using System.Transactions;
 

@@ -1,6 +1,6 @@
 using CSLib.Lib;
 using CSLib.Const;
-using PrivateApi.Domain.DTO;
+using PrivateApi.Contracts;
 using System.ComponentModel.DataAnnotations;
 using UnitTests.Helper;
 using Xunit;

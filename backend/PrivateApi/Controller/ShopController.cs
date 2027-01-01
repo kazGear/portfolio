@@ -3,7 +3,7 @@ using Repository.Shop;
 using Microsoft.AspNetCore.Mvc;
 using PrivateApi.Service;
 using CSLib.Lib;
-using PrivateApi.Common;
+using PrivateApi.Contracts;
 using System.Transactions;
 
 namespace PrivateApi.Controller

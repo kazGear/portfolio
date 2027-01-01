@@ -1,6 +1,4 @@
-﻿using PrivateApi.Domain.DTO;
-
-namespace PrivateApi.Domain._ViewModel
+﻿namespace PrivateApi.Contracts
 {
     public class BattleViewModel
     {

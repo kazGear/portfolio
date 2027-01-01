@@ -11,7 +11,7 @@ using Domain.Battle.Factory;
 using Domain.Battle;
 using Domain.Battle.Monster;
 using Domain.Battle.Status;
-using PrivateApi.Domain.DTO;
+using PrivateApi.Contracts;
 using PrivateApi.Service;
 using Repository.Battle;
 using System.Text;

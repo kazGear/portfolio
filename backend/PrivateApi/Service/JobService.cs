@@ -1,5 +1,5 @@
 using Repository.Job;
-using PrivateApi.Domain.DTO;
+using PrivateApi.Contracts;
 
 namespace PrivateApi.Service
 {

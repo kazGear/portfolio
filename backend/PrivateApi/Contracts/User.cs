@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace PrivateApi.Domain._User
+namespace PrivateApi.Contracts
 {
     public class User
     {

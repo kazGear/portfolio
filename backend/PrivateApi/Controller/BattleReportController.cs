@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using PrivateApi.Common._Filter;
 using CSLib.Lib;
-using PrivateApi.Common;
+using PrivateApi.Contracts;
 
 namespace PrivateApi.Controller
 {

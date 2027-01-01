@@ -2,7 +2,7 @@
 using CSLib.Lib;
 using CSLib.Middleware;
 using Microsoft.AspNetCore.Mvc;
-using PrivateApi.Domain._User;
+using PrivateApi.Contracts;
 
 namespace PrivateApi.Controller
 {

@@ -2,7 +2,7 @@ using Repository.Battle;
 using PrivateApi.Battle;
 using CSLib.Const;
 using PrivateApi.Common._Log;
-using PrivateApi.Domain.DTO;
+using PrivateApi.Contracts;
 using Domain.Battle;
 using Domain.Battle.Skill;
 using Domain.Battle.Status;

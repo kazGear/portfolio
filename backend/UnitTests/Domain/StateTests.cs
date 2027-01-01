@@ -4,7 +4,7 @@ using CSLib.Const;
 using PrivateApi.Common._Log;
 using Domain.Battle.Factory;
 using Domain.Battle.Status;
-using PrivateApi.Domain.DTO;
+using PrivateApi.Contracts;
 using UnitTests.Helper;
 using Xunit;
 

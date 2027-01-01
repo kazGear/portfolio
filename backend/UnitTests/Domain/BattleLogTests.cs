@@ -1,6 +1,6 @@
 using Domain.Battle.Log;
 using PrivateApi.Common._Log;
-using PrivateApi.Domain.DTO;
+using PrivateApi.Contracts;
 using System.Text.Json;
 using UnitTests.Helper;
 using Xunit;

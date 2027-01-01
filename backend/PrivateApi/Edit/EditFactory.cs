@@ -1,6 +1,6 @@
 ﻿using Repository.Edit;
 
-namespace PrivateApi.Domain._Factory
+namespace PrivateApi.Edit
 {
     /// <summary>
     /// スキル生成クラス

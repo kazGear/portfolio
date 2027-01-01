@@ -3,7 +3,7 @@ using Repository.Battle;
 using Domain.Battle.Monster;
 using System.Text.Json.Serialization;
 
-namespace PrivateApi.Domain.DTO
+namespace PrivateApi.Contracts
 {
     /// <summary>
     /// モンスターパラメータクラス

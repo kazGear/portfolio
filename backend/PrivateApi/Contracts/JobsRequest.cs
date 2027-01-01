@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
 
-namespace PrivateApi.Domain.DTO
+namespace PrivateApi.Contracts
 {
     public record JobsRequest
     {

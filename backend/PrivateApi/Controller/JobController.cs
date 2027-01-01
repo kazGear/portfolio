@@ -1,7 +1,7 @@
 using Repository.Job;
 using CSLib.Lib;
 using Microsoft.AspNetCore.Mvc;
-using PrivateApi.Domain.DTO;
+using PrivateApi.Contracts;
 using PrivateApi.Service;
 
 namespace PublicApi.Controllers

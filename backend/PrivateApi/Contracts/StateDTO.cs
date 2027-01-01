@@ -3,7 +3,7 @@ using CSLib.Const;
 using Domain.Battle.Status;
 using System.Text.Json.Serialization;
 
-namespace PrivateApi.Domain.DTO
+namespace PrivateApi.Contracts
 {
     public class StateDTO
     {

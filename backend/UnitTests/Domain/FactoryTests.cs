@@ -4,11 +4,11 @@ using Repository.Battle;
 using PrivateApi.Battle;
 using Domain.Battle.Factory;
 using CSLib.Const;
-using PrivateApi.Domain._Factory;
+using PrivateApi.Edit;
 using Domain.Battle;
 using Domain.Battle.Skill;
 using Domain.Battle.Status;
-using PrivateApi.Domain.DTO;
+using PrivateApi.Contracts;
 using UnitTests.Helper;
 using Xunit;
 

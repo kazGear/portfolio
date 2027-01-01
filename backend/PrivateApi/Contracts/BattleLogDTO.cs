@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
 using Domain.Battle.Log;
 
-namespace PrivateApi.Domain.DTO;
+namespace PrivateApi.Contracts;
 
 public sealed record BattleLogDTO(
     [property: JsonPropertyName("TargetMonsterId")] string TargetMonsterId,

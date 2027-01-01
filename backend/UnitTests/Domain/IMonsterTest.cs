@@ -3,7 +3,7 @@ using PrivateApi.Common._Log;
 using Domain.Battle.Monster;
 using Domain.Battle.Skill;
 using Domain.Battle.Status;
-using PrivateApi.Domain.DTO;
+using PrivateApi.Contracts;
 using System.Diagnostics;
 using UnitTests.Helper;
 using Xunit;

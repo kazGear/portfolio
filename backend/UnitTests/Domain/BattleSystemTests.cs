@@ -1,6 +1,6 @@
 using PrivateApi.Battle;
 using Domain.Battle;
-using PrivateApi.Domain.DTO;
+using PrivateApi.Contracts;
 using UnitTests.Helper;
 using Xunit;
 

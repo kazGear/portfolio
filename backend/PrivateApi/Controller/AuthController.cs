@@ -1,6 +1,6 @@
 ﻿using Repository.User;
 using CSLib.Lib;
-using PrivateApi.Common;
+using PrivateApi.Contracts;
 using PrivateApi.Service;
 using Microsoft.AspNetCore.Mvc;
 

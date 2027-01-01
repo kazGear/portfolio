@@ -2,7 +2,7 @@ using Repository.Common;
 using Repository.Battle;
 using Domain.Battle.Monster;
 using PrivateApi.Battle;
-using PrivateApi.Domain.DTO;
+using PrivateApi.Contracts;
 using System.Transactions;
 
 

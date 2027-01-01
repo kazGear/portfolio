@@ -4,7 +4,7 @@ using Domain.Battle;
 using Domain.Battle.Monster;
 using Domain.Battle.Skill;
 using Domain.Battle.Status;
-using PrivateApi.Domain.DTO;
+using PrivateApi.Contracts;
 
 namespace PrivateApi.Battle;
 

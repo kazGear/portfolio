@@ -1,4 +1,4 @@
-﻿namespace PrivateApi.Common
+﻿namespace PrivateApi.Contracts
 {
     public record ReqMonsterReport(int monsterTypeId, int sortType, bool isAscOrder);
 

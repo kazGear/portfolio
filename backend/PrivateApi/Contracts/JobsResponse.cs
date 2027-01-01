@@ -1,5 +1,5 @@
 ﻿using Repository.Job;
-namespace PrivateApi.Domain.DTO
+namespace PrivateApi.Contracts
 {
     public record JobsResponse
     {

@@ -4,15 +4,13 @@ using PrivateApi.Battle;
 using Domain.Battle.Log;
 using Microsoft.AspNetCore.Mvc;
 using PrivateApi.Common._Log;
-using PrivateApi.Domain._ViewModel;
+using PrivateApi.Contracts;
 using Domain.Battle.Factory;
 using Domain.Battle;
 using Domain.Battle.Monster;
-using PrivateApi.Domain.DTO;
 using Microsoft.CodeAnalysis;
 using PrivateApi.Service;
 using CSLib.Lib;
-using PrivateApi.Common;
 using System.Transactions;
 using CSLib.Const;
 

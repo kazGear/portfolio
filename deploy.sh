@@ -9,9 +9,6 @@ COMPOSE_CMD="docker compose \
   -f compose.base.yaml \
   -f compose.prod.yaml"
 
-echo "=== Pull latest main ==="
-git pull origin main
-
 echo "=== Carry over API settings ==="
 for settings in appsettings.json appsettings.Production.json; do
     previous="backend/PrivateApi/$settings"

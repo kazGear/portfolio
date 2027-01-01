@@ -83,7 +83,14 @@ docker compose @goBatchCompose logs -f batch-guitar-crawler
 
 ## 本番（VPS）
 
-通常は `deploy.sh` を使う。統合への初回切り替えでは、未配置のWebApi設定を旧PrivateApiから引き継ぐ。
+GitHub ActionsのSSH処理は、`git pull origin main` の成功後に更新済みの `deploy.sh` を起動する。
+VPSで手動デプロイする場合も、リポジトリルートで同じ順に実行する。
+
+```bash
+git pull origin main && bash ./deploy.sh
+```
+
+統合への初回切り替えでは、未配置のWebApi設定を旧PrivateApiから引き継ぐ。
 新サービスの起動確認後に旧APIコンテナを削除する。
 
 docker compose --env-file .env.prod -f compose.base.yaml -f compose.prod.yaml up --build --detach

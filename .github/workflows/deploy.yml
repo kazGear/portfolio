@@ -18,5 +18,8 @@ jobs:
           username: ${{ secrets.VPS_USERNAME }}
           key: ${{ secrets.VPS_SSH_KEY }}
           script: |
+            set -e
             cd /home/kazuki/app/portfolio
+            echo "=== Pull latest main ==="
+            git pull origin main
             bash ./deploy.sh

@@ -350,7 +350,8 @@ cronを前面起動する。cron行は `. /etc/environment` で環境変数を�
 
 `develop` で作業 → commit → push → GitHubで `develop → main` のPR → merge が通常の流れ。
 `.github/workflows/deploy.yml` は `main` へのpushまたは手動実行で起動し、VPSへSSHして `./deploy.sh` を実行する。
-スクリプトは `git pull origin main` → DB起動 → サイトマップ生成 →
+SSH処理で `git pull origin main` を実行し、成功後に更新済みの `deploy.sh` を起動する。
+`deploy.sh` はDB起動 → サイトマップ生成 →
 `docker compose up --build --detach` の順に実行する。
 起動後に `portfolio-sitemap-generator-1` を除くコンテナの状態を確認し、`running` 以外があれば `exit 1`。
 

@@ -7,7 +7,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AutoBattle", "AutoBattle.cs
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CSLib", "..\..\backend\CSLib\CSLib.csproj", "{18B5D4FB-9132-497F-E2C0-E53293CA190F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KazApi", "..\..\backend\KazApi.NET\KazApi.csproj", "{B1D3E045-15F7-52D7-3295-BA089574250E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApi", "..\..\backend\WebApi\WebApi.csproj", "{B1D3E045-15F7-52D7-3295-BA089574250E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

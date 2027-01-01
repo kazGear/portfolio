@@ -18,7 +18,7 @@ namespace PrivateApi.Controller
         /// 画像ファイルアップロード
         /// </summary>
         [HttpPut("api/common/imgUpload")]
-        public async Task<IActionResult> UploadImage([FromForm] IFormFile? image,
+        public async Task<IActionResult> UploadImage(IFormFile? image,
                                                      [FromForm] string? loginId
         ) {
             if (image == null || image.Length == 0)

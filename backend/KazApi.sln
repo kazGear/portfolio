@@ -3,9 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PrivateApi", "PrivateApi\PrivateApi.csproj", "{875485C5-9F8E-C55B-576C-47CA147161BA}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PublicApi", "PublicApi\PublicApi.csproj", "{DAFD561A-C9D5-54D7-3B7C-79C665602346}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApi", "WebApi\WebApi.csproj", "{875485C5-9F8E-C55B-576C-47CA147161BA}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CSLib", "CSLib\CSLib.csproj", "{4A0594A4-19FF-7B27-AA70-6434C636DCD1}"
 EndProject
@@ -31,10 +29,6 @@ Global
 		{875485C5-9F8E-C55B-576C-47CA147161BA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{875485C5-9F8E-C55B-576C-47CA147161BA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{875485C5-9F8E-C55B-576C-47CA147161BA}.Release|Any CPU.Build.0 = Release|Any CPU
-		{DAFD561A-C9D5-54D7-3B7C-79C665602346}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{DAFD561A-C9D5-54D7-3B7C-79C665602346}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{DAFD561A-C9D5-54D7-3B7C-79C665602346}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{DAFD561A-C9D5-54D7-3B7C-79C665602346}.Release|Any CPU.Build.0 = Release|Any CPU
 		{CE8F3387-4CAB-64ED-80E3-18319C5DCD81}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{CE8F3387-4CAB-64ED-80E3-18319C5DCD81}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CE8F3387-4CAB-64ED-80E3-18319C5DCD81}.Release|Any CPU.ActiveCfg = Release|Any CPU

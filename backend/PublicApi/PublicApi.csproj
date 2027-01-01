@@ -12,6 +12,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Docker移行まではWebApi側のソースを旧ホストでも使用する。 -->
+    <Compile Include="..\WebApi\Public\**\*.cs" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\CSLib\CSLib.csproj" />
     <ProjectReference Include="..\Repository\Repository.csproj" />
   </ItemGroup>

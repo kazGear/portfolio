@@ -149,7 +149,7 @@ flowchart LR
     Targets["ホスト / Docker / nginx"] -->|指標収集| Monitor
     Sources["ギターメーカー / 案件サイト"] --> Crawler["Go クローラー"]
     Crawler --> DB
-    Battle["C# AutoBattle"] --> DB
+    Battle["C# Batch（AutoBattle）"] --> DB
     DB --> Ops["Go 運用バッチ"]
     Ops --> Notify["Discord通知 / DBバックアップ"]
 ```
@@ -186,7 +186,7 @@ Goのクローラーでは `Scraper[T]`、`PageProvider`、`ModelParser[T]` を�
 | --- | --- | --- |
 | batch-monitor | 09:00 | バッチ実行ログに基づく異常・未実行の検知とDiscord通知 |
 | batch-job-crawler | 10:00 | IT案件を収集し、DBに保存 |
-| batch-auto-battle | 20:01 | 自動バトルと戦績の保存 |
+| batch（auto-battle） | 20:01 | 自動バトルと戦績の保存 |
 | batch-db-archiver | 20:30 | pg_dumpによるDBバックアップ、30日より古いバックアップの削除 |
 | batch-guitar-crawler | 21:01 | ギター情報の収集・保存 |
 
@@ -206,7 +206,7 @@ Goのクローラーでは `Scraper[T]`、`PageProvider`、`ModelParser[T]` を�
 | [backend/CSLib/](backend/CSLib) | DBアクセス、定数、ログ、例外処理、通知などの共通ライブラリ |
 | [backend/Monitor/](backend/Monitor) | メトリクス収集用の常駐Worker |
 | [batch/goBatch/](batch/goBatch) | クローラー、バッチ監視、DBアーカイブ |
-| [batch/AutoBattle/](batch/AutoBattle) | モンスターバトルの定期実行 |
+| [batch/Batch/](batch/Batch) | ジョブ引数で起動するC#バッチ。AutoBattleで戦績を保存 |
 | [infrastructure/](infrastructure) | nginx設定、DB初期化SQLなど |
 | [_docs/](./_docs) | 設計・運用メモ、スクリーンショット |
 | [compose.base.yaml](compose.base.yaml) / [compose.dev.yaml](compose.dev.yaml) / [compose.prod.yaml](compose.prod.yaml) | Composeの共通・開発・本番設定 |

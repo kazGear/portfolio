@@ -27,8 +27,22 @@ $COMPOSE_CMD up -d db
 echo "=== Generate sitemap ==="
 $COMPOSE_CMD run --rm sitemap-generator sh -c "npm ci && npm run sitemap"
 
-echo "=== Build and deploy ==="
-$COMPOSE_CMD up --build --detach
+echo "=== Build images ==="
+$COMPOSE_CMD build
+
+echo "=== Retire old batch scheduler ==="
+old_batch=$(docker ps -aq \
+    --filter 'label=com.docker.compose.project=portfolio' \
+    --filter 'label=com.docker.compose.service=batch-auto-battle')
+if [ -n "$old_batch" ]; then
+    while IFS= read -r container; do
+        docker stop "$container"
+        docker rm "$container"
+    done <<< "$old_batch"
+fi
+
+echo "=== Deploy ==="
+$COMPOSE_CMD up --no-build --detach
 
 echo "=== Container status ==="
 

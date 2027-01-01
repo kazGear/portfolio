@@ -13,8 +13,8 @@ $targets = @(
     "$root\backend\CSLib\bin",
     "$root\backend\CSLib\obj",
 
-    "$root\batch\AutoBattle\bin",
-    "$root\batch\AutoBattle\obj",
+    "$root\batch\Batch\bin",
+    "$root\batch\Batch\obj",
 
     # React build artifacts
     "$root\frontend\dist"

@@ -123,10 +123,10 @@ services:
     networks:
       - portfolio-net
 
-  batch-auto-battle:
+  batch:
     build:
       context: .
-      dockerfile: ./batch/AutoBattle/Dockerfile.prod
+      dockerfile: ./batch/Batch/Dockerfile.prod
     restart: unless-stopped
     environment:
       DB_USER: ${DB_USER}

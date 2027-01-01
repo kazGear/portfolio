@@ -130,11 +130,11 @@ services:
       - ./certs/local:/etc/nginx/certs:ro
       - ./infrastructure/nginx/nginx.dev.conf:/etc/nginx/nginx.conf:ro
 
-  batch-auto-battle:
+  batch:
     profiles: ["batch"] # 必要時のみ起動
     build:
       context: .
-      dockerfile: ./batch/AutoBattle/Dockerfile.dev
+      dockerfile: ./batch/Batch/Dockerfile.dev
     restart: "no"
     networks:
       - portfolio-net

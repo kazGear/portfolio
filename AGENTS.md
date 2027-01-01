@@ -92,7 +92,7 @@ Dockerなどの実行環境は既存構成を尊重する。
 | `backend/CSLib/` | C# クラスライブラリ | 共通基盤（ログ・通知・例外・定数）とDapper+NpgsqlのDBアクセス |
 | `backend/Monitor/` | .NET 8 Worker Service | ホスト、Docker、PostgreSQL、nginx、自身の.NETランタイムを監視し、WebApi経由でメトリクス／イベントを配信 |
 | `batch/goBatch/` | Go 1.26（モジュール `github.com/kazGear/portfolio/goBatch`） | スクレイピング・バッチ監視・DBアーカイブ |
-| `batch/AutoBattle/` | C# コンソール | 毎日の自動バトル実行バッチ（DomainとWebApiを参照） |
+| `batch/Batch/` | C# コンソール | 引数でジョブを選択するバッチ（DomainとWebApiを参照） |
 | `infrastructure/` | nginx, PostgreSQL 17 初期化SQL | リバースプロキシ、DB init |
 
 `go.work` はルートから `./batch/goBatch` を参照するためのもの。C#は `backend/KazApi.sln`。
@@ -309,16 +309,20 @@ SignalRの `/hubs/monitor` に `ReceiveMetric`（`Metric[]`）と `ReceiveEvent`
 
 | バッチ | 時刻 | 内容 |
 | --- | --- | --- |
-| `batch-auto-battle` | 20:01 | モンスター自動バトル10回 + 戦績保存 |
+| `batch`（`auto-battle` ジョブ） | 20:01 | モンスター自動バトル10回 + 戦績保存 |
 | `batch-db-archiver` | 20:30 | DBダンプを `infrastructure/db/backup/` へ |
 | `batch-guitar-crawler` | 21:01 | ギター情報クロール |
 | `batch-monitor` | 09:00 | バッチ実行状況の異常検知 → Discord |
 | `batch-job-crawler` | 10:00 | 案件情報クロール |
 
-Goのcron定義は `batch/goBatch/cron/*.txt` をbind mountし、AutoBattleは
-`batch/AutoBattle/crontab.txt` をイメージにコピーする。cronファイルはLFで記述し、末尾も改行で終える。
-Goバッチと本番用AutoBattleの `entrypoint.sh` は `printenv > /etc/environment` を実行してから
+Goのcron定義は `batch/goBatch/cron/*.txt` をbind mountし、C#バッチは
+`batch/Batch/crontab.txt` をイメージにコピーする。cronファイルはLFで記述し、末尾も改行で終える。
+GoバッチとC#バッチの `entrypoint.sh` は `printenv > /etc/environment` を実行してから
 cronを前面起動する。cron行は `. /etc/environment` で環境変数を読み込む。
+
+手動実行は `dotnet run --project batch/Batch -- auto-battle`。Visual Studioでは
+`Batch` プロジェクトをスタートアップに選び、`AutoBattle` プロファイルでF5を押す。
+どちらも設定済みのDBへ戦績を保存する。DBと監視で使うジョブIDは `AutoBattle`。
 
 ### frontend
 
@@ -357,7 +361,7 @@ main に直接pushしない。ローカルのgit管理は `C:/repository/portfol
 - `.env.dev` / `.env.prod`（ルート）: DB接続、GoバッチのDiscord Webhook・クローラー設定、本番nginxの公開ポート
 - `frontend/.env.dev` / `.env.prod`: `VITE_PUBLIC_API_BASE_URL` / `VITE_PRIVATE_API_BASE_URL`
 - `backend/*/appsettings*.json`: ローカル実行用の接続文字列、`Jwt:Key`、Discord Webhook
-- `**/Properties/launchSettings*.json`
+- `**/Properties/launchSettings*.json`（ジョブ引数だけを共有する `batch/Batch` の設定を除く）
 
 新しい環境では必要な環境ファイルを配置する。`infrastructure/db/init/init.sql` はGitで追跡している。
 `infrastructure/db/backup/*.dump` は `.gitignore` の対象で、復元に使う場合は別途用意する。

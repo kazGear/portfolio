@@ -23,6 +23,9 @@ docker compose --env-file .env.dev -f compose.base.yaml -f compose.dev.yaml rest
 停止済みのコンテナは `start`、`down` で削除済みなら `up -d` で起動する。
 React は Vite のホットリロードで反映する。初回やロックファイル変更後の起動時に `npm ci` を実行する。
 
+C#バッチのサービス名は `batch`。手動実行は `dotnet run --project batch/Batch -- auto-battle`。
+Visual Studioでは `Batch` をスタートアップに選び、`AutoBattle` プロファイルを使う。
+
 ## 本番（VPS）
 
 通常は `deploy.sh` を使う。統合への初回切り替えでは、未配置のWebApi設定を旧PrivateApiから引き継ぐ。

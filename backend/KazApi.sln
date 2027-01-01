@@ -7,7 +7,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApi", "WebApi\WebApi.csp
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CSLib", "CSLib\CSLib.csproj", "{4A0594A4-19FF-7B27-AA70-6434C636DCD1}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AutoBattle", "..\batch\autoBattle\AutoBattle.csproj", "{E8B64733-33EF-1820-5EEA-65DBCDA5AB9B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Batch", "..\batch\Batch\Batch.csproj", "{E8B64733-33EF-1820-5EEA-65DBCDA5AB9B}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Monitor", "Monitor\Monitor.csproj", "{B4464A6C-CF12-484E-B1A8-E9FD75827BF0}"
 EndProject

@@ -1,10 +1,10 @@
 ﻿using CSLib.Lib;
+using Domain.Users;
 
 namespace Repository.User
 {
     public class UserRow
     {
-        private string _loginId = null!;
         private string _password = null!;
         private int _failedLoginCnt;
         private string _dispName = null!;
@@ -17,12 +17,7 @@ namespace Repository.User
         private int _losses;
         private int _bankruptcyCnt;
         private int _lossesLostCash;
-
-        public string LoginId 
-        {
-            get { return _loginId; }
-            set { _loginId = Validation.LoginId(value); }
-        }
+        public string LoginId { get; set; } = string.Empty;
 
         public string Password
         {

@@ -4,6 +4,7 @@ using WebApi.Private.Contracts;
 using System.ComponentModel.DataAnnotations;
 using UnitTests.Helper;
 using Xunit;
+using Domain.Users;
 
 namespace UnitTests.Common;
 
@@ -62,18 +63,6 @@ public class ValidationTests
     {
         if (valid) Assert.Equal(value, Validation.Id(value));
         else Assert.Throws<ValidationException>(() => Validation.Id(value));
-    }
-
-    [Theory(DisplayName = "ログインIDの長さと使用可能な文字を検証すること")]
-    [InlineData("a-1", false)]
-    [InlineData("A-_1", true)]
-    [InlineData("abcdefghijklmno", true)]
-    [InlineData("abcdefghijklmnop", false)]
-    [InlineData("ab!c", false)]
-    public void LoginId01(string value, bool valid)
-    {
-        if (valid) Assert.Equal(value, Validation.LoginId(value));
-        else Assert.Throws<ValidationException>(() => Validation.LoginId(value));
     }
 
     [Theory(DisplayName = "マイスキルIDは接頭辞と4桁の数字を要求すること")]

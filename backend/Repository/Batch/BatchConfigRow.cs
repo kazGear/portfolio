@@ -1,16 +1,10 @@
-﻿using CSLib.Lib;
-
-namespace Repository.Batch
+﻿namespace Repository.Batch
 {
     public class BatchConfigRow
     {
         private long _logId;
         private DateTime _startAt;
-        private string _batchName = null!;
         private TimeOnly _scheduledTime;
-        private int _startDelayMinutes;
-        private int _expectedDurationMinutes;
-        private int _timeoutMinutes;
 
         public long LogId
         {
@@ -24,11 +18,7 @@ namespace Repository.Batch
             set { _startAt = value; }
         }
 
-        public string BatchName
-        {
-            get { return _batchName; }
-            set { _batchName = Validation.Name(value); }
-        }
+        public string BatchName { get; set; } = null!;
 
         public TimeOnly ScheduledTime
         {
@@ -36,22 +26,10 @@ namespace Repository.Batch
             set { _scheduledTime = value; }
         }
 
-        public int StartDelayMinutes
-        {
-            get { return _startDelayMinutes; }
-            set { _startDelayMinutes = Validation.Minute(value); }
-        }
+        public int StartDelayMinutes { get; set; }
 
-        public int ExpectedDurationMinutes
-        {
-            get { return _expectedDurationMinutes; }
-            set { _expectedDurationMinutes = Validation.Minute(value); }
-        }
+        public int ExpectedDurationMinutes { get; set; }
 
-        public int TimeoutMinutes
-        {
-            get { return _timeoutMinutes; }
-            set { _timeoutMinutes = Validation.Minute(value); }
-        }
+        public int TimeoutMinutes { get; set; }
     }
 }

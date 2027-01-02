@@ -1,46 +1,20 @@
-﻿using CSLib.Lib;
-using CSLib.Const;
+﻿using CSLib.Const;
 using Domain.Battles.Status;
 
 namespace WebApi.Private.Contracts
 {
     public class StateDto
     {
-        private string _codeId;
-        private int _stateType;
-        private string _name;
-        private string _shortName;
-        private double _cancelRate;
 
-        public string CodeId 
-        {
-            get { return _codeId; }
-            set { _codeId = Validation.Id(value); }
-        }
+        public string CodeId { get; set; } = null!;
       
-        public int StateType 
-        {
-            get { return _stateType; }
-            set { _stateType = Validation.StateType(value); }
-        }
+        public int StateType { get; set; }
         
-        public string Name 
-        {
-            get { return _name; }
-            set { _name = Validation.Name(value); }
-        }
+        public string Name { get; set; } = null!;
 
-        public string ShortName
-        { 
-            get { return _shortName; }
-            set { _shortName = Validation.ShortName(value);}
-        }
+        public string ShortName { get; set; } = null!;
 
-        public double CancelRate 
-        {
-            get { return _cancelRate; }
-            set { _cancelRate = Validation.Rate(value); }
-        }
+        public double CancelRate { get; set; }
 
         public bool Activate { get; set; }
 

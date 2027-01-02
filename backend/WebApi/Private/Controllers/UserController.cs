@@ -5,7 +5,6 @@ using Microsoft.AspNetCore.Mvc;
 using WebApi.Private.Contracts;
 using WebApi.Private.Services;
 using System.Transactions;
-using Domain.Users;
 
 namespace WebApi.Private.Controllers
 {
@@ -50,20 +49,22 @@ namespace WebApi.Private.Controllers
         {
             using (var transaction = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
             {
-                var loginId = new LoginId(req.loginId);
-                var password = new LoginPassword(req.password);
-                var dispName = new DisplayName(req.dispName);
-                var dispShortName = new DisplayShortName(req.dispShortName);
+                var loginId = req.loginId;
+                var password = req.password.Trim();
+                var dispName = req.dispName.Trim();
+                var dispShortName = req.dispShortName.Trim();
 
                 // 初期登録
                 await _service.InsertUser(
-                    loginId.Value, password.Value, dispName.Value, dispShortName.Value);
-                await _service.InsertStartUpMonsters(loginId.Value);
-                await _service.InsertUsableStore(loginId.Value);
+                    loginId, password, dispName, dispShortName);
+                await _service.InsertStartUpMonsters(loginId);
+                await _service.InsertUsableStore(loginId);
 
                 // 処理完了
                 transaction.Complete();
-                string message = $"Regist user complete. LoginId: {loginId.Value}, DispName: {dispName.Value}";
+                string message =
+                    $"Regist user complete. LoginId: {loginId}, " +
+                    $"DispName: {dispName}";
                 return StatusCode(HttpStatus.Created, Message.Create(message));
             }
         }

@@ -40,12 +40,10 @@ namespace WebApi.Private.Contracts
         [Required, StringLength(10)]
         string betMonsterId,
 
-        [property: JsonRequired]
-        [Range(0, int.MaxValue)]
+        [property: JsonRequired, Range(0, int.MaxValue)]
         int betGil,
 
-        [Range(typeof(decimal), "0", "79228162514264337593543950335",
-            MinimumIsExclusive = true)]
+        [Range(typeof(decimal), "0", "79228162514264337593543950335", MinimumIsExclusive = true)]
         decimal betRate,
 
         [Required, StringLength(10)]

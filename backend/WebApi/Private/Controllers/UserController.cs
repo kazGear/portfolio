@@ -49,24 +49,22 @@ namespace WebApi.Private.Controllers
         {
             using (var transaction = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
             {
-                Validation.LoginId(req.loginId);
-                Validation.Password(req.password);
-                Validation.DispName(req.dispName);
-                Validation.DispName(req.dispShortName);
-
-                string loginId       = req.loginId.Trim();
-                string password      = req.password.Trim();
-                string dispName      = req.dispName.Trim();
-                string dispShortName = req.dispShortName.Trim();
+                var loginId = req.loginId;
+                var password = req.password.Trim();
+                var dispName = req.dispName.Trim();
+                var dispShortName = req.dispShortName.Trim();
 
                 // 初期登録
-                await _service.InsertUser(loginId, password, dispName, dispShortName);
+                await _service.InsertUser(
+                    loginId, password, dispName, dispShortName);
                 await _service.InsertStartUpMonsters(loginId);
                 await _service.InsertUsableStore(loginId);
 
                 // 処理完了
                 transaction.Complete();
-                string message = $"Regist user complete. LoginId: {loginId}, DispNaem: {dispName}";
+                string message =
+                    $"Regist user complete. LoginId: {loginId}, " +
+                    $"DispName: {dispName}";
                 return StatusCode(HttpStatus.Created, Message.Create(message));
             }
         }

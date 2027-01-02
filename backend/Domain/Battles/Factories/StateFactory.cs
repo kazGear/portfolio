@@ -9,13 +9,13 @@ namespace Domain.Battles.Factories
     /// </summary>
     public class StateFactory
     {
-        private readonly IEnumerable<StatusCodeDefinition> _statusCodes;
+        private readonly IEnumerable<StatusCodeSetup> _statusCodes;
         private readonly IRandoms _randoms;
 
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public StateFactory(IEnumerable<StatusCodeDefinition> statusCodes, IRandoms randoms)
+        public StateFactory(IEnumerable<StatusCodeSetup> statusCodes, IRandoms randoms)
         {
             // 状態コード取得
             _statusCodes = statusCodes;
@@ -27,7 +27,7 @@ namespace Domain.Battles.Factories
         /// </summary>
         public IState Create(int stateCode)
         {
-            StatusCodeDefinition param = _statusCodes.Where(e => e.StateType == stateCode).Single();
+            StatusCodeSetup param = _statusCodes.Where(e => e.StateType == stateCode).Single();
 
             if (stateCode == CStateType.NONE.Value)
                 return new None(
@@ -75,7 +75,7 @@ namespace Domain.Battles.Factories
         /// <summary>
         /// 戦闘中の状態を復元
         /// </summary>
-        public IState Create(int stateCode, StatusDefinition definition)
+        public IState Create(int stateCode, StatusSetup definition)
         {
             _ = _statusCodes.Where(code => code.StateType == stateCode).Single();
 

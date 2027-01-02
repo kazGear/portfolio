@@ -22,7 +22,7 @@ namespace Domain.Battles.Skills
         /// コンストラクタ
         /// </summary>
         public StateSkill(
-            SkillDefinition definition,
+            SkillSetup definition,
             IState state,
             BattleSystem battleSystem,
             IRandoms randoms)

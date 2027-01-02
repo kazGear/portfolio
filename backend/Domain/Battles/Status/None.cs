@@ -13,7 +13,7 @@ namespace Domain.Battles.Status
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public None(StatusDefinition definition, IRandoms randoms) : base(definition, randoms) { }
+        public None(StatusSetup definition, IRandoms randoms) : base(definition, randoms) { }
 
         /// <summary>
         /// コンストラクタ

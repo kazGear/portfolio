@@ -30,7 +30,7 @@ namespace Domain.Battles.Skills
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public ISkill(SkillDefinition definition, IRandoms randoms)
+        public ISkill(SkillSetup definition, IRandoms randoms)
         {
             _randoms = randoms;
 

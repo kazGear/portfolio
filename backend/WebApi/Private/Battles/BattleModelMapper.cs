@@ -69,15 +69,15 @@ public static class BattleModelMapper
         monster.Attack, monster.DefaultAttack, monster.Speed, monster.Dodge, monster.DefaultDodge,
         monster.Week, monster.Skills.Select(ToDefinition), monster.Status.Select(ToDefinition));
 
-    public static SkillDefinition ToDefinition(this SkillRow skill) => new(
+    public static SkillSetup ToDefinition(this SkillRow skill) => new(
         skill.SkillId, skill.SkillName, skill.SkillType, skill.Attack, skill.ElementType,
         skill.StateType, skill.TargetType, skill.Weight, skill.DefaultCritical, skill.Critical,
         skill.HitRate, skill.EffectTime);
 
-    public static StatusDefinition ToDefinition(this StateDto status) => new(
+    public static StatusSetup ToDefinition(this StateDto status) => new(
         status.Name, status.ShortName, status.StateType, status.CancelRate, status.Activate);
 
-    public static StatusCodeDefinition ToStatusCode(this CodeRow code) => new(
+    public static StatusCodeSetup ToStatusCode(this CodeRow code) => new(
         code.Value, code.Name, code.ShortName, code.Param3);
 
     public static IEnumerable<MonsterDto> ConvertToDto(IEnumerable<IMonster> monsters)

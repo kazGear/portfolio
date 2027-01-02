@@ -15,7 +15,7 @@ namespace Domain.Battles.Status
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public Sleep(StatusDefinition definition, IRandoms randoms) : base(definition, randoms)
+        public Sleep(StatusSetup definition, IRandoms randoms) : base(definition, randoms)
         {
             base.Activate = true;
         }

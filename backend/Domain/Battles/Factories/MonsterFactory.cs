@@ -29,7 +29,7 @@ namespace Domain.Battles.Factories
         /// </summary>
         public IEnumerable<IMonster> CreateBattleMonsters(
             IEnumerable<MonsterSetup> monsters,
-            IEnumerable<StatusCodeDefinition> codes)
+            IEnumerable<StatusCodeSetup> codes)
         {
             SkillFactory skillFactory = new SkillFactory(codes, _battleSystem, _randoms);
             StateFactory stateFactory = new StateFactory(codes, _randoms);
@@ -41,7 +41,7 @@ namespace Domain.Battles.Factories
                 IEnumerable<ISkill> skills = skillFactory.Create(m.Skills);
 
                 ISet<IState> status = new HashSet<IState>();
-                foreach (StatusDefinition state in m.Status)
+                foreach (StatusSetup state in m.Status)
                 {
                     // 同じ状態は追加しない
                     status.Add(stateFactory.Create(state.StateType, state));

@@ -20,7 +20,7 @@ namespace Domain.Battles.Factories
         /// コンストラクタ
         /// </summary>
         public SkillFactory(
-            IEnumerable<StatusCodeDefinition> codeEntities,
+            IEnumerable<StatusCodeSetup> codeEntities,
             BattleSystem battleSystem,
             IRandoms randoms)
         {
@@ -32,9 +32,9 @@ namespace Domain.Battles.Factories
         /// <summary>
         /// スキルを生成
         /// </summary>
-        public IEnumerable<ISkill> Create(IEnumerable<SkillDefinition> entities)
+        public IEnumerable<ISkill> Create(IEnumerable<SkillSetup> entities)
         {
-            foreach (SkillDefinition skill in entities)
+            foreach (SkillSetup skill in entities)
             {
                 CreateSkill(skill);
             }
@@ -46,7 +46,7 @@ namespace Domain.Battles.Factories
         /// <summary>
         /// 各種スキルを生成
         /// </summary>
-        private void CreateSkill(SkillDefinition skill)
+        private void CreateSkill(SkillSetup skill)
         {
             if (skill.StateType != CStateType.NONE.Value)
                 // 状態スキル
@@ -80,7 +80,7 @@ namespace Domain.Battles.Factories
         /// <summary>
         /// 攻撃スキル生成
         /// </summary>
-        private void CreateDamageSkill(SkillDefinition skill)
+        private void CreateDamageSkill(SkillSetup skill)
         {
             ISkill result = new DamageSkill(skill, _battleSystem, _randoms); // TODO エフェクト画像のファイルパス
             _skills.Add(result);
@@ -88,7 +88,7 @@ namespace Domain.Battles.Factories
         /// <summary>
         /// 状態スキルを生成
         /// </summary>
-        private void CreateStateSkill(SkillDefinition skill)
+        private void CreateStateSkill(SkillSetup skill)
         {
             ISkill result = new StateSkill(
                 skill, _stateFactory.Create(skill.StateType), _battleSystem, _randoms);
@@ -98,7 +98,7 @@ namespace Domain.Battles.Factories
         /// <summary>
         /// 回復スキルを生成
         /// </summary>
-        private void CreateHealSkill(SkillDefinition skill)
+        private void CreateHealSkill(SkillSetup skill)
         {
             ISkill result = new HealSkill(skill, _randoms); // TODO エフェクト画像のファイルパス
             _skills.Add(result);
@@ -106,7 +106,7 @@ namespace Domain.Battles.Factories
         /// <summary>
         /// 無害なスキルを生成
         /// </summary>
-        private void CreateNotMoveSkill(SkillDefinition skill)
+        private void CreateNotMoveSkill(SkillSetup skill)
         {
             ISkill result = new NoMoveSkill(skill, _randoms); // TODO エフェクト画像のファイルパス
             _skills.Add(result);
@@ -114,7 +114,7 @@ namespace Domain.Battles.Factories
         /// <summary>
         /// 割合ダメージスキルを生成
         /// </summary>
-        private void CreateRateAttackSkill(SkillDefinition skill)
+        private void CreateRateAttackSkill(SkillSetup skill)
         {
             ISkill result = new RateDamageSkill(skill, _battleSystem, _randoms); // TODO エフェクト画像のファイルパス
             _skills.Add(result);
@@ -122,7 +122,7 @@ namespace Domain.Battles.Factories
         /// <summary>
         /// 即死スキルを生成
         /// </summary>
-        private void CreateDeadSkill(SkillDefinition skill)
+        private void CreateDeadSkill(SkillSetup skill)
         {
             ISkill result = new DeadSkill(skill, _battleSystem, _randoms); // TODO エフェクト画像のファイルパス
             _skills.Add(result);

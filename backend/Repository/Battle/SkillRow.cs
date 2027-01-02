@@ -1,5 +1,4 @@
 ﻿using System.Text.Json.Serialization;
-using CSLib.Lib;
 using Domain.Battles.Skills;
 
 namespace Repository.Battle
@@ -9,79 +8,29 @@ namespace Repository.Battle
     /// </summary>
     public class SkillRow
     {
-        private string _skillId = null!;
-        private string _skillName = null!;
-        private int _skillType;
-        private int _elementType;
-        private int _stateType;
-        private int _targetType;
-        private int _attack;
-        private double _defaultCritical;
-        private double _critical;
-        private double _hitRate;
 
-        public string SkillId
-        {
-            get { return _skillId; }
-            set { _skillId = Validation.Id(value); }
-        }
+        public string SkillId { get; set; } = null!;
         
-        public string SkillName 
-        {
-            get { return _skillName; }
-            set { _skillName =  Validation.Name(value); }
-        }
+        public string SkillName { get; set; } = null!;
 
         
-        public int SkillType 
-        {
-            get { return _skillType; }
-            set { _skillType = Validation.SkillType(value); }
-        }
+        public int SkillType { get; set; }
         
-        public int ElementType 
-        {
-            get { return _elementType; }
-            set { _elementType = Validation.ElementType(value); }
-        }
+        public int ElementType { get; set; }
         
-        public int StateType 
-        {
-            get { return _stateType; }
-            set { _stateType = Validation.StateType(value); }
-        }
+        public int StateType { get; set; }
         
-        public int TargetType 
-        {
-            get { return _targetType; }
-            set { _targetType = Validation.TargetType(value); }
-        }
+        public int TargetType { get; set; }
         
-        public int Attack 
-        {
-            get { return _attack; }
-            set { _attack = Validation.Strength(value); }
-        }
+        public int Attack { get; set; }
         
         public int Weight { get; set; }
 
-        public double DefaultCritical 
-        {
-            get { return _defaultCritical; }
-            set { _defaultCritical = Validation.Rate(value); } 
-        }
+        public double DefaultCritical { get; set; }
 
-        public double Critical
-        {
-            get { return _critical; }
-            set { _critical = Validation.Rate(value); }
-        }
+        public double Critical { get; set; }
 
-        public double HitRate 
-        {
-            get { return _hitRate; }
-            set { _hitRate = Validation.Rate(value); }
-        }
+        public double HitRate { get; set; }
 
         public string? Remarks { get; set; } = string.Empty;
 

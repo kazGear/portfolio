@@ -18,7 +18,7 @@ namespace Domain.Battles.Status
         /// コンストラクタ
         /// </summary>
         /// <param name="definition"></param>
-        public DeadlyPoison(StatusDefinition definition, IRandoms randoms) : base(definition, randoms)
+        public DeadlyPoison(StatusSetup definition, IRandoms randoms) : base(definition, randoms)
         {
             base.Activate = true;
         }

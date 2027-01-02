@@ -14,7 +14,7 @@ namespace Domain.Battles.Status
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public Charm(StatusDefinition definition, IRandoms randoms) : base(definition, randoms)
+        public Charm(StatusSetup definition, IRandoms randoms) : base(definition, randoms)
         {
             base.Activate = true;
         }

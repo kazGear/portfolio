@@ -40,7 +40,7 @@ namespace Domain.Battles.Status
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public IState(StatusDefinition definition, IRandoms randoms)
+        public IState(StatusSetup definition, IRandoms randoms)
         {
             _randoms = randoms;
 

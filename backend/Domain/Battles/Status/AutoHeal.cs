@@ -16,7 +16,7 @@ namespace Domain.Battles.Status
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public AutoHeal(StatusDefinition definition, IRandoms randoms) : base(definition, randoms) { }
+        public AutoHeal(StatusSetup definition, IRandoms randoms) : base(definition, randoms) { }
 
         /// <summary>
         /// コンストラクタ

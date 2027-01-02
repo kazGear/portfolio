@@ -1,4 +1,4 @@
 namespace Domain.Battles.Status;
 
-public sealed record StatusCodeDefinition(
+public sealed record StatusCodeSetup(
     int StateType, string Name, string ShortName, double CancelRate);

@@ -1,37 +1,15 @@
-﻿using CSLib.Lib;
-
-namespace Repository.Battle
+﻿namespace Repository.Battle
 {
     public class MonsterReportRow
     {
-        private string _monsterId = null!;
-        private string _monsterName = null!;
-        private int _battleCount;
-        private int _wins;
 
-        public string MonsterId
-        {
-            get { return _monsterId; }
-            set {  _monsterId = Validation.Id(value); }
-        }
+        public string MonsterId { get; set; } = null!;
 
-        public string MonsterName
-        { 
-            get { return _monsterName; }
-            set { _monsterName = Validation.Name(value);}
-        }
+        public string MonsterName { get; set; } = null!;
 
-        public int BattleCount
-        {
-            get { return _battleCount; }
-            set { _battleCount = Validation.Count(value); }
-        }
+        public int BattleCount { get; set; }
 
-        public int Wins
-        {
-            get { return _wins; }
-            set { _wins = Validation.Count(value); }
-        }
+        public int Wins { get; set; }
 
         public string WinRate { get; set; } = null!;
     }

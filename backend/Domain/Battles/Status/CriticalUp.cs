@@ -15,7 +15,7 @@ namespace Domain.Battles.Status
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public CriticalUp(StatusDefinition definition, IRandoms randoms) : base(definition, randoms) { }
+        public CriticalUp(StatusSetup definition, IRandoms randoms) : base(definition, randoms) { }
 
         /// <summary>
         /// コンストラクタ

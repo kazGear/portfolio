@@ -15,7 +15,7 @@ namespace Domain.Battles.Status
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public PowerUp(StatusDefinition definition, IRandoms randoms) : base(definition, randoms) { }
+        public PowerUp(StatusSetup definition, IRandoms randoms) : base(definition, randoms) { }
 
         /// <summary>
         /// コンストラクタ

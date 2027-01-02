@@ -12,7 +12,7 @@ namespace Domain.Battles.Skills
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public NoMoveSkill(SkillDefinition definition, IRandoms randoms)
+        public NoMoveSkill(SkillSetup definition, IRandoms randoms)
                     : base(definition, randoms) { }
 
         public override void Use(

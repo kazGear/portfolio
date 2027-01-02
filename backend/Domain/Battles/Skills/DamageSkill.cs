@@ -16,7 +16,7 @@ namespace Domain.Battles.Skills
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public DamageSkill(SkillDefinition definition, BattleSystem battleSystem, IRandoms randoms)
+        public DamageSkill(SkillSetup definition, BattleSystem battleSystem, IRandoms randoms)
             : base(definition, randoms)
         {
             _battleSystem = battleSystem;

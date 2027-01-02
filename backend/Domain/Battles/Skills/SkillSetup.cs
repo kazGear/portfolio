@@ -1,6 +1,6 @@
 namespace Domain.Battles.Skills;
 
-public sealed record SkillDefinition(
+public sealed record SkillSetup(
     string SkillId,
     string SkillName,
     int SkillType,

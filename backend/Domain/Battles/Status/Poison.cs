@@ -17,7 +17,7 @@ namespace Domain.Battles.Status
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public Poison(StatusDefinition definition, IRandoms randoms) : base(definition, randoms)
+        public Poison(StatusSetup definition, IRandoms randoms) : base(definition, randoms)
         {
             base.Activate = true;
         }

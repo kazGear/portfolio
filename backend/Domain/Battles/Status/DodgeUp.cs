@@ -15,7 +15,7 @@ namespace Domain.Battles.Status
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public DodgeUp(StatusDefinition definition, IRandoms randoms) : base(definition, randoms) { }
+        public DodgeUp(StatusSetup definition, IRandoms randoms) : base(definition, randoms) { }
 
         /// <summary>
         /// コンストラクタ

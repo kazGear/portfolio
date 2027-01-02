@@ -15,8 +15,8 @@ public sealed record MonsterSetup(
     double Dodge,
     double DefaultDodge,
     int Week,
-    IEnumerable<SkillDefinition> Skills,
-    IEnumerable<StatusDefinition> Status)
+    IEnumerable<SkillSetup> Skills,
+    IEnumerable<StatusSetup> Status)
 {
     public double BetScore { get; init; }
 }

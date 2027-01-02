@@ -13,7 +13,7 @@ namespace Domain.Battles.Skills
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public HealSkill(SkillDefinition definition, IRandoms randoms)
+        public HealSkill(SkillSetup definition, IRandoms randoms)
                   : base(definition, randoms) { }
 
         public override void Use(

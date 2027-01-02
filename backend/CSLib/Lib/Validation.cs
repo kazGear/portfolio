@@ -65,14 +65,6 @@ namespace CSLib.Lib
             return count;
         }
 
-        public static string DispName(string name)
-        {
-            if (name.Length <= 0)
-                throw new ValidationException($"表示名は１文字以上で設定してください。");
-
-            return name;
-        }
-
         public static int ElementType(int week)
         {
             if (week == -1) return week; // tmp
@@ -129,17 +121,6 @@ namespace CSLib.Lib
                 throw new ValidationException(GetMessageNotMatching("ログインID", loginId));
 
             return loginId;
-        }
-
-        public static string Password(string loginPass)
-        {
-            int minLength = 4;
-
-            if (minLength > loginPass.Length)
-                throw new ValidationException($"ログインパスワードは{minLength}文字以上で設定してください。");
-
-            return loginPass;
-
         }
 
         public static string MonsterType(string monsterType)

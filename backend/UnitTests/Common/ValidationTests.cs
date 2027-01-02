@@ -4,7 +4,6 @@ using WebApi.Private.Contracts;
 using System.ComponentModel.DataAnnotations;
 using UnitTests.Helper;
 using Xunit;
-using Domain.Users;
 
 namespace UnitTests.Common;
 
@@ -76,7 +75,7 @@ public class ValidationTests
         else Assert.Throws<ValidationException>(() => Validation.MySkillId(value));
     }
 
-    [Fact(DisplayName = "名称・省略名・表示名・パスワードの文字数を検証すること")]
+    [Fact(DisplayName = "名称・省略名の文字数を検証すること")]
     public void Name01()
     {
         Assert.Equal("", Validation.Name(""));
@@ -84,10 +83,6 @@ public class ValidationTests
         Assert.Throws<ValidationException>(() => Validation.Name(new string('名', 31)));
         Assert.Equal(5, Validation.ShortName("abcde").Length);
         Assert.Throws<ValidationException>(() => Validation.ShortName("abcdef"));
-        Assert.Equal("名", Validation.DispName("名"));
-        Assert.Throws<ValidationException>(() => Validation.DispName(""));
-        Assert.Equal("abcd", Validation.Password("abcd"));
-        Assert.Throws<ValidationException>(() => Validation.Password("abc"));
     }
 
     [Theory(DisplayName = "定義済みコードと暫定値のマイナス1を受け付けること")]

@@ -1,14 +1,10 @@
 ﻿using CSLib.Lib;
-using Domain.Users;
 
 namespace Repository.User
 {
     public class UserRow
     {
-        private string _password = null!;
         private int _failedLoginCnt;
-        private string _dispName = null!;
-        private string _dispShortName = null!;
         private int _role;
         private string _roleName = null!;
         private int _cash;
@@ -19,11 +15,7 @@ namespace Repository.User
         private int _lossesLostCash;
         public string LoginId { get; set; } = string.Empty;
 
-        public string Password
-        {
-            get { return _password; }
-            set { _password = Validation.Password(value); }
-        }
+        public string Password { get; set; } = null!;
 
         public int FailedLoginCnt 
         {
@@ -33,17 +25,9 @@ namespace Repository.User
 
         public bool IsLoginDisabled { get; set; }
 
-        public string DispName 
-        {
-            get { return _dispName; }
-            set { _dispName = Validation.Name(value); }
-        }
+        public string DispName { get; set; } = null!;
 
-        public string DispShortName 
-        {
-            get { return _dispShortName; }
-            set { _dispShortName = Validation.ShortName(value); }
-        }
+        public string DispShortName { get; set; } = null!;
 
         public int Role
         {

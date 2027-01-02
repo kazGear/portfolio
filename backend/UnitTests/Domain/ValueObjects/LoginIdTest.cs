@@ -20,6 +20,9 @@ namespace UnitTests.Domain.ValueObjects
 
         [Theory(DisplayName = "値の検証が通らないこと")]
         [InlineData("tes")]
+        [InlineData(" tes")]
+        [InlineData("tes t")]
+        [InlineData(" test")]
         [InlineData("digit-101-0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001")]
         [InlineData("")]
         [InlineData("漢字ID")]

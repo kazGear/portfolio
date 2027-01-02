@@ -5,17 +5,11 @@
     /// </summary>
     public class EditMonsterRow
     {
-        private int _monsterType;
-
         public string MonsterId { get; set; } = null!;
 
         public string MonsterName { get; set; } = null!;
 
-        public int MonsterType
-        {
-            get { return _monsterType; }
-            set { _monsterType = value; } // TODO バリデーション
-        }
+        public int MonsterType { get; set; }
 
         public string MonsterTypeName { get; set; } = null!;
 

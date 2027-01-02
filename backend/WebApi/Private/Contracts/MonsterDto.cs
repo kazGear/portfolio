@@ -8,17 +8,11 @@ namespace WebApi.Private.Contracts
     /// </summary>
     public class MonsterDto
     {
-        private int _monsterType;
-
         public string MonsterId { get; set; } = null!;
        
         public string MonsterName { get; set; } = null!;
 
-        public int MonsterType
-        {
-            get { return _monsterType; }
-            set { _monsterType = value; } 
-        }
+        public int MonsterType { get; set; }
        
         public int Hp { get; set; }
       
